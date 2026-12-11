@@ -1,7 +1,11 @@
 """Shared page shell for the legal pages, taken from the existing design (header, contents list, footer)."""
 import re, html as H
-ROOT = "/home/claude/dentomic/frontend/"
-SRC = open(ROOT + "legal-live/privacy.html", encoding="utf-8").read()
+import os as _os
+FINAL = _os.environ.get("LEGAL_FINAL") == "1"  # final pages for the live site: no draft banner, written to frontend/legal-live
+ROOT = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))) + "/frontend/" + ("legal-live/" if FINAL else "")
+import os
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + "/"
+SRC = open(REPO + "reference/legal-2026-11-21/privacy.html", encoding="utf-8").read()
 HEADER = SRC[SRC.index('<header class="lg-top">'):SRC.index("</header>") + 9]
 LINKS = [("privacy.html", "Privacy policy"), ("terms.html", "Terms of service"), ("cookies.html", "Cookie policy"),
          ("dpa.html", "Data processing agreement"), ("subprocessors.html", "Sub-processors"), ("patient-notice.html", "Patient recording notice")]
@@ -11,7 +15,8 @@ BASE = ('<div class="lg-foot-base"><span>© 2026 Dentomic Ltd. Registered in Eng
 DRAFT = ('<div class="lg-draft" role="note"><b>Draft for legal and DPO review, {date}.</b> Not yet in force. '
          'It describes dentomic as configured on {date} for the private pilot.</div>')
 
-def page(fname, title, desc, updated, summary, body, draft=True):
+def page(fname, title, desc, updated, summary, body, draft=None):
+    draft = (not FINAL) if draft is None else draft
     ids = re.findall(r'<h2 id="([^"]+)">(?:\d+\.\s*)?(.*?)</h2>', body)
     toc = "".join(f'<li><a href="#{i}">{re.sub("<[^>]+>", "", t)}</a></li>' for i, t in ids)
     nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == fname else ""}>{t}</a>' for h, t in LINKS)

@@ -3,7 +3,7 @@ Run: python3 scripts/legal/build_legal.py   (writes into frontend/)
 Every factual statement here was checked against the live configuration on 11 Dec 2026; see the DPO pack."""
 import sys
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
-from shell import page, table, ROOT
+from shell import page, table, ROOT, REPO, FINAL
 
 UPDATED = "11 December 2026"
 DPO = 'John Grainger, our Data Protection Officer, at <a href="mailto:dpo@dentomic.co.uk">dpo@dentomic.co.uk</a>'
@@ -281,12 +281,12 @@ open(ROOT + "dpa.html", "w", encoding="utf-8").write(dpa); print("wrote dpa.html
 # ---------------------------------------------------------------- terms: targeted updates to the published text
 import re
 from shell import LINKS, DRAFT
-t = open(ROOT + "legal-live/terms.html", encoding="utf-8").read()
+t = open(REPO + "reference/legal-2026-11-21/terms.html", encoding="utf-8").read()
 def sub(old, new):
     global t
     assert old in t, old[:60]
     t = t.replace(old, new, 1)
-sub('<p class="lg-meta">Last updated 21 November 2026</p>', f'<p class="lg-meta">Last updated {UPDATED}</p>\n' + DRAFT.format(date=UPDATED))
+sub('<p class="lg-meta">Last updated 21 November 2026</p>', f'<p class="lg-meta">Last updated {UPDATED}</p>' + ('' if FINAL else '\n' + DRAFT.format(date=UPDATED)))
 sub('<p class="lg-key">dentomic is a documentation tool. It is not a medical device and does not diagnose, recommend treatment, or give clinical advice.</p>',
     '<p class="lg-key">dentomic is a documentation tool. It is not a medical device and does not diagnose, recommend treatment, or give clinical advice. It is designed to record only what was said, and never to add findings, treatments or advice that weren\'t.</p>')
 sub('<li><b>Note analysis</b>', '<li><b>Pilot:</b> during the private pilot, dentomic is available by invitation, and only clinical notes, patient letters and templates are switched on. The features below apply when they are switched on. Any charges for the pilot are agreed with you in writing.</li>\n  <li><b>Note analysis</b>')

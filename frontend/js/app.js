@@ -1658,7 +1658,7 @@ Level of detail: ${DETAIL[profile.detail]}
 Tiers: required = expected every time; if done = only when it happened; good practice = recommended.
 
 Template: ${t.name}
-Sections:
+${$("aDate") && /^\d{4}-\d{2}-\d{2}$/.test($("aDate").value) ? `Appointment date: ${$("aDate").value}\n` : ""}Sections:
 ${list}
 
 Transcript:
@@ -1915,6 +1915,8 @@ async function draftNote(opts = {}) {
 function setBusy(on) { $("gen").disabled = on; $("cancel").hidden = !on; $("tpl").disabled = on; }
 async function draftDefault() {
   if (profile.defaultMode === "concise" && typeof setBeta === "function" && !betaOn) setBeta(true, false);
+  // Referral and patient letters are prepared from the transcript alongside the note, so they are ready with it.
+  if (window.dnAnticipateEarly) dnAnticipateEarly();
   draftNote();
 }
 $("gen").addEventListener("click", draftDefault);

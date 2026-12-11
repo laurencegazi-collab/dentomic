@@ -164,7 +164,10 @@
       rare: [...(f.rare || []).map((x, i) => ["r" + i, x]), ...LA.rare.map((x, i) => ["lr" + i, x])],
       alternatives: (f.alternatives || []).map((x, i) => ["a" + i, x]),
     };
-    const back = new Set(it.back), ai = new Map(it.drop.map((d) => [d.id, d]));
+    // Every widely accepted standard risk and benefit for this treatment stays on the form (founder rule, 11 Dec 2026).
+    // Only the tooth or area can leave a point out (a lower-nerve risk for an upper tooth, say). The AI cannot drop a
+    // standard point or write its own: it only lifts what the clinician actually said into "Discussed with you".
+    const back = new Set(it.back), ai = new Map();
     const out = { benefits: [], common: [], rare: [], alternatives: [] }, left = [];
     Object.entries(raw).forEach(([sec, list]) => list.forEach(([id, s]) => {
       const { tags, text, key } = TH.readTags(s);
@@ -175,7 +178,7 @@
       out[sec].push({ id, key, text: teeth.length ? text : TH.label(tags) + text });
     }));
     // Standard points the AI added for this tooth that weren't discussed: they sit with the general points.
-    it.ex.forEach((p, i) => { if (p.on && p.t) out[p.sec].push({ id: "x" + i, key: false, ai: true, text: p.t }); });
+    // (Older saved forms may hold AI-written "standard" points in it.ex; they are no longer shown.)
     const sp = it.sp.filter((p) => p.on && p.t), alt = it.alt.filter((p) => p.on && p.t);
     return { f, teeth, out, left, title: titleOf(it, f), what: it.what || f.what, sp, alt, disc: sp.length + alt.length > 0 };
   }

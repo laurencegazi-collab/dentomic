@@ -17,6 +17,7 @@ if (ctx("sesEnabled") !== false) new EmailStack(app, "DentomicEmail", { env, dom
 
 new AppStack(app, "DentomicApp", {
   env,
+  terminationProtection: stageName === "production", // the production stack cannot be deleted by mistake
   domainName: ctx("domainName"),
   fromEmail: ctx("fromEmail"),
   authDomainPrefix: ctx("authDomainPrefix"),

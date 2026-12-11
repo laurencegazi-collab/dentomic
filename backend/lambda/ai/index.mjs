@@ -16,7 +16,9 @@ const verifier = CognitoJwtVerifier.create({
   tokenUse: "access",
   clientId: process.env.CLIENT_ID,
 });
-const bedrock = new BedrockRuntimeClient({});
+// London Sonnet allows 5 requests a minute for the whole account: wait and retry a throttled call (up to 6 tries,
+// adaptive back-off) instead of failing the clinician's request at once.
+const bedrock = new BedrockRuntimeClient({ maxAttempts: 6, retryMode: "adaptive" });
 const founderMode = process.env.FOUNDER_TEST_ONLY === "true";
 const founderBedrock = founderMode ? new BedrockRuntimeClient({
   region: "eu-west-2", endpoint: "https://bedrock-runtime.eu-west-2.amazonaws.com", maxAttempts: 1,

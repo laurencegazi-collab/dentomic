@@ -295,6 +295,15 @@ class AppStack extends cdk.Stack {
     });
     const stage = api.defaultStage.node.defaultChild;
     stage.defaultRouteSettings = { throttlingRateLimit: 20, throttlingBurstLimit: 40 };
+    // Security access log for the API: who called which route, when, and the result. Never request or response
+    // bodies (HTTP API access logs cannot contain them), so no patient content. Kept 12 months like other security logs.
+    const apiAccessLogs = new logs.LogGroup(this, "ApiAccessLogs", { retention: logs.RetentionDays.ONE_YEAR, removalPolicy: cdk.RemovalPolicy.RETAIN });
+    stage.accessLogSettings = {
+      destinationArn: apiAccessLogs.logGroupArn,
+      format: JSON.stringify({ requestId: "$context.requestId", time: "$context.requestTime", ip: "$context.identity.sourceIp",
+        method: "$context.httpMethod", route: "$context.routeKey", status: "$context.status", user: "$context.authorizer.claims.sub",
+        latencyMs: "$context.responseLatency", authError: "$context.authorizer.error", integrationError: "$context.integrationErrorMessage" }),
+    };
 
     const dataInt = new HttpLambdaIntegration("DataInt", dataFn);
     const trInt = new HttpLambdaIntegration("TranscribeInt", transcribeFn);

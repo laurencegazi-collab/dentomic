@@ -134,12 +134,24 @@ export function makeHandler({ db, fetchImpl = (...a) => fetch(...a), getSecret, 
   };
 }
 
+// The key may be stored as plain text or as JSON ({"api_key": "..."} or similar), as the console writes it.
+export function secretKey(raw) {
+  const text = String(raw || "").trim();
+  if (!text.startsWith("{")) return text;
+  try {
+    const j = JSON.parse(text);
+    for (const k of ["api_key", "apiKey", "SONIOX_API_KEY", "soniox_api_key", "key", "value"]) if (typeof j[k] === "string" && j[k].trim()) return j[k].trim();
+    const only = Object.values(j).filter((v) => typeof v === "string" && v.trim());
+    return only.length === 1 ? only[0].trim() : "";
+  } catch { return ""; }
+}
+
 let cached;
 const sm = new SecretsManagerClient({});
 async function getSecret() {
   if (cached && cached.at > Date.now() - 10 * 60_000) return cached.value;
   const r = await sm.send(new GetSecretValueCommand({ SecretId: process.env.SONIOX_SECRET_ID }));
-  cached = { value: String(r.SecretString || "").trim(), at: Date.now() };
+  cached = { value: secretKey(r.SecretString), at: Date.now() };
   return cached.value;
 }
 

@@ -150,3 +150,13 @@ test("pilot feature list: only core drafting features are routed", () => {
   for (const f of ["lens", "check", "consent", "coach", "perio", "translate", "complex"]) assert.ok(!pilot.includes(f));
   for (const f of pilot) assert.ok(routeFeature(f, "elite"), `${f} exists in the policy`);
 });
+
+test("the Soniox key is read whether stored as plain text or JSON", async () => {
+  const { secretKey } = await import("../lambda/recording/index.mjs");
+  assert.equal(secretKey(" abc123 \n"), "abc123");
+  assert.equal(secretKey('{"api_key":"abc123"}'), "abc123");
+  assert.equal(secretKey('{"SONIOX_API_KEY":"abc123"}'), "abc123");
+  assert.equal(secretKey('{"whatever":"abc123"}'), "abc123");
+  assert.equal(secretKey('{"a":"x","b":"y"}'), "");
+  assert.equal(secretKey("{not json"), "");
+});

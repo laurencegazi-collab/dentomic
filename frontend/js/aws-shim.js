@@ -428,7 +428,10 @@
       if (Date.now() - began > 10 * 60000) { api("DELETE", `/transcribe/${encodeURIComponent(jobId)}`).catch(() => {}); throw Object.assign(new Error("timeout"), { code: "timeout" }); }
     }
   }
-  window.DENTOMIC_API = {
+  // With Soniox live transcription the chunked Speechmatics recorder must not be offered: app.js boot() picks it
+  // first whenever DENTOMIC_API is set, which would upload audio to S3 instead of streaming to Soniox EU.
+  // (Found on 11 Dec: the first pilot build still recorded through the chunked path.)
+  window.DENTOMIC_API = C.transcription === "soniox" ? null : {
     transcribeUrl: C.apiUrl + "/transcribe",
     getToken: accessToken,
     send: sendChunk,

@@ -1,0 +1,2495 @@
+{
+ "Resources": {
+  "Clinicians620D432B": {
+   "Type": "AWS::Cognito::UserPool",
+   "Properties": {
+    "AccountRecoverySetting": {
+     "RecoveryMechanisms": [
+      {
+       "Name": "admin_only",
+       "Priority": 1
+      }
+     ]
+    },
+    "AdminCreateUserConfig": {
+     "AllowAdminCreateUserOnly": true
+    },
+    "AutoVerifiedAttributes": [
+     "email"
+    ],
+    "DeletionProtection": "ACTIVE",
+    "EmailConfiguration": {
+     "EmailSendingAccount": "DEVELOPER",
+     "From": "dentomic <no-reply@dentomic.co.uk>",
+     "SourceArn": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":ses:eu-west-2:797205944334:identity/dentomic.co.uk"
+       ]
+      ]
+     }
+    },
+    "EmailVerificationMessage": "Your dentomic verification code is {####}. It expires in 24 hours. If you didn't ask for this, ignore this email.",
+    "EmailVerificationSubject": "Your dentomic verification code",
+    "EnabledMfas": [
+     "SOFTWARE_TOKEN_MFA",
+     "EMAIL_OTP"
+    ],
+    "MfaConfiguration": "ON",
+    "Policies": {
+     "PasswordPolicy": {
+      "MinimumLength": 12,
+      "RequireLowercase": true,
+      "RequireNumbers": true,
+      "RequireSymbols": false,
+      "RequireUppercase": true,
+      "TemporaryPasswordValidityDays": 3
+     }
+    },
+    "Schema": [
+     {
+      "Mutable": true,
+      "Name": "email",
+      "Required": true
+     },
+     {
+      "Mutable": true,
+      "Name": "name",
+      "Required": false
+     },
+     {
+      "AttributeDataType": "String",
+      "Mutable": true,
+      "Name": "gdcNumber",
+      "StringAttributeConstraints": {
+       "MaxLength": "20",
+       "MinLength": "1"
+      }
+     },
+     {
+      "AttributeDataType": "String",
+      "Mutable": true,
+      "Name": "practice",
+      "StringAttributeConstraints": {
+       "MaxLength": "200",
+       "MinLength": "1"
+      }
+     }
+    ],
+    "SmsVerificationMessage": "The verification code to your new account is {####}",
+    "UserAttributeUpdateSettings": {
+     "AttributesRequireVerificationBeforeUpdate": [
+      "email"
+     ]
+    },
+    "UserPoolName": "dentomic-clinicians",
+    "UserPoolTier": "ESSENTIALS",
+    "UsernameAttributes": [
+     "email"
+    ],
+    "VerificationMessageTemplate": {
+     "DefaultEmailOption": "CONFIRM_WITH_CODE",
+     "EmailMessage": "Your dentomic verification code is {####}. It expires in 24 hours. If you didn't ask for this, ignore this email.",
+     "EmailSubject": "Your dentomic verification code",
+     "SmsMessage": "The verification code to your new account is {####}"
+    }
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Clinicians/Resource"
+   }
+  },
+  "CliniciansLogin6778EA0C": {
+   "Type": "AWS::Cognito::UserPoolDomain",
+   "Properties": {
+    "Domain": "dentomic-auth",
+    "ManagedLoginVersion": 2,
+    "UserPoolId": {
+     "Ref": "Clinicians620D432B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Clinicians/Login/Resource"
+   }
+  },
+  "CliniciansWebApp429E2238": {
+   "Type": "AWS::Cognito::UserPoolClient",
+   "Properties": {
+    "AccessTokenValidity": 60,
+    "AllowedOAuthFlows": [
+     "code"
+    ],
+    "AllowedOAuthFlowsUserPoolClient": true,
+    "AllowedOAuthScopes": [
+     "openid",
+     "email",
+     "profile"
+    ],
+    "CallbackURLs": [
+     "https://app.dentomic.co.uk/",
+     "https://www.dentomic.co.uk/",
+     "http://localhost:5173/"
+    ],
+    "ClientName": "dentomic-web",
+    "EnableTokenRevocation": true,
+    "ExplicitAuthFlows": [
+     "ALLOW_USER_SRP_AUTH",
+     "ALLOW_REFRESH_TOKEN_AUTH"
+    ],
+    "GenerateSecret": false,
+    "IdTokenValidity": 60,
+    "LogoutURLs": [
+     "https://app.dentomic.co.uk/",
+     "https://www.dentomic.co.uk/",
+     "http://localhost:5173/"
+    ],
+    "PreventUserExistenceErrors": "ENABLED",
+    "RefreshTokenValidity": 43200,
+    "SupportedIdentityProviders": [
+     "COGNITO"
+    ],
+    "TokenValidityUnits": {
+     "AccessToken": "minutes",
+     "IdToken": "minutes",
+     "RefreshToken": "minutes"
+    },
+    "UserPoolId": {
+     "Ref": "Clinicians620D432B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Clinicians/WebApp/Resource"
+   }
+  },
+  "LoginBranding": {
+   "Type": "AWS::Cognito::ManagedLoginBranding",
+   "Properties": {
+    "ClientId": {
+     "Ref": "CliniciansWebApp429E2238"
+    },
+    "UseCognitoProvidedValues": true,
+    "UserPoolId": {
+     "Ref": "Clinicians620D432B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/LoginBranding"
+   }
+  },
+  "DocsA50029D5": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "pk",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "sk",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "DeletionProtectionEnabled": true,
+    "KeySchema": [
+     {
+      "AttributeName": "pk",
+      "KeyType": "HASH"
+     },
+     {
+      "AttributeName": "sk",
+      "KeyType": "RANGE"
+     }
+    ],
+    "PointInTimeRecoverySpecification": {
+     "PointInTimeRecoveryEnabled": true,
+     "RecoveryPeriodInDays": 7
+    },
+    "SSESpecification": {
+     "SSEEnabled": true
+    },
+    "TimeToLiveSpecification": {
+     "AttributeName": "expiresAt",
+     "Enabled": true
+    }
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Docs/Resource"
+   }
+  },
+  "Audio9AB18887": {
+   "Type": "AWS::S3::Bucket",
+   "Properties": {
+    "BucketEncryption": {
+     "ServerSideEncryptionConfiguration": [
+      {
+       "ServerSideEncryptionByDefault": {
+        "SSEAlgorithm": "AES256"
+       }
+      }
+     ]
+    },
+    "CorsConfiguration": {
+     "CorsRules": [
+      {
+       "AllowedHeaders": [
+        "content-type"
+       ],
+       "AllowedMethods": [
+        "PUT",
+        "GET"
+       ],
+       "AllowedOrigins": [
+        "https://app.dentomic.co.uk",
+        "https://www.dentomic.co.uk",
+        "http://localhost:5173"
+       ],
+       "MaxAge": 3000
+      }
+     ]
+    },
+    "LifecycleConfiguration": {
+     "Rules": [
+      {
+       "ExpirationInDays": 7,
+       "Id": "delete-after-7-days",
+       "Status": "Enabled",
+       "TagFilters": [
+        {
+         "Key": "retention",
+         "Value": "audio"
+        }
+       ]
+      },
+      {
+       "ExpirationInDays": 7,
+       "Id": "expire-tombstones",
+       "Prefix": "_control/tomb/",
+       "Status": "Enabled"
+      },
+      {
+       "AbortIncompleteMultipartUpload": {
+        "DaysAfterInitiation": 1
+       },
+       "Id": "abort-incomplete",
+       "Status": "Enabled"
+      }
+     ]
+    },
+    "OwnershipControls": {
+     "Rules": [
+      {
+       "ObjectOwnership": "BucketOwnerEnforced"
+      }
+     ]
+    },
+    "PublicAccessBlockConfiguration": {
+     "BlockPublicAcls": true,
+     "BlockPublicPolicy": true,
+     "IgnorePublicAcls": true,
+     "RestrictPublicBuckets": true
+    }
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Audio/Resource"
+   }
+  },
+  "AudioPolicyBAD47B1F": {
+   "Type": "AWS::S3::BucketPolicy",
+   "Properties": {
+    "Bucket": {
+     "Ref": "Audio9AB18887"
+    },
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": "s3:*",
+       "Condition": {
+        "Bool": {
+         "aws:SecureTransport": "false"
+        }
+       },
+       "Effect": "Deny",
+       "Principal": {
+        "AWS": "*"
+       },
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "Audio9AB18887",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "Audio9AB18887",
+             "Arn"
+            ]
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": "s3:*",
+       "Condition": {
+        "NumericLessThan": {
+         "s3:TlsVersion": 1.2
+        }
+       },
+       "Effect": "Deny",
+       "Principal": {
+        "AWS": "*"
+       },
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "Audio9AB18887",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "Audio9AB18887",
+             "Arn"
+            ]
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Audio/Policy/Resource"
+   }
+  },
+  "Entitlements6FD9A797": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "pk",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "sk",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "DeletionProtectionEnabled": true,
+    "KeySchema": [
+     {
+      "AttributeName": "pk",
+      "KeyType": "HASH"
+     },
+     {
+      "AttributeName": "sk",
+      "KeyType": "RANGE"
+     }
+    ],
+    "PointInTimeRecoverySpecification": {
+     "PointInTimeRecoveryEnabled": true,
+     "RecoveryPeriodInDays": 7
+    },
+    "SSESpecification": {
+     "SSEEnabled": true
+    },
+    "TimeToLiveSpecification": {
+     "AttributeName": "expiresAt",
+     "Enabled": true
+    }
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Entitlements/Resource"
+   }
+  },
+  "AiLogsDB4BA359": {
+   "Type": "AWS::Logs::LogGroup",
+   "Properties": {
+    "RetentionInDays": 30
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/AiLogs/Resource"
+   }
+  },
+  "AiServiceRole19626142": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Ai/ServiceRole/Resource"
+   }
+  },
+  "AiServiceRoleDefaultPolicyAAB45AAA": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "bedrock:InvokeModel",
+        "bedrock:InvokeModelWithResponseStream"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        "arn:aws:bedrock:eu-west-2:797205944334:inference-profile/eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "arn:aws:bedrock:eu-west-2:797205944334:inference-profile/eu.anthropic.claude-sonnet-4-6",
+        "arn:aws:bedrock:eu-west-2::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0",
+        "arn:aws:bedrock:eu-west-2::foundation-model/anthropic.claude-sonnet-4-6",
+        "arn:aws:bedrock:eu-west-1::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0",
+        "arn:aws:bedrock:eu-west-1::foundation-model/anthropic.claude-sonnet-4-6",
+        "arn:aws:bedrock:eu-west-3::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0",
+        "arn:aws:bedrock:eu-west-3::foundation-model/anthropic.claude-sonnet-4-6",
+        "arn:aws:bedrock:eu-central-1::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0",
+        "arn:aws:bedrock:eu-central-1::foundation-model/anthropic.claude-sonnet-4-6",
+        "arn:aws:bedrock:eu-north-1::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0",
+        "arn:aws:bedrock:eu-north-1::foundation-model/anthropic.claude-sonnet-4-6",
+        "arn:aws:bedrock:eu-south-1::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0",
+        "arn:aws:bedrock:eu-south-1::foundation-model/anthropic.claude-sonnet-4-6",
+        "arn:aws:bedrock:eu-south-2::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0",
+        "arn:aws:bedrock:eu-south-2::foundation-model/anthropic.claude-sonnet-4-6"
+       ]
+      },
+      {
+       "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:UpdateItem"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::GetAtt": [
+         "Entitlements6FD9A797",
+         "Arn"
+        ]
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "AiServiceRoleDefaultPolicyAAB45AAA",
+    "Roles": [
+     {
+      "Ref": "AiServiceRole19626142"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Ai/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "Ai3EB8BFD6": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Architectures": [
+     "arm64"
+    ],
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-797205944334-eu-west-2",
+     "S3Key": "a69bbc8c4bff9ca8146d2a738184507166a088cb04d3a191f3d99ef3b6a6da70.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "USER_POOL_ID": {
+       "Ref": "Clinicians620D432B"
+      },
+      "CLIENT_ID": {
+       "Ref": "CliniciansWebApp429E2238"
+      },
+      "ENTITLEMENTS_TABLE": {
+       "Ref": "Entitlements6FD9A797"
+      },
+      "MODEL_WRITE": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "MODEL_CHECK": "eu.anthropic.claude-sonnet-4-6",
+      "MODEL_QUICK": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "MODEL_DOCUMENT": "eu.anthropic.claude-sonnet-4-6",
+      "MODEL_LENS": "eu.anthropic.claude-sonnet-4-6",
+      "MODEL_COACH": "eu.anthropic.claude-sonnet-4-6",
+      "MODEL_BEST": "eu.anthropic.claude-sonnet-4-6"
+     }
+    },
+    "Handler": "index.handler",
+    "LoggingConfig": {
+     "LogGroup": {
+      "Ref": "AiLogsDB4BA359"
+     }
+    },
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "AiServiceRole19626142",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs24.x",
+    "Timeout": 300
+   },
+   "DependsOn": [
+    "AiServiceRoleDefaultPolicyAAB45AAA",
+    "AiServiceRole19626142"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Ai/Resource",
+    "aws:asset:path": "asset.a69bbc8c4bff9ca8146d2a738184507166a088cb04d3a191f3d99ef3b6a6da70",
+    "aws:asset:is-bundled": true,
+    "aws:asset:property": "Code"
+   }
+  },
+  "AiFunctionUrl661E4FEC": {
+   "Type": "AWS::Lambda::Url",
+   "Properties": {
+    "AuthType": "NONE",
+    "Cors": {
+     "AllowHeaders": [
+      "authorization",
+      "content-type"
+     ],
+     "AllowMethods": [
+      "POST"
+     ],
+     "AllowOrigins": [
+      "https://app.dentomic.co.uk",
+      "https://www.dentomic.co.uk",
+      "http://localhost:5173"
+     ],
+     "MaxAge": 3600
+    },
+    "InvokeMode": "RESPONSE_STREAM",
+    "TargetFunctionArn": {
+     "Fn::GetAtt": [
+      "Ai3EB8BFD6",
+      "Arn"
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Ai/FunctionUrl/Resource"
+   }
+  },
+  "Aiinvokefunctionurl2E25EFC0": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunctionUrl",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "Ai3EB8BFD6",
+      "Arn"
+     ]
+    },
+    "FunctionUrlAuthType": "NONE",
+    "Principal": "*"
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Ai/invoke-function-url"
+   }
+  },
+  "Aiinvokefunction29744EB6": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "Ai3EB8BFD6",
+      "Arn"
+     ]
+    },
+    "InvokedViaFunctionUrl": true,
+    "Principal": "*"
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Ai/invoke-function"
+   }
+  },
+  "TranscribeLogs88936FCF": {
+   "Type": "AWS::Logs::LogGroup",
+   "Properties": {
+    "RetentionInDays": 30
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/TranscribeLogs/Resource"
+   }
+  },
+  "TranscribeServiceRoleC8F08317": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Transcribe/ServiceRole/Resource"
+   }
+  },
+  "TranscribeServiceRoleDefaultPolicy24B86B41": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:PutObject",
+        "s3:PutObjectLegalHold",
+        "s3:PutObjectRetention",
+        "s3:PutObjectTagging",
+        "s3:PutObjectVersionTagging",
+        "s3:Abort*"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::Join": [
+         "",
+         [
+          {
+           "Fn::GetAtt": [
+            "Audio9AB18887",
+            "Arn"
+           ]
+          },
+          "/*"
+         ]
+        ]
+       }
+      },
+      {
+       "Action": [
+        "s3:GetObject*",
+        "s3:GetBucket*",
+        "s3:List*"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "Audio9AB18887",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "Audio9AB18887",
+             "Arn"
+            ]
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": "s3:DeleteObject*",
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::Join": [
+         "",
+         [
+          {
+           "Fn::GetAtt": [
+            "Audio9AB18887",
+            "Arn"
+           ]
+          },
+          "/*"
+         ]
+        ]
+       }
+      },
+      {
+       "Action": [
+        "secretsmanager:GetSecretValue",
+        "secretsmanager:DescribeSecret"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::Join": [
+         "",
+         [
+          "arn:",
+          {
+           "Ref": "AWS::Partition"
+          },
+          ":secretsmanager:eu-west-2:797205944334:secret:dentomic/speechmatics-??????"
+         ]
+        ]
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "TranscribeServiceRoleDefaultPolicy24B86B41",
+    "Roles": [
+     {
+      "Ref": "TranscribeServiceRoleC8F08317"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Transcribe/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "Transcribe1417A260": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Architectures": [
+     "arm64"
+    ],
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-797205944334-eu-west-2",
+     "S3Key": "7b4f23de516881852ab67d55e745e6968abe399cdcb948562b7de4eb497f2a83.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "BUCKET": {
+       "Ref": "Audio9AB18887"
+      },
+      "SECRET_ID": "dentomic/speechmatics",
+      "SM_BASE": "https://eu1.asr.api.speechmatics.com/v2",
+      "SM_MODEL": "melia-1",
+      "SM_LANGUAGE": "multi",
+      "SM_RT_KEY_URL": "https://mp.speechmatics.com/v1/api_keys?type=rt"
+     }
+    },
+    "Handler": "index.handler",
+    "LoggingConfig": {
+     "LogGroup": {
+      "Ref": "TranscribeLogs88936FCF"
+     }
+    },
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "TranscribeServiceRoleC8F08317",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs24.x",
+    "Timeout": 30
+   },
+   "DependsOn": [
+    "TranscribeServiceRoleDefaultPolicy24B86B41",
+    "TranscribeServiceRoleC8F08317"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Transcribe/Resource",
+    "aws:asset:path": "asset.7b4f23de516881852ab67d55e745e6968abe399cdcb948562b7de4eb497f2a83",
+    "aws:asset:is-bundled": true,
+    "aws:asset:property": "Code"
+   }
+  },
+  "DataLogs55B023FB": {
+   "Type": "AWS::Logs::LogGroup",
+   "Properties": {
+    "RetentionInDays": 365
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/DataLogs/Resource"
+   }
+  },
+  "DataServiceRoleB36F30CE": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Data/ServiceRole/Resource"
+   }
+  },
+  "DataServiceRoleDefaultPolicyDFD162E6": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:Query",
+        "dynamodb:GetItem",
+        "dynamodb:Scan",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "DocsA50029D5",
+          "Arn"
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "DocsA50029D5",
+          "Arn"
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "s3:GetObject*",
+        "s3:GetBucket*",
+        "s3:List*"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "Audio9AB18887",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "Audio9AB18887",
+             "Arn"
+            ]
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": "s3:DeleteObject*",
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::Join": [
+         "",
+         [
+          {
+           "Fn::GetAtt": [
+            "Audio9AB18887",
+            "Arn"
+           ]
+          },
+          "/*"
+         ]
+        ]
+       }
+      },
+      {
+       "Action": "s3:PutObject",
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::Join": [
+         "",
+         [
+          {
+           "Fn::GetAtt": [
+            "Audio9AB18887",
+            "Arn"
+           ]
+          },
+          "/_control/*"
+         ]
+        ]
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "DataServiceRoleDefaultPolicyDFD162E6",
+    "Roles": [
+     {
+      "Ref": "DataServiceRoleB36F30CE"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Data/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "Data666C94C7": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Architectures": [
+     "arm64"
+    ],
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-797205944334-eu-west-2",
+     "S3Key": "2139b24056e68b99ff8a181c98a1f6be4e447ae199626ea35a7b43221dfd9626.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "TABLE": {
+       "Ref": "DocsA50029D5"
+      },
+      "BUCKET": {
+       "Ref": "Audio9AB18887"
+      }
+     }
+    },
+    "Handler": "index.handler",
+    "LoggingConfig": {
+     "LogGroup": {
+      "Ref": "DataLogs55B023FB"
+     }
+    },
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "DataServiceRoleB36F30CE",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs24.x",
+    "Timeout": 30
+   },
+   "DependsOn": [
+    "DataServiceRoleDefaultPolicyDFD162E6",
+    "DataServiceRoleB36F30CE"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Data/Resource",
+    "aws:asset:path": "asset.2139b24056e68b99ff8a181c98a1f6be4e447ae199626ea35a7b43221dfd9626",
+    "aws:asset:is-bundled": true,
+    "aws:asset:property": "Code"
+   }
+  },
+  "PurgeLogsDE24CD99": {
+   "Type": "AWS::Logs::LogGroup",
+   "Properties": {
+    "RetentionInDays": 365
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/PurgeLogs/Resource"
+   }
+  },
+  "PurgeServiceRoleE686554B": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Purge/ServiceRole/Resource"
+   }
+  },
+  "PurgeServiceRoleDefaultPolicy2E56B6FF": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:Query",
+        "dynamodb:GetItem",
+        "dynamodb:Scan",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "DocsA50029D5",
+          "Arn"
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "DocsA50029D5",
+          "Arn"
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "s3:GetObject*",
+        "s3:GetBucket*",
+        "s3:List*"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "Audio9AB18887",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "Audio9AB18887",
+             "Arn"
+            ]
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": "s3:DeleteObject*",
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::Join": [
+         "",
+         [
+          {
+           "Fn::GetAtt": [
+            "Audio9AB18887",
+            "Arn"
+           ]
+          },
+          "/*"
+         ]
+        ]
+       }
+      },
+      {
+       "Action": "s3:PutObject",
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::Join": [
+         "",
+         [
+          {
+           "Fn::GetAtt": [
+            "Audio9AB18887",
+            "Arn"
+           ]
+          },
+          "/_control/*"
+         ]
+        ]
+       }
+      },
+      {
+       "Action": [
+        "secretsmanager:GetSecretValue",
+        "secretsmanager:DescribeSecret"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::Join": [
+         "",
+         [
+          "arn:",
+          {
+           "Ref": "AWS::Partition"
+          },
+          ":secretsmanager:eu-west-2:797205944334:secret:dentomic/speechmatics-??????"
+         ]
+        ]
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "PurgeServiceRoleDefaultPolicy2E56B6FF",
+    "Roles": [
+     {
+      "Ref": "PurgeServiceRoleE686554B"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Purge/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "PurgeA5E825D9": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Architectures": [
+     "arm64"
+    ],
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-797205944334-eu-west-2",
+     "S3Key": "6b1a1c60176591972eb3da6d7b2930e05fe41bfde8dd513033d0e050f7cb50b1.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "TABLE": {
+       "Ref": "DocsA50029D5"
+      },
+      "BUCKET": {
+       "Ref": "Audio9AB18887"
+      },
+      "SECRET_ID": "dentomic/speechmatics",
+      "SM_BASE": "https://eu1.asr.api.speechmatics.com/v2",
+      "ORPHAN_MIN_AGE_HOURS": "24",
+      "SM_JOB_MAX_AGE_MINUTES": "120"
+     }
+    },
+    "Handler": "index.handler",
+    "LoggingConfig": {
+     "LogGroup": {
+      "Ref": "PurgeLogsDE24CD99"
+     }
+    },
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "PurgeServiceRoleE686554B",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs24.x",
+    "Timeout": 900
+   },
+   "DependsOn": [
+    "PurgeServiceRoleDefaultPolicy2E56B6FF",
+    "PurgeServiceRoleE686554B"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Purge/Resource",
+    "aws:asset:path": "asset.6b1a1c60176591972eb3da6d7b2930e05fe41bfde8dd513033d0e050f7cb50b1",
+    "aws:asset:is-bundled": true,
+    "aws:asset:property": "Code"
+   }
+  },
+  "NightlyPurgeDE861A69": {
+   "Type": "AWS::Events::Rule",
+   "Properties": {
+    "ScheduleExpression": "cron(15 2 * * ? *)",
+    "State": "ENABLED",
+    "Targets": [
+     {
+      "Arn": {
+       "Fn::GetAtt": [
+        "PurgeA5E825D9",
+        "Arn"
+       ]
+      },
+      "Id": "Target0",
+      "Input": "{\"scheduled\":true,\"mode\":\"nightly\"}"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/NightlyPurge/Resource"
+   }
+  },
+  "NightlyPurgeAllowEventRuleDentomicAppPurgeA8B55649CE240069": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "PurgeA5E825D9",
+      "Arn"
+     ]
+    },
+    "Principal": "events.amazonaws.com",
+    "SourceArn": {
+     "Fn::GetAtt": [
+      "NightlyPurgeDE861A69",
+      "Arn"
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/NightlyPurge/AllowEventRuleDentomicAppPurgeA8B55649"
+   }
+  },
+  "HourlySupplierCleanup61AAF428": {
+   "Type": "AWS::Events::Rule",
+   "Properties": {
+    "ScheduleExpression": "cron(45 * * * ? *)",
+    "State": "ENABLED",
+    "Targets": [
+     {
+      "Arn": {
+       "Fn::GetAtt": [
+        "PurgeA5E825D9",
+        "Arn"
+       ]
+      },
+      "Id": "Target0",
+      "Input": "{\"scheduled\":true,\"mode\":\"supplier\"}"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/HourlySupplierCleanup/Resource"
+   }
+  },
+  "HourlySupplierCleanupAllowEventRuleDentomicAppPurgeA8B55649369BCF29": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "PurgeA5E825D9",
+      "Arn"
+     ]
+    },
+    "Principal": "events.amazonaws.com",
+    "SourceArn": {
+     "Fn::GetAtt": [
+      "HourlySupplierCleanup61AAF428",
+      "Arn"
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/HourlySupplierCleanup/AllowEventRuleDentomicAppPurgeA8B55649"
+   }
+  },
+  "SupplierCleanupFailures254F1248": {
+   "Type": "AWS::Logs::MetricFilter",
+   "Properties": {
+    "FilterPattern": "\"cleanup_failed\" \"retentionAlert\"",
+    "LogGroupName": {
+     "Ref": "PurgeLogsDE24CD99"
+    },
+    "MetricTransformations": [
+     {
+      "MetricName": "CleanupFailure",
+      "MetricNamespace": "Dentomic/Retention",
+      "MetricValue": "1"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/SupplierCleanupFailures/Resource"
+   }
+  },
+  "OperationalAlertsKey97E49550": {
+   "Type": "AWS::KMS::Key",
+   "Properties": {
+    "Description": "Dentomic operational notification encryption",
+    "EnableKeyRotation": true,
+    "KeyPolicy": {
+     "Statement": [
+      {
+       "Action": "kms:*",
+       "Effect": "Allow",
+       "Principal": {
+        "AWS": {
+         "Fn::Join": [
+          "",
+          [
+           "arn:",
+           {
+            "Ref": "AWS::Partition"
+           },
+           ":iam::797205944334:root"
+          ]
+         ]
+        }
+       },
+       "Resource": "*"
+      },
+      {
+       "Action": [
+        "kms:Decrypt",
+        "kms:GenerateDataKey*"
+       ],
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "cloudwatch.amazonaws.com"
+       },
+       "Resource": "*"
+      }
+     ],
+     "Version": "2012-10-17"
+    }
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/OperationalAlertsKey/Resource"
+   }
+  },
+  "OperationalAlerts395A5A6D": {
+   "Type": "AWS::SNS::Topic",
+   "Properties": {
+    "DisplayName": "Dentomic Operational Alerts",
+    "KmsMasterKeyId": {
+     "Fn::GetAtt": [
+      "OperationalAlertsKey97E49550",
+      "Arn"
+     ]
+    },
+    "TopicName": "dentomic-operational-alerts"
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/OperationalAlerts/Resource"
+   }
+  },
+  "OperationalAlertsPolicy33AD9295": {
+   "Type": "AWS::SNS::TopicPolicy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sns:Publish",
+       "Condition": {
+        "StringEquals": {
+         "aws:SourceAccount": "797205944334"
+        },
+        "ArnLike": {
+         "aws:SourceArn": "arn:aws:cloudwatch:eu-west-2:797205944334:alarm:DentomicApp-*"
+        }
+       },
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "cloudwatch.amazonaws.com"
+       },
+       "Resource": {
+        "Ref": "OperationalAlerts395A5A6D"
+       },
+       "Sid": "0"
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "Topics": [
+     {
+      "Ref": "OperationalAlerts395A5A6D"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/OperationalAlerts/Policy/Resource"
+   }
+  },
+  "SupplierCleanupAlarm579C2648": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "AlarmActions": [
+     {
+      "Ref": "OperationalAlerts395A5A6D"
+     }
+    ],
+    "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+    "EvaluationPeriods": 1,
+    "MetricName": "CleanupFailure",
+    "Namespace": "Dentomic/Retention",
+    "Period": 3600,
+    "Statistic": "Sum",
+    "Threshold": 1,
+    "TreatMissingData": "notBreaching"
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/SupplierCleanupAlarm/Resource"
+   }
+  },
+  "HourlySupplierHeartbeat65EB3221": {
+   "Type": "AWS::Logs::MetricFilter",
+   "Properties": {
+    "FilterPattern": "\"heartbeat\" \"hourly_supplier_success\"",
+    "LogGroupName": {
+     "Ref": "PurgeLogsDE24CD99"
+    },
+    "MetricTransformations": [
+     {
+      "MetricName": "HourlySupplierSuccess",
+      "MetricNamespace": "Dentomic/Retention",
+      "MetricValue": "1"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/HourlySupplierHeartbeat/Resource"
+   }
+  },
+  "HourlySupplierMissingAlarm035FDA41": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "ActionsEnabled": true,
+    "AlarmActions": [
+     {
+      "Ref": "OperationalAlerts395A5A6D"
+     }
+    ],
+    "AlarmDescription": "No successful HourlySupplier cleanup heartbeat",
+    "ComparisonOperator": "LessThanThreshold",
+    "DatapointsToAlarm": 2,
+    "EvaluationPeriods": 2,
+    "MetricName": "HourlySupplierSuccess",
+    "Namespace": "Dentomic/Retention",
+    "Period": 3600,
+    "Statistic": "Sum",
+    "Threshold": 1,
+    "TreatMissingData": "breaching"
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/HourlySupplierMissingAlarm/Resource"
+   }
+  },
+  "NightlyPurgeHeartbeat317BEDFC": {
+   "Type": "AWS::Logs::MetricFilter",
+   "Properties": {
+    "FilterPattern": "\"heartbeat\" \"nightly_purge_success\"",
+    "LogGroupName": {
+     "Ref": "PurgeLogsDE24CD99"
+    },
+    "MetricTransformations": [
+     {
+      "MetricName": "NightlyPurgeSuccess",
+      "MetricNamespace": "Dentomic/Retention",
+      "MetricValue": "1"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/NightlyPurgeHeartbeat/Resource"
+   }
+  },
+  "NightlyPurgeMissingAlarmDBAB5738": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "ActionsEnabled": false,
+    "AlarmActions": [
+     {
+      "Ref": "OperationalAlerts395A5A6D"
+     }
+    ],
+    "AlarmDescription": "No successful NightlyPurge cleanup heartbeat",
+    "ComparisonOperator": "LessThanThreshold",
+    "DatapointsToAlarm": 26,
+    "EvaluationPeriods": 26,
+    "MetricName": "NightlyPurgeSuccess",
+    "Namespace": "Dentomic/Retention",
+    "Period": 3600,
+    "Statistic": "Sum",
+    "Threshold": 1,
+    "TreatMissingData": "breaching"
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/NightlyPurgeMissingAlarm/Resource"
+   }
+  },
+  "ApiF70053CD": {
+   "Type": "AWS::ApiGatewayV2::Api",
+   "Properties": {
+    "CorsConfiguration": {
+     "AllowHeaders": [
+      "authorization",
+      "content-type"
+     ],
+     "AllowMethods": [
+      "GET",
+      "POST",
+      "PUT",
+      "DELETE"
+     ],
+     "AllowOrigins": [
+      "https://app.dentomic.co.uk",
+      "https://www.dentomic.co.uk",
+      "http://localhost:5173"
+     ],
+     "MaxAge": 3600
+    },
+    "Name": "dentomic-api",
+    "ProtocolType": "HTTP"
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Api/Resource"
+   }
+  },
+  "ApiDefaultStage189A7074": {
+   "Type": "AWS::ApiGatewayV2::Stage",
+   "Properties": {
+    "ApiId": {
+     "Ref": "ApiF70053CD"
+    },
+    "AutoDeploy": true,
+    "DefaultRouteSettings": {
+     "ThrottlingBurstLimit": 40,
+     "ThrottlingRateLimit": 20
+    },
+    "StageName": "$default"
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Api/DefaultStage/Resource"
+   }
+  },
+  "ApiGETdatacolDataInt642F0F1D": {
+   "Type": "AWS::ApiGatewayV2::Integration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "ApiF70053CD"
+    },
+    "IntegrationType": "AWS_PROXY",
+    "IntegrationUri": {
+     "Fn::GetAtt": [
+      "Data666C94C7",
+      "Arn"
+     ]
+    },
+    "PayloadFormatVersion": "2.0"
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Api/GET--data--{col}/DataInt/Resource"
+   }
+  },
+  "ApiGETdatacolDataIntPermissionACFDAD02": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "Data666C94C7",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-west-2:797205944334:",
+       {
+        "Ref": "ApiF70053CD"
+       },
+       "/*/*/data/{col}"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Api/GET--data--{col}/DataInt-Permission"
+   }
+  },
+  "ApiGETdatacol75E5BF41": {
+   "Type": "AWS::ApiGatewayV2::Route",
+   "Properties": {
+    "ApiId": {
+     "Ref": "ApiF70053CD"
+    },
+    "AuthorizationType": "JWT",
+    "AuthorizerId": {
+     "Ref": "ApiCognitoJwt1870F097"
+    },
+    "RouteKey": "GET /data/{col}",
+    "Target": {
+     "Fn::Join": [
+      "",
+      [
+       "integrations/",
+       {
+        "Ref": "ApiGETdatacolDataInt642F0F1D"
+       }
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Api/GET--data--{col}/Resource"
+   }
+  },
+  "ApiCognitoJwt1870F097": {
+   "Type": "AWS::ApiGatewayV2::Authorizer",
+   "Properties": {
+    "ApiId": {
+     "Ref": "ApiF70053CD"
+    },
+    "AuthorizerType": "JWT",
+    "IdentitySource": [
+     "$request.header.Authorization"
+    ],
+    "JwtConfiguration": {
+     "Audience": [
+      {
+       "Ref": "CliniciansWebApp429E2238"
+      }
+     ],
+     "Issuer": {
+      "Fn::Join": [
+       "",
+       [
+        "https://cognito-idp.eu-west-2.amazonaws.com/",
+        {
+         "Ref": "Clinicians620D432B"
+        }
+       ]
+      ]
+     }
+    },
+    "Name": "CognitoJwt"
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Api/CognitoJwt/Resource"
+   }
+  },
+  "ApiPOSTdatacolDataIntPermission0AD30AE5": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "Data666C94C7",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-west-2:797205944334:",
+       {
+        "Ref": "ApiF70053CD"
+       },
+       "/*/*/data/{col}"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Api/POST--data--{col}/DataInt-Permission"
+   }
+  },
+  "ApiPOSTdatacol2C63D752": {
+   "Type": "AWS::ApiGatewayV2::Route",
+   "Properties": {
+    "ApiId": {
+     "Ref": "ApiF70053CD"
+    },
+    "AuthorizationType": "JWT",
+    "AuthorizerId": {
+     "Ref": "ApiCognitoJwt1870F097"
+    },
+    "RouteKey": "POST /data/{col}",
+    "Target": {
+     "Fn::Join": [
+      "",
+      [
+       "integrations/",
+       {
+        "Ref": "ApiGETdatacolDataInt642F0F1D"
+       }
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Api/POST--data--{col}/Resource"
+   }
+  },
+  "ApiPUTdatacolidDataIntPermission10BA710D": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "Data666C94C7",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-west-2:797205944334:",
+       {
+        "Ref": "ApiF70053CD"
+       },
+       "/*/*/data/{col}/{id}"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Api/PUT--data--{col}--{id}/DataInt-Permission"
+   }
+  },
+  "ApiPUTdatacolidFFAC7DDA": {
+   "Type": "AWS::ApiGatewayV2::Route",
+   "Properties": {
+    "ApiId": {
+     "Ref": "ApiF70053CD"
+    },
+    "AuthorizationType": "JWT",
+    "AuthorizerId": {
+     "Ref": "ApiCognitoJwt1870F097"
+    },
+    "RouteKey": "PUT /data/{col}/{id}",
+    "Target": {
+     "Fn::Join": [
+      "",
+      [
+       "integrations/",
+       {
+        "Ref": "ApiGETdatacolDataInt642F0F1D"
+       }
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Api/PUT--data--{col}--{id}/Resource"
+   }
+  },
+  "ApiDELETEdatacolidDataIntPermission70371255": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "Data666C94C7",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-west-2:797205944334:",
+       {
+        "Ref": "ApiF70053CD"
+       },
+       "/*/*/data/{col}/{id}"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Api/DELETE--data--{col}--{id}/DataInt-Permission"
+   }
+  },
+  "ApiDELETEdatacolidE60CB258": {
+   "Type": "AWS::ApiGatewayV2::Route",
+   "Properties": {
+    "ApiId": {
+     "Ref": "ApiF70053CD"
+    },
+    "AuthorizationType": "JWT",
+    "AuthorizerId": {
+     "Ref": "ApiCognitoJwt1870F097"
+    },
+    "RouteKey": "DELETE /data/{col}/{id}",
+    "Target": {
+     "Fn::Join": [
+      "",
+      [
+       "integrations/",
+       {
+        "Ref": "ApiGETdatacolDataInt642F0F1D"
+       }
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Api/DELETE--data--{col}--{id}/Resource"
+   }
+  },
+  "ApiPOSTtranscribeuploadTranscribeInt5E1AD146": {
+   "Type": "AWS::ApiGatewayV2::Integration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "ApiF70053CD"
+    },
+    "IntegrationType": "AWS_PROXY",
+    "IntegrationUri": {
+     "Fn::GetAtt": [
+      "Transcribe1417A260",
+      "Arn"
+     ]
+    },
+    "PayloadFormatVersion": "2.0"
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Api/POST--transcribe--upload/TranscribeInt/Resource"
+   }
+  },
+  "ApiPOSTtranscribeuploadTranscribeIntPermissionCAD11DDC": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "Transcribe1417A260",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-west-2:797205944334:",
+       {
+        "Ref": "ApiF70053CD"
+       },
+       "/*/*/transcribe/upload"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Api/POST--transcribe--upload/TranscribeInt-Permission"
+   }
+  },
+  "ApiPOSTtranscribeupload83F99C8C": {
+   "Type": "AWS::ApiGatewayV2::Route",
+   "Properties": {
+    "ApiId": {
+     "Ref": "ApiF70053CD"
+    },
+    "AuthorizationType": "JWT",
+    "AuthorizerId": {
+     "Ref": "ApiCognitoJwt1870F097"
+    },
+    "RouteKey": "POST /transcribe/upload",
+    "Target": {
+     "Fn::Join": [
+      "",
+      [
+       "integrations/",
+       {
+        "Ref": "ApiPOSTtranscribeuploadTranscribeInt5E1AD146"
+       }
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Api/POST--transcribe--upload/Resource"
+   }
+  },
+  "ApiPOSTtranscribestartTranscribeIntPermission2CF90357": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "Transcribe1417A260",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-west-2:797205944334:",
+       {
+        "Ref": "ApiF70053CD"
+       },
+       "/*/*/transcribe/start"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Api/POST--transcribe--start/TranscribeInt-Permission"
+   }
+  },
+  "ApiPOSTtranscribestartBE0D67EC": {
+   "Type": "AWS::ApiGatewayV2::Route",
+   "Properties": {
+    "ApiId": {
+     "Ref": "ApiF70053CD"
+    },
+    "AuthorizationType": "JWT",
+    "AuthorizerId": {
+     "Ref": "ApiCognitoJwt1870F097"
+    },
+    "RouteKey": "POST /transcribe/start",
+    "Target": {
+     "Fn::Join": [
+      "",
+      [
+       "integrations/",
+       {
+        "Ref": "ApiPOSTtranscribeuploadTranscribeInt5E1AD146"
+       }
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Api/POST--transcribe--start/Resource"
+   }
+  },
+  "ApiPOSTtranscriberttokenTranscribeIntPermission1E03BF55": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "Transcribe1417A260",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-west-2:797205944334:",
+       {
+        "Ref": "ApiF70053CD"
+       },
+       "/*/*/transcribe/rt-token"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Api/POST--transcribe--rt-token/TranscribeInt-Permission"
+   }
+  },
+  "ApiPOSTtranscriberttokenC62CC178": {
+   "Type": "AWS::ApiGatewayV2::Route",
+   "Properties": {
+    "ApiId": {
+     "Ref": "ApiF70053CD"
+    },
+    "AuthorizationType": "JWT",
+    "AuthorizerId": {
+     "Ref": "ApiCognitoJwt1870F097"
+    },
+    "RouteKey": "POST /transcribe/rt-token",
+    "Target": {
+     "Fn::Join": [
+      "",
+      [
+       "integrations/",
+       {
+        "Ref": "ApiPOSTtranscribeuploadTranscribeInt5E1AD146"
+       }
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Api/POST--transcribe--rt-token/Resource"
+   }
+  },
+  "ApiGETtranscribejobIdTranscribeIntPermission3C8D18FD": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "Transcribe1417A260",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-west-2:797205944334:",
+       {
+        "Ref": "ApiF70053CD"
+       },
+       "/*/*/transcribe/{jobId}"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Api/GET--transcribe--{jobId}/TranscribeInt-Permission"
+   }
+  },
+  "ApiGETtranscribejobId102FC056": {
+   "Type": "AWS::ApiGatewayV2::Route",
+   "Properties": {
+    "ApiId": {
+     "Ref": "ApiF70053CD"
+    },
+    "AuthorizationType": "JWT",
+    "AuthorizerId": {
+     "Ref": "ApiCognitoJwt1870F097"
+    },
+    "RouteKey": "GET /transcribe/{jobId}",
+    "Target": {
+     "Fn::Join": [
+      "",
+      [
+       "integrations/",
+       {
+        "Ref": "ApiPOSTtranscribeuploadTranscribeInt5E1AD146"
+       }
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Api/GET--transcribe--{jobId}/Resource"
+   }
+  },
+  "ApiDELETEtranscribejobIdTranscribeIntPermissionB2950D42": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "Transcribe1417A260",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-west-2:797205944334:",
+       {
+        "Ref": "ApiF70053CD"
+       },
+       "/*/*/transcribe/{jobId}"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Api/DELETE--transcribe--{jobId}/TranscribeInt-Permission"
+   }
+  },
+  "ApiDELETEtranscribejobId67E8B0EE": {
+   "Type": "AWS::ApiGatewayV2::Route",
+   "Properties": {
+    "ApiId": {
+     "Ref": "ApiF70053CD"
+    },
+    "AuthorizationType": "JWT",
+    "AuthorizerId": {
+     "Ref": "ApiCognitoJwt1870F097"
+    },
+    "RouteKey": "DELETE /transcribe/{jobId}",
+    "Target": {
+     "Fn::Join": [
+      "",
+      [
+       "integrations/",
+       {
+        "Ref": "ApiPOSTtranscribeuploadTranscribeInt5E1AD146"
+       }
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Api/DELETE--transcribe--{jobId}/Resource"
+   }
+  },
+  "ApiGETaudiosessionIdTranscribeIntPermission3381AB29": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "Transcribe1417A260",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-west-2:797205944334:",
+       {
+        "Ref": "ApiF70053CD"
+       },
+       "/*/*/audio/{sessionId}"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Api/GET--audio--{sessionId}/TranscribeInt-Permission"
+   }
+  },
+  "ApiGETaudiosessionIdAFAF2538": {
+   "Type": "AWS::ApiGatewayV2::Route",
+   "Properties": {
+    "ApiId": {
+     "Ref": "ApiF70053CD"
+    },
+    "AuthorizationType": "JWT",
+    "AuthorizerId": {
+     "Ref": "ApiCognitoJwt1870F097"
+    },
+    "RouteKey": "GET /audio/{sessionId}",
+    "Target": {
+     "Fn::Join": [
+      "",
+      [
+       "integrations/",
+       {
+        "Ref": "ApiPOSTtranscribeuploadTranscribeInt5E1AD146"
+       }
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Api/GET--audio--{sessionId}/Resource"
+   }
+  },
+  "ApiDELETEaudiosessionIdTranscribeIntPermission379DA7BF": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "Transcribe1417A260",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:eu-west-2:797205944334:",
+       {
+        "Ref": "ApiF70053CD"
+       },
+       "/*/*/audio/{sessionId}"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Api/DELETE--audio--{sessionId}/TranscribeInt-Permission"
+   }
+  },
+  "ApiDELETEaudiosessionIdF33B44BB": {
+   "Type": "AWS::ApiGatewayV2::Route",
+   "Properties": {
+    "ApiId": {
+     "Ref": "ApiF70053CD"
+    },
+    "AuthorizationType": "JWT",
+    "AuthorizerId": {
+     "Ref": "ApiCognitoJwt1870F097"
+    },
+    "RouteKey": "DELETE /audio/{sessionId}",
+    "Target": {
+     "Fn::Join": [
+      "",
+      [
+       "integrations/",
+       {
+        "Ref": "ApiPOSTtranscribeuploadTranscribeInt5E1AD146"
+       }
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/Api/DELETE--audio--{sessionId}/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/11S227bMAz9lr4rWpE9bK9Jh25F1y3w2ueAkTWXiSwaEpUgE/zv08WJgwKGz8VHIkVrKZdfvsr7Ozj5hWoPC4M7Gf8wqINI1jYq6iwyyfjmtdsQGfHw1175hXyjHtDefpqci3wwqC3fBmbnBSx0uv1JHdq1A9ui7UbRni301KZuXmFndA4WMgr/WcZ1UAddVk+swoYMqvNsT7qKNfi02lDnZUzFvjsKQ45e+Ytmh+oRDWtXGrvRaSH0uxa2llq99/JXgcdgFSNZgdDL2FDts+DcSmW57y14r9nLVYZpQxlT5LrPhby5OugKG+169D75o9DHNLZ0giZMxUKeyaFP1rMu9RKkYjYZrzSgKpMrpLznvm7kKJSh0J6A1buMKwOuz4lCRgEDdsD6BOfjUsYfzMNqwPI9QZbpvnSlmUqy1VDgyp4s685BOV6KfJBzbhX4nRz+q7Of1TiKRnsKTpUSvwMPgUUZYS5XLkv+KXLvPx2X9zI/d3uPuHDBMvZaNhX/A99u803rAgAA"
+   },
+   "Metadata": {
+    "aws:cdk:path": "DentomicApp/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "EntitlementsTable": {
+   "Value": {
+    "Ref": "Entitlements6FD9A797"
+   }
+  },
+  "OperationalAlertsTopicArn": {
+   "Value": {
+    "Ref": "OperationalAlerts395A5A6D"
+   }
+  },
+  "Region": {
+   "Value": "eu-west-2"
+  },
+  "UserPoolId": {
+   "Value": {
+    "Ref": "Clinicians620D432B"
+   }
+  },
+  "ClientId": {
+   "Value": {
+    "Ref": "CliniciansWebApp429E2238"
+   }
+  },
+  "AuthDomain": {
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Ref": "CliniciansLogin6778EA0C"
+      },
+      ".auth.eu-west-2.amazoncognito.com"
+     ]
+    ]
+   }
+  },
+  "ApiUrl": {
+   "Value": {
+    "Fn::GetAtt": [
+     "ApiF70053CD",
+     "ApiEndpoint"
+    ]
+   }
+  },
+  "AiUrl": {
+   "Value": {
+    "Fn::GetAtt": [
+     "AiFunctionUrl661E4FEC",
+     "FunctionUrl"
+    ]
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

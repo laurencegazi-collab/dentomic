@@ -1,0 +1,92 @@
+/* Dentomic / clinical workspace — quiet, architectural blue edges.
+   Keep the public landing and sign-in unchanged. No animation or layout reflow. */
+body:not(.signed-out) {
+  --dn-edge: #c4dbe8;
+  --dn-edge-active: #89b8d3;
+  --dn-edge-light: #eff7fb;
+  --dn-lift: 0 5px 19px rgba(9,32,50,.045), 0 1px 2px rgba(9,32,50,.025);
+}
+body:not(.signed-out):not(.home-on) #apptPane,
+body:not(.signed-out):not(.home-on) .dn-output,
+body:not(.signed-out):not(.home-on) .dn-tool,
+body:not(.signed-out) .dn-sonic-dialog,
+body:not(.signed-out) .tplwin,
+body:not(.signed-out) .rate,
+body:not(.signed-out) .accard {
+  border: 1px solid var(--dn-edge);
+  box-shadow: var(--dn-lift), inset 0 1px 0 rgba(255,255,255,.92);
+}
+/* Clinical notes take precedence: a single stronger outline and soft, diffuse light. */
+body:not(.signed-out):not(.home-on) .dn-output {
+  border-color: #80b5d5;
+  box-shadow: 0 0 0 2px rgba(35,145,209,.055), 0 0 23px rgba(35,145,209,.10), 0 12px 32px rgba(9,32,50,.065), inset 0 1px 0 #fff;
+}
+body:not(.signed-out):not(.home-on) .dn-output:focus-within {
+  border-color: #6da9cc;
+  box-shadow: 0 0 0 2px rgba(35,145,209,.08), 0 0 26px rgba(35,145,209,.12), 0 12px 32px rgba(9,32,50,.065);
+}
+body:not(.signed-out):not(.home-on) #apptPane {
+  background: linear-gradient(155deg,#fff 74%,#f6fafc);
+}
+body:not(.signed-out):not(.home-on) .dn-tool {
+  background: linear-gradient(150deg,#fff 65%,#f5f9fc);
+}
+body:not(.signed-out):not(.home-on) .dn-tool[open] {
+  border-color: #abcbdc;
+  box-shadow: var(--dn-lift), inset 0 2px 0 #e4f1f8;
+}
+body:not(.signed-out):not(.home-on) .dn-tool:hover,
+body:not(.signed-out):not(.home-on) .dn-tool:focus-within {
+  border-color: var(--dn-edge-active);
+}
+body:not(.signed-out):not(.home-on) .dn-tool-icon {
+  background: linear-gradient(145deg,#f0f8fd,#e2eff7);
+  box-shadow: inset 0 0 0 1px rgba(35,145,209,.09);
+  color: #2175a7;
+}
+body:not(.signed-out):not(.home-on) .sidebar {border-right:1px solid var(--dn-edge);}
+body:not(.signed-out):not(.home-on) .sidebar .ss-item.current {
+  background:#fff;
+  box-shadow: inset 3px 0 #2391d1, inset 0 0 0 1px #b8d4e5, 0 3px 10px rgba(9,32,50,.045);
+}
+body:not(.signed-out):not(.home-on) .sidebar .ss-item:not(.current):hover {background:#f0f6fa;}
+/* Subpanels: outlines instead of repeated halos, so the notes window stays the hero. */
+body:not(.signed-out):not(.home-on) :is(#transcriptBox,#previewBox,#recBox,.dn-auto-docs,.dn-draft,.pclive,.pcwrap,.pcstats,.pcpreview,.bspwrap,.checkline),
+body:not(.signed-out) :is(.dn-calibration,.perfcard,.stylecard,.coachbox) {
+  border-color: var(--dn-edge);
+}
+body:not(.signed-out):not(.home-on) :is(#transcriptBox,#previewBox,.dn-auto-docs,.dn-draft,.pclive,.pcwrap,.pcstats),
+body:not(.signed-out) :is(.dn-calibration,.perfcard,.stylecard) {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.78);
+}
+body:not(.signed-out):not(.home-on) #noteDoc {
+  border-color: #bfd6e4;
+  box-shadow: inset 0 1px 2px rgba(9,32,50,.025);
+}
+body:not(.signed-out):not(.home-on) #noteDoc:focus {border-color:var(--dn-edge-active);}
+body:not(.signed-out):not(.home-on) .dn-output .tabs {
+  border-bottom-color:#c9dce7;
+}
+body:not(.signed-out):not(.home-on) .dn-output .tab[aria-selected=true] {
+  background:linear-gradient(180deg,transparent,#edf6fb);
+  border-bottom-color:#2391d1;
+}
+body:not(.signed-out):not(.home-on) #critique {
+  border-color:var(--dn-edge-active);
+  box-shadow:0 12px 35px rgba(9,32,50,.10);
+}
+body:not(.signed-out) .dn-sonic-dialog,
+body:not(.signed-out) .tplwin,
+body:not(.signed-out) .rate {
+  box-shadow:0 0 0 1px rgba(35,145,209,.08),0 22px 68px rgba(9,32,50,.20);
+}
+/* A subtle keyboard focus treatment, not an extra glowing border on every button. */
+body:not(.signed-out):not(.home-on) :is(.dn-output,.dn-tool,#apptPane,.sidebar) :focus-visible {
+  outline:2px solid #398bc0;outline-offset:2px;
+}
+/* Keep the existing navy masthead legible in the signed-in workspace. */
+body:not(.signed-out):not(.home-on) .topbar {
+  background: #092032;
+  border-bottom: 1px solid #426b86;
+  box-shadow: 0 2px 12px rgba(9,32,50,.09);
+}

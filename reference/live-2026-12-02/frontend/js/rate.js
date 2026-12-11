@@ -1,0 +1,403 @@
+// ================= Rate my consultation =================
+// For any appointment with a template: once the recording has finished, the clinician can ask for a
+// private AI analysis of how the consultation went, scored out of 100, with what went well and what to
+// try next time. It is based only on the words in the transcript: it can't see the mouth, hear tone of
+// voice or judge whether the findings were right, so the clinical part is about what was covered and
+// explained, not clinical accuracy.
+//   Communication (60): rapport and tone 15 · listening 15 · questions and history 15 · explanation and shared decisions 15
+//   Clinical coverage (30): the examination template's areas, as heard in the consultation
+//   Structure and close (10): agenda, summary, checking understanding, next steps, chance to ask questions
+// The total is added up here from the parts, so it always matches the breakdown. A dictated summary is
+// rated on content only. Ratings are kept in this browser (score and date only, no patient details) so the
+// clinician can see their trend. Nothing goes into the note or the patient's record.
+// Each rating is also saved privately to the clinician's own store (with the day, time, appointment type and
+// the score for every category, never any patient details), so My performance can chart trends by category,
+// day of the week and time of day.
+(function () {
+  const RATE_TPLS = ["exam_new", "exam_recall"]; // check-ups; every other built-in template can be analysed too
+  const rateable = (id) => { const t = getTpl(id); return !!t && !t.freeform && !t.custom; };
+  const CATS = [
+    { id: "rapport", name: "Rapport and tone", max: 15, group: "comm", hint: "greeting, warmth, putting the patient at ease, empathy, respectful plain language" },
+    { id: "listening", name: "Listening", max: 15, group: "comm", hint: "letting the patient finish, picking up cues and concerns, acknowledging and reflecting back what they said" },
+    { id: "questions", name: "Questions and history", max: 15, group: "comm", hint: "open then focused questions; asking about concerns, expectations, symptoms, medical, dental and social history" },
+    { id: "explaining", name: "Explanation and shared decisions", max: 15, group: "comm", hint: "explaining findings in plain words, options including no treatment, risks, benefits and costs, checking understanding, involving the patient in the decision" },
+    { id: "coverage", name: "Clinical coverage", max: 30, group: "clin", hint: "the examination areas below, as heard in the consultation (said to the patient or dictated to the nurse)" },
+    { id: "close", name: "Structure and close", max: 10, group: "clin", hint: "a clear flow, summarising, next steps and recall, inviting questions, a warm close" },
+  ];
+  const BANDS = [[90, "Outstanding"], [80, "Excellent"], [70, "Very good"], [60, "Good"], [45, "Developing"], [0, "Room to grow"]];
+  const band = (n) => BANDS.find(([m]) => n >= m)[1];
+  let state = null, ctrl = null, auto = null; // auto: the analysis running by itself after drafting { note, ctrl }
+
+  const tplId = () => (note && !note.isExample && note.template) || currentTpl;
+  const words = () => $("transcript").value.trim().split(/\s+/).filter(Boolean).length;
+  function refresh() {
+    const exam = rateable(tplId()), demo = !!(note && note.demo);
+    const finished = demo || !["recording", "starting", "pausing", "paused", "stopping"].includes(rec.state);
+    const stored = !!(note && note.rateResult), busy = !!(auto && note && auto.note === note);
+    const has = demo || stored || busy || words() >= 60;
+    [$("rateHead"), $("rateNote")].forEach((b) => {
+      if (!b) return; b.hidden = !exam || !(sample || demo || stored) || !note; b.disabled = !has || (!finished && !stored && !busy);
+      b.classList.toggle("rated", stored && !busy);
+      b.title = busy ? "Analysing your consultation…" : stored ? "Your consultation analysis is ready" : !has ? "Record or paste the consultation first" : !finished ? "Stop the recording first" : "A private AI analysis of how the consultation went";
+    });
+    $("rateInfo").hidden = $("rateHead").hidden;
+  }
+  window.rateRefresh = refresh;
+  $("transcript").addEventListener("input", refresh);
+  ["loadEx", "clearT"].forEach((id) => $(id).addEventListener("click", () => setTimeout(refresh, 50)));
+
+  // ---------- history: private to the clinician, no patient details
+  // Signed in: one document per rating in the clinician's own store (kept until they delete it).
+  // Otherwise: this browser only. Older ratings kept in this browser (score and date) are moved across once.
+  const HKEY = "dn_ratings", LKEY = "dn_ratings_v2";
+  let dbRatings = null;
+  const readLocal = (k) => { try { const h = JSON.parse(localStorage.getItem(k) || "[]"); return Array.isArray(h) ? h : []; } catch (e) { return []; } };
+  const fromLegacy = (x) => ({ id: "L" + x.d + Math.random().toString(36).slice(2, 5), at: `${x.d}T12:00:00`, total: x.s, tpl: x.t || "", dictation: !!x.c, scores: null, legacy: true });
+  function clean(r) {
+    if (!r || typeof r.total !== "number" || isNaN(Date.parse(r.at))) return null;
+    const sc = {}; CATS.forEach((c) => { const v = r.scores && r.scores[c.id]; sc[c.id] = typeof v === "number" ? Math.max(0, Math.min(c.max, v)) : null; });
+    return { id: String(r.id || ""), themes: Array.isArray(r.themes) ? r.themes.filter((x) => typeof x === "string").slice(0, 4) : [], demo: !!r.demo, at: r.at, total: Math.max(0, Math.min(100, Math.round(r.total))), tpl: String(r.tpl || ""), dictation: !!r.dictation, scores: r.scores ? sc : null, legacy: !!r.legacy, s: r.total, c: !!r.dictation };
+  }
+  function allRatings() {
+    const list = [...(dbRatings || [...readLocal(HKEY).filter((x) => x && typeof x.s === "number").map(fromLegacy), ...readLocal(LKEY)]), ...(window.demoRatings ? demoRatings() : [])];
+    return list.map(clean).filter(Boolean).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+  }
+  const history = () => allRatings().slice(-30);
+  function remember(r) {
+    const now = r.at ? new Date(r.at) : new Date();
+    const rec = { type: "rating", at: now.toISOString(), dow: (now.getDay() + 6) % 7, hour: now.getHours() + now.getMinutes() / 60, tpl: r.t, total: r.s, dictation: !!r.c, scores: r.scores || null, themes: (r.themes || []).slice(0, 4) };
+    if (typeof notesCol !== "undefined" && notesCol) { notesCol.doc("r" + now.getTime()).set(rec).catch(() => {}); return; }
+    try { localStorage.setItem(LKEY, JSON.stringify([...readLocal(LKEY), { ...rec, id: "l" + now.getTime() }].slice(-500))); } catch (e) {}
+    renderPerfSummary();
+  }
+  window.rateApplyDocs = (docs) => {
+    dbRatings = docs;
+    const legacy = [...readLocal(HKEY).filter((x) => x && typeof x.s === "number").map(fromLegacy), ...readLocal(LKEY)];
+    if (legacy.length && notesCol) {
+      legacy.forEach((x, i) => notesCol.doc("r" + (Date.parse(x.at) || Date.now()) + "_" + i).set({ type: "rating", at: x.at, dow: (new Date(x.at).getDay() + 6) % 7, hour: new Date(x.at).getHours(), tpl: x.tpl, total: x.total, dictation: !!x.dictation, scores: x.scores || null, ...(x.legacy ? { legacy: true } : {}) }).catch(() => {}));
+      try { localStorage.removeItem(HKEY); localStorage.removeItem(LKEY); } catch (e) {}
+    }
+    renderPerfSummary(); if (!$("perfOverlay").hidden) renderPerf();
+  };
+
+  function checklist(t) {
+    const fs = templateFields(t).filter((f) => f.tier !== "G" && !["materials", "team", "la", "rx", "deviation", "treatment", "emergency"].includes(f.id));
+    return fs.map((f) => `- ${f.label}${f.hint ? ` (${f.hint})` : ""}${f.tier === "R" ? " [required]" : f.tier === "C" ? " [when relevant]" : ""}`).join("\n");
+  }
+  function buildPrompt(t, transcript) {
+    const themes = [...new Set(history().slice(-8).flatMap((x) => x.themes || []))].slice(0, 12);
+    return `You are an experienced UK dental educator giving a dentist private, friendly feedback on how they ran a ${t.name.toLowerCase()}, from the consultation transcript alone. This is a private AI analysis for the dentist's own reflection, not a formal assessment: be specific, fair and honest.
+
+Transcript (names and contact details removed; speakers are not labelled, so work out who is speaking from context; parts may be the dentist dictating findings to the nurse):
+"""
+${transcript}
+"""
+
+Score each part (whole numbers):
+${CATS.map((c) => `- ${c.id} (0 to ${c.max}): ${c.name}: ${c.hint}`).join("\n")}
+
+Areas for "coverage" (from the practice's ${t.name} template, following GDC and CQC record-keeping expectations):
+${checklist(t)}
+
+Return JSON only:
+{"mode":"conversation","summary":"...","scores":{"rapport":0,"listening":0,"questions":0,"explaining":0,"coverage":0,"close":0},"comments":{"rapport":"...","listening":"...","questions":"...","explaining":"...","coverage":"...","close":"..."},"strengths":[{"text":"...","quote":"..."}],"improvements":[{"text":"...","try":"...","quote":"...","theme":"..."}],"coverage":[{"area":"...","status":"covered"}],"highlight":{"text":"...","quote":"..."},"patientPerspective":{"clear":"what a lay reader could understand from the words used","unclear":"technical terms or unanswered questions with examples","suggestion":"one plain-language communication improvement"}}
+
+Rules:
+1. Base everything on the transcript. You can't see the patient's mouth, hear tone of voice or see body language, so judge tone only from the words used, and never judge whether a clinical finding or diagnosis was correct: rate whether areas were covered and explained.
+2. "mode": "conversation" if the patient can be heard taking part; "dictation" if it is mainly the dentist dictating a summary, in which case give 0 for rapport, listening, questions and explaining, and rate coverage and close only.
+3. Judge the consultation against what this appointment needed, not against every possible appointment. When no treatment was needed or proposed (for example a healthy check-up), there is nothing to discuss in options, risks, benefits or costs: that is not a gap, and "explaining" is scored on how clearly the findings, prevention advice and next steps were explained. Likewise radiographs that weren't due, or a referral that wasn't needed, are never marked down.
+4. Calibrate fairly: a competent, routine consultation usually scores 70 to 82 in total; 85 or more for genuinely excellent communication and thorough coverage; below 55 only for important gaps. Don't inflate or deflate scores.
+5. "comments": one short sentence per part explaining its score, referring to this consultation.
+6. Be specific to this consultation. Every strength and improvement must point to a particular moment or topic in it (for example "when you explained the wear on the upper front teeth…") and say what made it work or what would have helped there. Never give stock advice that could apply to any appointment (such as "summarise at the end", "check understanding" or "ask open questions") unless you tie it to the exact moment where it was missed and what it would have added for this patient. Fewer, sharper points are better than many general ones.
+7. "strengths": 2 to 4 things done well. "improvements": 1 to 3 practical changes, each with "try": what the dentist could have said at that moment, in natural UK English, and "theme": a 2 to 4 word label for the skill (for example "explaining wear findings"), with no patient details, use one of rapport, listening, questions, plain language, checking understanding, shared decisions, expectations, structure, follow-up, documentation. Where possible give "quote": the exact words from the transcript (5 to 25 words, copied word for word) that show it.${themes.length ? `
+8. Themes from this dentist's recent feedback: ${themes.join("; ")}. Don't repeat these unless this consultation clearly shows the same thing again; if it does, say what was different this time. Look for something new.` : ""}
+9. "coverage": one entry per examination area listed, "status" "covered", "partly", "not heard", or "n/a" when the area didn't apply to this appointment. Count an area as covered if it was said to the patient or dictated to the nurse. Score "coverage" only against the areas that apply.
+10. "summary": one or two encouraging sentences on what stood out in this consultation. "highlight": the best moment, with its quote.
+11. Patient perspective is a hypothetical plain-language reading, not actual patient perception or sentiment. Do not infer emotions, satisfaction or consent; identify only observable communication. If dictated summary or insufficient evidence, return empty patientPerspective fields. Do not offer clinical advice.
+12. Speak to the dentist as "you". Never include names, dates of birth, contact details or placeholders such as [NAME_1]. UK spelling.`;
+  }
+
+  // ---------- running it
+  // The analysis runs by itself as soon as the note is drafted (the Rate buttons fill like a progress bar),
+  // and the result is kept with the saved note, so it can be opened for as long as the note is kept, even after
+  // the transcript has gone. "Rate again" needs the transcript.
+  const S = (v, n) => (typeof v === "string" ? v.replace(/\[(?:NAME|DOB|PHONE|ID|POSTCODE|EMAIL)_\d+\]/g, "").replace(/\s{2,}/g, " ").trim().slice(0, n || 400) : "");
+  async function analyse(t, signal) {
+    const tr = redact($("transcript").value.trim()).text, said = normQ(tr);
+    const out = await askJSON(buildPrompt(t, tr), useModel("lens", { signal }));
+    const Q = (q) => { const s = S(q, 300); return s && quoteFound(s, said) ? s : ""; };
+    const dictation = out && out.mode === "dictation";
+    const scores = {}, comments = {};
+    CATS.forEach((cat) => {
+      const v = Math.round(Number(out && out.scores && out.scores[cat.id]));
+      scores[cat.id] = dictation && cat.group === "comm" ? null : Math.max(0, Math.min(cat.max, Number.isFinite(v) ? v : 0));
+      comments[cat.id] = S(out && out.comments && out.comments[cat.id], 300);
+    });
+    const counted = CATS.filter((cat) => scores[cat.id] != null);
+    const raw = counted.reduce((a, cat) => a + scores[cat.id], 0), max = counted.reduce((a, cat) => a + cat.max, 0);
+    const total = Math.round((raw / max) * 100);
+    const list = (arr, n) => (Array.isArray(arr) ? arr : []).filter((x) => x && S(x.text)).slice(0, n || 4);
+    const improvements = list(out && out.improvements, 3).map((x) => ({ text: S(x.text), try: S(x.try, 300), quote: Q(x.quote), theme: ["rapport","listening","questions","plain language","checking understanding","shared decisions","expectations","structure","follow-up","documentation"].includes(S(x.theme,40).toLowerCase()) ? S(x.theme,40).toLowerCase() : "communication" }));
+    return {
+      tpl: t.name, tplId: t.id, dictation, total, scores, comments, summary: S(out && out.summary, 500),
+      patientPerspective: dictation ? null : { clear: S(out?.patientPerspective?.clear, 500), unclear: S(out?.patientPerspective?.unclear, 500), suggestion: S(out?.patientPerspective?.suggestion, 500) },
+      strengths: list(out && out.strengths).map((x) => ({ text: S(x.text), quote: Q(x.quote) })),
+      improvements,
+      coverage: (Array.isArray(out && out.coverage) ? out.coverage : []).filter((x) => x && S(x.area)).slice(0, 25).map((x) => ({ area: S(x.area, 80), status: ["covered", "partly", "n/a"].includes(x.status) ? x.status : "not heard" })),
+      highlight: out && out.highlight && S(out.highlight.text) ? { text: S(out.highlight.text), quote: Q(out.highlight.quote) } : null,
+      at: new Date().toISOString(),
+    };
+  }
+  const forPanel = (r) => ({ ...r, prev: history().filter((x) => Date.parse(x.at) < Date.parse(r.at) - 1000), at: new Date(r.at) });
+  function keep(n, r) {
+    if (workspaceDeleting || note !== n || deletedHere.has(n.id)) return;
+    const ex = !!(n.isExample || $("transcript").value.trim() === ((window.EXAMPLES || {})[r.tplId] || {}).transcript); // examples aren't added to your trend
+    n.rateResult = r;
+    if (!ex) remember({ s: r.total, t: r.tplId, c: r.dictation, scores: r.scores, at: r.at, themes: r.improvements.map((x) => x.theme).filter(Boolean) });
+    if (n === note) { if (typeof scheduleSave === "function") scheduleSave(); }
+    else if (n.id && typeof notesCol !== "undefined" && notesCol) notesCol.doc(n.id).update({ rateResult: r }).catch(() => {});
+  }
+  // progress bar across the Rate buttons while the analysis runs
+  let barTimer = null;
+  function bar(p) {
+    [$("rateHead"), $("rateNote")].forEach((b) => { if (!b) return; if (p == null) { b.classList.remove("rating"); b.style.removeProperty("--rp"); } else { b.classList.add("rating"); b.style.setProperty("--rp", p.toFixed(1) + "%"); } });
+  }
+  function startBar() {
+    clearInterval(barTimer); const t0 = Date.now(); bar(0);
+    barTimer = setInterval(() => bar(95 * (1 - Math.exp(-(Date.now() - t0) / 9000))), 200);
+  }
+  function endBar() { clearInterval(barTimer); barTimer = null; bar(100); setTimeout(() => { if (!auto) bar(null); refresh(); }, 650); }
+  async function rateAuto() {
+    const n = note, t = n && getTpl(n.template);
+    if (!sample || !n || n.demo || !t || !rateable(t.id) || words() < 60) return;
+    if (auto && auto.ctrl) auto.ctrl.abort();
+    const c = new AbortController(), job = auto = { note: n, ctrl: c };
+    n.rateResult = null; startBar(); refresh();
+    try {
+      const r = await analyse(t, c.signal);
+      if (auto !== job) return;
+      keep(n, r);
+      if (!$("rateScrim").hidden && state && state.loading && state.wait === n) { state = forPanel(r); draw(); }
+    } catch (e) {
+      if (c.signal.aborted || auto !== job) return;
+      if (!$("rateScrim").hidden && state && state.wait === n) { state = { error: aiErrorMessage(e, c.signal)[0] }; draw(); }
+    } finally { if (auto === job) { auto = null; endBar(); } }
+  }
+  window.rateAuto = rateAuto;
+  window.rateCancelSession=()=>{if(auto?.ctrl)auto.ctrl.abort();auto=null;if(ctrl)ctrl.abort();ctrl=null;state=null;close();endBar();};
+  async function run(force) {
+    const t = getTpl(tplId());
+    if (note && note.demo && window.demoRatingFor) { // demo sessions carry their analysis, so it shows straight away
+      const r = demoRatingFor(note.id); if (!r) return;
+      const comments = {}; CATS.forEach((c) => { comments[c.id] = (r.comments && r.comments[c.id]) || ""; });
+      state = { tpl: t.name, dictation: false, total: r.total, scores: r.scores, comments, summary: r.summary, strengths: r.strengths, improvements: r.improvements, coverage: r.coverage || [], highlight: r.highlight || null, prev: history().filter((x) => x.id !== r.id && Date.parse(x.at) < Date.parse(r.at)), at: new Date(r.at) };
+      open(); draw(); return;
+    }
+    if (!note) return;
+    if (!force && auto && auto.note === note) { state = { loading: true, tpl: t.name, wait: note }; open(); draw(); return; }
+    if (!force && note.rateResult) { state = forPanel(note.rateResult); open(); draw(); return; }
+    if (!sample || !rateable(t.id)) return;
+    if (words() < 60) { open(); state = { error: note.rateResult ? "The transcript has gone, so this consultation can't be analysed again. The saved analysis is kept with the note." : "The consultation is too short to analyse. Record or paste the whole appointment first." }; draw(); return; }
+    if (ctrl) ctrl.abort();
+    const c = ctrl = new AbortController(), n = note;
+    state = { loading: true, tpl: t.name }; open(); draw();
+    try {
+      const r = await analyse(t, c.signal);
+      if (c !== ctrl || note !== n || workspaceDeleting) return;
+      keep(n, r);
+      state = forPanel(r); draw();
+    } catch (e) {
+      if (c.signal.aborted) return;
+      state = { error: aiErrorMessage(e, c.signal)[0] }; draw();
+    } finally { if (c === ctrl) ctrl = null; }
+  }
+
+  // ---------- the panel
+  function open() { $("rateScrim").hidden = false; document.body.classList.add("rate-open"); setTimeout(() => $("rateClose") && $("rateClose").focus(), 30); }
+  function close() { if (ctrl) { ctrl.abort(); ctrl = null; } $("rateScrim").hidden = true; document.body.classList.remove("rate-open"); }
+  function ring(n) {
+    const r = 54, C = 2 * Math.PI * r, off = C * (1 - n / 100);
+    const col = n >= 80 ? "var(--ok)" : n >= 60 ? "var(--accent)" : "var(--warn)";
+    return `<svg class="rt-ring" viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="${r}" fill="none" stroke="#e3eaf4" stroke-width="12"/><circle cx="66" cy="66" r="${r}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 66 66)" class="rt-arc"/></svg>`;
+  }
+  function spark(prev, now) {
+    const pts = [...prev.map((x) => x.s), now].slice(-12); if (pts.length < 2) return "";
+    const W = 160, H = 36, step = W / (pts.length - 1);
+    const xy = pts.map((v, i) => `${(i * step).toFixed(1)},${(H - (v / 100) * H).toFixed(1)}`).join(" ");
+    return `<svg width="${W}" height="${H + 4}" viewBox="0 -2 ${W} ${H + 4}" aria-hidden="true"><polyline points="${xy}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/><circle cx="${W}" cy="${(H - (now / 100) * H).toFixed(1)}" r="3.5" fill="var(--accent)"/></svg>`;
+  }
+  function draw() {
+    const p = $("ratePanel"), s = state;
+    const head = `<div class="rt-head"><div><h2 id="rateTitle">Dentomic Lens</h2><div class="hint">AI analysis · ${esc(s && s.tpl ? s.tpl : "Consultation")} · private to you, not saved to the patient's record</div></div><button type="button" class="btn link" id="rateClose" aria-label="Close">Close</button></div>`;
+    if (!s) { p.innerHTML = head; return; }
+    if (s.loading) { p.innerHTML = head + `<div class="rt-body"><div class="rt-loading">${spin("Listening back to your consultation…")}</div></div>`; return; }
+    if (s.error) { p.innerHTML = head + `<div class="rt-body"><p class="status err">${esc(s.error)}</p><div class="actions"><button type="button" class="btn" data-rt="again">Try again</button></div></div>`; return; }
+    const prev = s.prev.filter((x) => !!x.c === s.dictation), avg = prev.length ? Math.round(prev.reduce((a, x) => a + x.s, 0) / prev.length) : null, best = prev.length ? Math.max(...prev.map((x) => x.s)) : null;
+    const trend = prev.length ? `<div class="rt-trend">${spark(prev, s.total)}<div><b>${s.total > best ? "New personal best!" : s.total >= avg ? `Above your average of ${avg}` : `Your average is ${avg}`}</b><span class="hint">${prev.length} previous ${prev.length === 1 ? "rating" : "ratings"}${best != null ? ` · best ${best}` : ""} · <button type="button" class="btn link" data-rt="perf">See My performance</button></span></div></div>` : `<div class="rt-trend"><span class="hint">Your first rating. Rate more consultations to see your trend.</span></div>`;
+    const bar = (cat) => {
+      const v = s.scores[cat.id]; if (v == null) return "";
+      const pct = Math.round((v / cat.max) * 100);
+      return `<div class="rt-cat"><div class="rt-cat-h"><span>${esc(cat.name)}</span><b>${v}<span>/${cat.max}</span></b></div><div class="rt-bar"><i style="width:${pct}%" class="${pct >= 80 ? "hi" : pct >= 60 ? "mid" : "lo"}"></i></div>${s.comments[cat.id] ? `<div class="rt-cmt">${esc(s.comments[cat.id])}</div>` : ""}</div>`;
+    };
+    const q = (x) => (x ? `<blockquote class="rt-q">“${esc(x)}”</blockquote>` : "");
+    const applies = s.coverage.filter((x) => x.status !== "n/a");
+    const cov = s.coverage.length ? `<details class="rt-sec"><summary><h3>Checklist <span class="hint">${applies.filter((x) => x.status === "covered").length} of ${applies.length} heard</span></h3></summary><ul class="rt-cov">${s.coverage.map((x) => `<li class="${x.status === "covered" ? "ok" : x.status === "partly" ? "part" : x.status === "n/a" ? "na" : "no"}"><span class="rt-ic" aria-hidden="true">${x.status === "covered" ? "✓" : x.status === "partly" ? "◐" : x.status === "n/a" ? "·" : "–"}</span>${esc(x.area)}<span class="hint">${x.status === "covered" ? "" : x.status === "partly" ? "partly" : x.status === "n/a" ? "not needed today" : "not heard"}</span></li>`).join("")}</ul></details>` : "";
+    p.innerHTML = head + `<div class="rt-body">
+      <div class="rt-top">
+        <div class="rt-score">${ring(s.total)}<div class="rt-num"><b>${s.total}</b><span>/100</span></div></div>
+        <div class="rt-verdict"><div class="rt-band">${esc(band(s.total))}${s.dictation ? ` <span class="pill info">Content only</span>` : ""}</div>${s.summary ? `<p>${esc(s.summary)}</p>` : ""}${trend}</div>
+      </div>
+      ${s.dictation ? `<p class="hint">This sounds like a dictated summary rather than the consultation itself, so only clinical coverage and structure are rated. Record the whole appointment to get feedback on communication.</p>` : ""}
+      <div class="rt-cats">${!s.dictation ? `<div class="rt-grp">Communication</div>${CATS.filter((c) => c.group === "comm").map(bar).join("")}` : ""}<div class="rt-grp">Clinical content</div>${CATS.filter((c) => c.group === "clin").map(bar).join("")}</div>
+      ${s.highlight ? `<div class="rt-hl"><span>Best moment</span>${esc(s.highlight.text)}${q(s.highlight.quote)}</div>` : ""}
+      ${s.strengths.length ? `<section class="rt-sec"><h3>What you did well</h3><ul class="rt-list good">${s.strengths.map((x) => `<li>${esc(x.text)}${q(x.quote)}</li>`).join("")}</ul></section>` : ""}
+      ${s.improvements.length ? `<section class="rt-sec"><h3>Try next time</h3><ul class="rt-list next">${s.improvements.map((x) => `<li>${esc(x.text)}${x.try ? `<div class="rt-try"><span>Try saying</span>“${esc(x.try.replace(/^["“]|["”]$/g, ""))}”</div>` : ""}${q(x.quote)}</li>`).join("")}</ul></section>` : ""}
+      ${s.patientPerspective && !s.dictation && (s.patientPerspective.clear || s.patientPerspective.unclear || s.patientPerspective.suggestion) ? `<section class="rt-sec"><h3>Patient perspective</h3><p class="hint">A hypothetical lay-person reading of the transcript, not the patient's actual views.</p><p><b>What was clear:</b> ${esc(s.patientPerspective.clear || "Not established")}</p><p><b>What may be unclear:</b> ${esc(s.patientPerspective.unclear || "Not established")}</p><p><b>Try next time:</b> ${esc(s.patientPerspective.suggestion || "Not established")}</p></section>` : ""}
+      ${cov}
+      <p class="hint rt-small">An AI analysis based only on the words in the transcript: it can't see the mouth, hear your tone of voice or judge clinical findings, and speakers aren't labelled. Treat it as a talking point for your own reflection.</p>
+      <div class="actions"><button type="button" class="btn primary" data-rt="copy">Copy as a reflection</button>${words() >= 60 ? `<button type="button" class="btn" data-rt="again">Rate again</button>` : ""}<span class="status" id="rateStatus" aria-live="polite"></span></div>
+      <textarea class="fallback" id="rateFallback" readonly aria-label="Reflection text to copy"></textarea>
+    </div>`;
+  }
+  // A short reflective note in the GDC enhanced CPD style, with no patient details.
+  function reflection() {
+    const s = state; if (!s || s.loading || s.error) return "";
+    return [
+      `Consultation reflection: ${s.tpl}, ${fmtDate(new Date().toISOString().slice(0, 10))}`,
+      `Self-rating: ${s.total}/100 (${band(s.total)})${s.dictation ? ", content only" : ""}`,
+      "",
+      ...CATS.filter((c) => s.scores[c.id] != null).map((c) => `${c.name}: ${s.scores[c.id]}/${c.max}${s.comments[c.id] ? ` - ${s.comments[c.id]}` : ""}`),
+      "",
+      "What went well:", ...s.strengths.map((x) => `- ${x.text}`),
+      "",
+      "What I will do differently:", ...s.improvements.map((x) => `- ${x.text}${x.try ? ` (e.g. "${x.try.replace(/^["“]|["”]$/g, "")}")` : ""}`),
+      "",
+      "Relevant to GDC Standard 2 (communicate effectively with patients) and development outcome A (effective communication).",
+    ].join("\n");
+  }
+  $("rateScrim").addEventListener("click", (e) => {
+    if (e.target === $("rateScrim") || e.target.id === "rateClose") { close(); return; }
+    const b = e.target.closest("[data-rt]"); if (!b) return;
+    if (b.dataset.rt === "again") run(true);
+    if (b.dataset.rt === "perf") { close(); openPerf(); }
+    if (b.dataset.rt === "copy") copyText(plainChars(reflection()), "rateStatus", "rateFallback", "Copied. Paste it into your CPD log or personal development plan.");
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("rateScrim").hidden) close(); });
+  [$("rateHead"), $("rateNote")].forEach((b) => b && b.addEventListener("click", () => run(false)));
+  // the (i) next to the button: hover or focus shows it; a tap toggles it on touch screens
+  $("rateInfo").addEventListener("click", (e) => { const b = e.currentTarget; b.setAttribute("aria-expanded", b.getAttribute("aria-expanded") === "true" ? "false" : "true"); });
+  $("rateInfo").addEventListener("blur", (e) => e.currentTarget.setAttribute("aria-expanded", "false"));
+
+  // ================= My performance =================
+  // Every rating, filtered by category, period and appointment type, charted over time, by day of the
+  // week and by time of day. Categories are shown as a percentage of their maximum so they share one scale.
+  const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], DAYS_L = ["Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays", "Sundays"];
+  const SLOTS = [[0, 10, "Before 10", "Before 10 am"], [10, 12, "10–12", "10 am to 12 noon"], [12, 14, "12–2", "12 to 2 pm"], [14, 16, "2–4", "2 to 4 pm"], [16, 18, "4–6", "4 to 6 pm"], [18, 24, "After 6", "After 6 pm"]];
+  const SHORT = { exam_new: "New patient", exam_recall: "Recall" };
+  const TPL_NAME = new Proxy({}, { get: (o, id) => SHORT[id] || (typeof id === "string" && getTpl(id) && getTpl(id).name) || "" });
+  const pf = { metric: "total", period: "90", tpl: "all" };
+  const metricName = (m) => (m === "total" ? "Overall score" : CATS.find((c) => c.id === m).name);
+  function valueOf(r, m) {
+    if (m === "total") return r.total;
+    const c = CATS.find((x) => x.id === m), v = r.scores && r.scores[m];
+    return typeof v === "number" ? Math.round((v / c.max) * 100) : null;
+  }
+  const dayOf = (r) => (new Date(r.at).getDay() + 6) % 7;
+  const hourOf = (r) => { const d = new Date(r.at); return d.getHours() + d.getMinutes() / 60; };
+  const fmtWhen = (r) => new Date(r.at).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }) + (r.legacy ? "" : ", " + new Date(r.at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }));
+  const avg = (a) => (a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : null);
+  function filtered() {
+    const since = pf.period === "all" ? 0 : Date.now() - +pf.period * 864e5;
+    const tplOk = (id) => pf.tpl === "all" || (pf.tpl === "exams" ? RATE_TPLS.includes(id) : pf.tpl === "treatments" ? !RATE_TPLS.includes(id) : id === pf.tpl);
+    return allRatings().filter((r) => Date.parse(r.at) >= since && tplOk(r.tpl)).map((r) => ({ r, v: valueOf(r, pf.metric) })).filter((x) => x.v != null);
+  }
+  function renderPerfSummary() {
+    const all = allRatings(), el = $("perfSummary"); if (!el) return;
+    el.textContent = all.length ? `${all.length} ${all.length === 1 ? "rating" : "ratings"} · average ${avg(all.map((r) => r.total))}/100. See trends by category, day of the week and time of day.` : "Your Rate my consultation results by category, day of the week and time of day. Rate a consultation to start.";
+  }
+  const W = 520, H = 200, PL = 30, PR = 10, PT = 12, PB = 34;
+  const yOf = (v) => PT + (1 - v / 100) * (H - PT - PB);
+  const WW = 1040; // wide cards draw on a wider canvas so text stays the same size
+  const grid = (w) => [0, 25, 50, 75, 100].map((v) => `<line class="g" x1="${PL}" x2="${(w || W) - PR}" y1="${yOf(v)}" y2="${yOf(v)}"/><text x="${PL - 6}" y="${yOf(v) + 4}" text-anchor="end">${v}</text>`).join("");
+  function barChart(groups, labelLong) {
+    const n = groups.length, slot = (W - PL - PR) / n, bw = Math.min(46, slot * 0.62);
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(metricName(pf.metric))} by ${labelLong}">${grid()}${groups.map((g, i) => {
+      const x = PL + slot * i + (slot - bw) / 2, cx = PL + slot * i + slot / 2;
+      const bar = g.avg == null ? "" : (() => { const y = yOf(g.avg), h = yOf(0) - y, r = Math.min(4, h / 2); return `<path class="pf-bar${g.n < 3 ? " few" : ""}" d="M${x},${yOf(0)} V${y + r} Q${x},${y} ${x + r},${y} H${x + bw - r} Q${x + bw},${y} ${x + bw},${y + r} V${yOf(0)} Z"/>`; })();
+      const tip = g.avg == null ? `${g.long}: no ratings yet` : `${g.long}: average ${g.avg} from ${g.n} ${g.n === 1 ? "rating" : "ratings"}${g.n < 3 ? " (too few to read much into)" : ""}`;
+      return `<g>${bar}${g.avg != null && g.n ? `<text class="lbl" x="${cx}" y="${yOf(g.avg) - 5}" text-anchor="middle">${g.avg}</text>` : ""}<text x="${cx}" y="${H - PB + 15}" text-anchor="middle">${esc(g.label)}</text><text x="${cx}" y="${H - PB + 28}" text-anchor="middle">${g.n ? `n=${g.n}` : "–"}</text><rect class="pf-hit" x="${PL + slot * i}" y="${PT}" width="${slot}" height="${H - PT - PB + 30}" data-tip="${esc(tip)}"/></g>`;
+    }).join("")}</svg>`;
+  }
+  function lineChart(rows) {
+    if (rows.length < 2) return `<div class="pf-empty">${rows.length ? "One rating so far. Rate more consultations to see a trend." : "No ratings in this period."}</div>`;
+    const t0 = Date.parse(rows[0].r.at), t1 = Date.parse(rows[rows.length - 1].r.at), span = Math.max(1, t1 - t0);
+    const xOf = (r) => PL + 8 + ((Date.parse(r.at) - t0) / span) * (WW - PL - PR - 16);
+    const roll = rows.map((x, i) => avg(rows.slice(Math.max(0, i - 4), i + 1).map((y) => y.v)));
+    const path = rows.map((x, i) => `${i ? "L" : "M"}${xOf(x.r).toFixed(1)},${yOf(roll[i]).toFixed(1)}`).join(" ");
+    const ticks = [rows[0], rows[Math.floor(rows.length / 2)], rows[rows.length - 1]].filter((x, i, a) => a.indexOf(x) === i);
+    return `<svg viewBox="0 0 ${WW} ${H}" role="img" aria-label="${esc(metricName(pf.metric))} over time">${grid(WW)}<path class="pf-line" d="${path}"/>${rows.map((x) => `<circle class="pf-dot" cx="${xOf(x.r).toFixed(1)}" cy="${yOf(x.v).toFixed(1)}" r="4"/><circle class="pf-hit" cx="${xOf(x.r).toFixed(1)}" cy="${yOf(x.v).toFixed(1)}" r="11" data-tip="${esc(`${fmtWhen(x.r)} · ${TPL_NAME[x.r.tpl] || "Appointment"} · ${x.v}`)}"/>`).join("")}${ticks.map((x) => `<text x="${xOf(x.r).toFixed(1)}" y="${H - PB + 16}" text-anchor="middle">${esc(new Date(x.r.at).toLocaleDateString("en-GB", { day: "numeric", month: "short" }))}</text>`).join("")}</svg>`;
+  }
+  function catBars(rs) {
+    const rows = CATS.map((c) => { const vs = rs.map((r) => valueOf(r, c.id)).filter((v) => v != null); return { c, a: avg(vs), n: vs.length }; });
+    const RW = WW, rh = 30, LW = 230, H2 = rows.length * rh + 6;
+    return `<svg viewBox="0 0 ${RW} ${H2}" role="img" aria-label="Average by category">${rows.map((x, i) => {
+      const y = 4 + i * rh, w = x.a == null ? 0 : ((RW - LW - 46) * x.a) / 100, sel = pf.metric === x.c.id;
+      return `<g><text class="${sel ? "lbl" : ""}" x="0" y="${y + 15}">${esc(x.c.name)}</text><rect x="${LW}" y="${y + 4}" width="${RW - LW - 46}" height="14" rx="4" fill="#eef3fa"/>${w ? `<rect class="pf-bar" x="${LW}" y="${y + 4}" width="${w.toFixed(1)}" height="14" rx="4"/>` : ""}<text class="lbl" x="${RW - 40}" y="${y + 15}">${x.a == null ? "–" : x.a + "%"}</text><rect class="pf-hit" x="0" y="${y}" width="${RW}" height="${rh}" data-tip="${esc(x.a == null ? `${x.c.name}: not rated (dictated summaries are rated on content only)` : `${x.c.name}: average ${x.a}% of the ${x.c.max} points, from ${x.n} ${x.n === 1 ? "rating" : "ratings"}`)}"/></g>`;
+    }).join("")}</svg>`;
+  }
+  function renderPerf() {
+    const rows = filtered(), rs = rows.map((x) => x.r), vs = rows.map((x) => x.v);
+    const last5 = avg(vs.slice(-5)), prev5 = vs.length >= 10 ? avg(vs.slice(-10, -5)) : null;
+    const opt = (v, l, cur) => `<option value="${v}"${cur === v ? " selected" : ""}>${l}</option>`;
+    const filters = `<div class="pf-filters">
+      <label>Category<select data-pf="metric">${opt("total", "Overall score", pf.metric)}${CATS.map((c) => opt(c.id, c.name, pf.metric)).join("")}</select></label>
+      <label>Period<select data-pf="period">${opt("30", "Last 30 days", pf.period)}${opt("90", "Last 3 months", pf.period)}${opt("365", "Last 12 months", pf.period)}${opt("all", "All time", pf.period)}</select></label>
+      <label>Appointment<select data-pf="tpl">${opt("all", "All appointments", pf.tpl)}${opt("exams", "All check-ups", pf.tpl)}${opt("treatments", "All treatments", pf.tpl)}${[...new Set(allRatings().map((r) => r.tpl))].filter(Boolean).map((id) => opt(id, TPL_NAME[id] || id, pf.tpl)).join("")}</select></label>
+    </div>`;
+    if (!allRatings().length) { $("perfBody").innerHTML = filters + `<div class="pf-empty">No ratings yet. After an appointment, press <b>Rate my consultation</b> next to the Clinical note heading. Each AI analysis is saved here with the day and time.</div>`; return; }
+    const tiles = `<div class="pf-tiles">
+      <div class="pf-tile"><span>Ratings</span><b>${rows.length}</b><small>${esc(metricName(pf.metric))}</small></div>
+      <div class="pf-tile"><span>Average</span><b>${avg(vs) ?? "–"}</b><small>${pf.metric === "total" ? "out of 100" : "% of the points"}</small></div>
+      <div class="pf-tile"><span>Best</span><b>${vs.length ? Math.max(...vs) : "–"}</b><small>${vs.length ? esc(fmtWhen(rows[vs.indexOf(Math.max(...vs))].r)) : ""}</small></div>
+      <div class="pf-tile"><span>Recent trend</span><b>${prev5 == null ? "–" : (last5 - prev5 > 0 ? "+" : last5 - prev5 < 0 ? "−" : "") + Math.abs(last5 - prev5)}</b><small>${prev5 == null ? "needs 10 ratings" : "last 5 vs the 5 before"}</small></div>
+    </div>`;
+    const byDay = DAYS.map((d, i) => { const g = rows.filter((x) => dayOf(x.r) === i).map((x) => x.v); return { label: d, long: DAYS_L[i], avg: avg(g), n: g.length }; });
+    const timed = rows.filter((x) => !x.r.legacy);
+    const bySlot = SLOTS.map(([a, b, l, long]) => { const g = timed.filter((x) => hourOf(x.r) >= a && hourOf(x.r) < b).map((x) => x.v); return { label: l, long, avg: avg(g), n: g.length }; });
+    const table = `<details class="pf-card wide"><summary><h3 style="display:inline">All ratings <span class="hint">(${rows.length} in this view)</span></h3></summary>
+      <div class="scroll"><table class="pf-table"><thead><tr><th>Date</th><th>Time</th><th>Appointment</th><th class="num">Overall</th>${CATS.map((c) => `<th class="num" title="${esc(c.name)} (out of ${c.max})">${esc(c.name.split(" ")[0])}</th>`).join("")}<th></th></tr></thead><tbody>
+      ${rows.slice().reverse().map((x) => `<tr><td>${esc(new Date(x.r.at).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" }))}</td><td>${x.r.legacy ? "–" : esc(new Date(x.r.at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }))}</td><td>${esc(TPL_NAME[x.r.tpl] || "Appointment")}${x.r.dictation ? " (dictated)" : ""}${x.r.demo ? ` <span class="ss-tag demo">Demo</span>` : ""}</td><td class="num"><b>${x.r.total}</b></td>${CATS.map((c) => `<td class="num">${x.r.scores && x.r.scores[c.id] != null ? `${x.r.scores[c.id]}/${c.max}` : "–"}</td>`).join("")}<td>${x.r.demo ? "" : `<button type="button" class="btn link" data-pf-del="${esc(x.r.id)}" style="font-size:12px">Delete</button>`}</td></tr>`).join("")}
+      </tbody></table></div>
+      ${allRatings().some((r) => !r.demo) ? `<div class="actions"><button type="button" class="btn small" data-pf-delall>Delete all my ratings</button><span class="status" id="pfStatus"></span></div>` : ""}</details>`;
+    $("perfBody").innerHTML = filters + tiles + `<div class="pf-grid">
+      <div class="pf-card wide"><h3>${esc(metricName(pf.metric))} over time</h3><div class="hint">Each dot is a consultation; the line is the average of the last five.</div>${lineChart(rows)}</div>
+      <div class="pf-card"><h3>By day of the week</h3><div class="hint">Average ${pf.metric === "total" ? "score" : "% of the points"}. Paler bars have fewer than 3 ratings.</div>${barChart(byDay, "day of the week")}</div>
+      <div class="pf-card"><h3>By time of day</h3><div class="hint">Does it change through the clinic day?</div>${timed.length ? barChart(bySlot, "time of day") : `<div class="pf-empty">Times are recorded from now on.</div>`}</div>
+      <div class="pf-card wide"><h3>By category</h3><div class="hint">Average for each part of the rating, as a % of its points. Dictated summaries count for clinical content only.</div>${catBars(rs)}</div>
+      ${table}
+    </div>
+    <p class="hint rt-small">${window.isTestProfile && isTestProfile() ? "Includes the test profile's demo ratings. " : ""}Ratings are an AI analysis of the transcript only (no tone of voice, examination or clinical accuracy), so treat them as a prompt for reflection. Saved privately to your account with the date, time, appointment type and scores; no patient details.</p>`;
+  }
+  function openPerf() { $("perfOverlay").hidden = false; document.body.classList.add("tw-open"); renderPerf(); setTimeout(() => $("perfClose").focus(), 30); }
+  function closePerf() { $("perfOverlay").hidden = true; if ($("tplOverlay").hidden) document.body.classList.remove("tw-open"); }
+  window.openPerf = openPerf;
+  $("openPerf").addEventListener("click", openPerf);
+  $("perfClose").addEventListener("click", closePerf);
+  $("perfOverlay").addEventListener("click", async (e) => {
+    if (e.target === $("perfOverlay")) { closePerf(); return; }
+    const del = e.target.closest("[data-pf-del]"), all = e.target.closest("[data-pf-delall]");
+    if (!del && !all) return;
+    const b = del || all;
+    if (b.dataset.confirm !== "1") { b.dataset.confirm = "1"; const t = b.textContent; b.textContent = all ? "Press again to delete every rating" : "Confirm"; setTimeout(() => { if (b.isConnected) { b.dataset.confirm = ""; b.textContent = t; } }, 4000); return; }
+    const ids = (all ? allRatings().filter((r) => !r.demo).map((r) => r.id) : [del.dataset.pfDel]).filter((id) => !/^demo/.test(id));
+    if (dbRatings && notesCol) { for (const id of ids) { try { await notesCol.doc(id).delete(); } catch (err) {} } }
+    else { try { localStorage.setItem(LKEY, JSON.stringify(readLocal(LKEY).filter((x) => !ids.includes(x.id)))); if (all) localStorage.removeItem(HKEY); } catch (err) {} renderPerf(); renderPerfSummary(); }
+  });
+  $("perfOverlay").addEventListener("change", (e) => { const k = e.target.dataset.pf; if (!k) return; pf[k] = e.target.value; renderPerf(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("perfOverlay").hidden) closePerf(); });
+  renderPerfSummary();
+  window.rateHistory = allRatings; // js/coach.js: the monthly coaching report (Elite) reads the month's ratings
+  window.rateProfileChanged = () => { refresh(); renderPerfSummary(); if (!$("perfOverlay").hidden) renderPerf(); };
+  refresh();
+  window.__rateTest = { buildPrompt, remember, allRatings, get state() { return state; } };
+})();

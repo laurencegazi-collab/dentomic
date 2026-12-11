@@ -1,0 +1,1331 @@
+/* ============================================================================
+   dentomic — warm editorial theme (2026)
+
+   Loaded last, so it overrides the three earlier :root blocks in index.html.
+   Everything downstream reads from these tokens, so the whole app changes from
+   here rather than from edits to the markup. To revert the entire look, delete
+   the one <link> to this file in index.html. Nothing else needs touching.
+
+   Palette from the brand assets: navy #092032, blue #2391D1, cream #EFE5DE.
+   ========================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&family=Raleway:wght@300;400;500&display=swap');
+
+html:root, html[data-theme="light"], html[data-theme="dark"] {
+  /* --- surfaces: warm paper, white where work happens --------------------- */
+  --paper: #efe5de;
+  --bg: #f8f5f1;
+  --surface: #ffffff;
+  --field: #ffffff;
+
+  /* --- ink ---------------------------------------------------------------- */
+  --ink: #092032;
+  --muted: #5b6b7a;
+  --faint: #94a2ae;
+
+  /* --- hairlines, warm rather than lilac ---------------------------------- */
+  --line: #e7ded5;
+  --line-strong: #d7cabd;
+  --rule: rgba(9, 32, 50, .08);
+  --margin: rgba(35, 145, 209, .14);
+
+  /* --- brand blue --------------------------------------------------------- */
+  --accent: #2391d1;
+  --accent-ink: #1a74ab;
+  --accent-soft: #e6f1f9;
+  --brand-deep: #092032;
+
+  /* --- the deep navy call to action --------------------------------------- */
+  --cta: #092032;
+  --cta-hover: #16364f;
+  --focus: 0 0 0 4px rgba(35, 145, 209, .18);
+
+  /* --- shape and depth: softer, warmer shadows ---------------------------- */
+  --radius: 16px;
+  --radius-sm: 12px;
+  --shadow-1: 0 1px 2px rgba(9, 32, 50, .05);
+  --shadow-2: 0 1px 2px rgba(9, 32, 50, .05), 0 22px 48px -30px rgba(9, 32, 50, .30);
+  --panel: linear-gradient(180deg, #ffffff 0%, #fdfaf7 100%);
+  --panel-edge: 0 1px 0 #ffffff inset, 0 8px 24px -16px rgba(9, 32, 50, .22), 0 1px 3px rgba(9, 32, 50, .06);
+  --band: linear-gradient(120deg, #f7f1ea 0%, #efe5de 52%, #eaf2f8 100%);
+
+  /* --- semantic pastels kept, warmed, and the "info" family moved onto the
+         brand blue so status colours sit in the same world as the rest ------ */
+  --powder: #e6f1f9; --powder-ink: #1a74ab; --powder-line: #c9e2f2;
+  --info: #1a74ab;   --info-soft: #e6f1f9;
+  --peach: #fbeade;  --peach-ink: #8d5527; --peach-line: #eecdb2;
+  --sage: #e5f0e9;   --sage-ink: #3a7054;  --sage-line: #c2ddcd;
+  --blush: #f8e4e8;  --blush-ink: #ab4559; --blush-line: #eec1ca;
+  --lilac: #eae6f6;  --lilac-ink: #574a8f;
+
+  /* --- type: editorial serif for display, the existing grotesque for UI ---- */
+  --font-serif: "Cormorant Garamond", "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-display: "Cormorant Garamond", "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-body: "Inter", "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ============================================================================
+   Display typography
+
+   Cormorant Garamond runs small and light for its point size, so display text
+   needs more weight and size than Newsreader did at the same settings.
+   ========================================================================= */
+
+.lp2-h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(42px, 5.6vw, 78px);
+  line-height: 1.02;
+  letter-spacing: -.015em;
+  color: var(--ink);
+  margin: .18em 0 .34em;
+}
+
+.lp2-h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(28px, 3.4vw, 46px);
+  line-height: 1.1;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+
+.lp2-lead {
+  font-size: 17px;
+  line-height: 1.68;
+  color: var(--muted);
+  max-width: 54ch;
+}
+
+/* The eyebrow above the headline, in the reference's wide letterspaced caps. */
+.lp2-brand .lp-brand-pa {
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* ============================================================================
+   Hero
+
+   The photograph carries the right-hand side, so the animated note sheet is
+   hidden at desktop width and takes over on narrow screens, where the photo
+   drops back to an out-of-focus wash that text can sit on safely.
+   ========================================================================= */
+
+.lp2-hero {
+  position: relative;
+  isolation: isolate;
+  background: url("../img/hero-full.jpg") right center / cover no-repeat, var(--paper);
+  padding: clamp(52px, 7vw, 104px) clamp(22px, 5vw, 68px);
+  min-height: min(70vh, 640px);
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Legibility scrim: opaque under the words, clear over the photograph. */
+.lp2-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg,
+    rgba(247, 242, 237, .97) 0%,
+    rgba(247, 242, 237, .93) 34%,
+    rgba(247, 242, 237, .55) 54%,
+    rgba(247, 242, 237, .06) 72%,
+    rgba(247, 242, 237, 0) 100%);
+  pointer-events: none;
+}
+
+.lp2-hero-copy {
+  position: relative;
+  max-width: 620px;
+}
+
+@media (min-width: 1000px) {
+  /* the laptop in the photograph is the product visual at this width */
+  .lp2-hero .hn { display: none; }
+}
+
+@media (max-width: 999px) {
+  .lp2-hero {
+    background: url("../img/hero-ambient.jpg") center / cover no-repeat, var(--paper);
+  }
+  .lp2-hero::before {
+    background: linear-gradient(180deg,
+      rgba(247, 242, 237, .94) 0%,
+      rgba(247, 242, 237, .90) 60%,
+      rgba(247, 242, 237, .96) 100%);
+  }
+}
+
+/* ============================================================================
+   Calls to action — the navy pill from the reference
+   ========================================================================= */
+
+.btn.lp-big {
+  border-radius: 999px;
+  padding: 13px 26px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .005em;
+}
+
+.btn.primary.lp-big {
+  background: var(--cta);
+  border-color: var(--cta);
+  color: #fff;
+  box-shadow: 0 10px 24px -14px rgba(9, 32, 50, .55);
+}
+
+.btn.primary.lp-big:hover:not(:disabled) {
+  background: var(--cta-hover);
+  border-color: var(--cta-hover);
+}
+
+.btn.lp-big:not(.primary) {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+/* ============================================================================
+   Sections and footer
+
+   Alternating paper and white bands, separated by hairlines rather than boxes,
+   which is what gives the reference its quiet editorial feel.
+   ========================================================================= */
+
+.lp2-sec {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+
+.lp2-sec:nth-of-type(even) {
+  background: var(--paper);
+}
+
+.lp2-sec-head {
+  max-width: 72ch;
+}
+
+.lp2-foot {
+  background: var(--ink);
+  color: #e8eef4;
+  border-top: none;
+}
+
+.lp2-foot a { color: #c7d7e6; }
+.lp2-foot a:hover { color: #ffffff; }
+.lp2-foot-base {
+  color: #8da3b8;
+  border-top: 1px solid rgba(255, 255, 255, .10);
+  font-size: 12.5px;
+}
+.lp2-foot-brand p { color: #9fb4c6; }
+
+/* ============================================================================
+   In-app surfaces
+
+   The photograph stays out of the working screens: behind a perio grid or a
+   note it costs legibility and reads as decoration in a clinical record. It
+   appears on the signed-out page and nowhere else.
+   ========================================================================= */
+
+body { background: var(--bg); }
+
+::selection { background: rgba(35, 145, 209, .18); }
+
+:where(input, textarea, select, button):focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+/* ============================================================================
+   Signed-out page: composition
+
+   The reference's character comes from its layout, not its colours — a thin
+   nav with a pill, a wide letterspaced eyebrow, one large serif headline with
+   an italic accent, a single line of lead, and a three-up strip on hairlines.
+   These rules build that; the token block above only supplies the palette.
+   ========================================================================= */
+
+.lp2 { background: var(--paper); }
+
+/* --- nav ----------------------------------------------------------------- */
+.lp2-nav {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3vw, 44px);
+  padding: 18px clamp(22px, 5vw, 68px);
+  border-bottom: 1px solid var(--line);
+  background: rgba(247, 242, 237, .86);
+  backdrop-filter: saturate(140%) blur(8px);
+}
+.lp2-nav-brand { display: flex; align-items: center; gap: 9px; }
+.lp2-nav-brand .wm-h { font-size: 23px; letter-spacing: -.01em; }
+.lp2-nav-brand svg, .lp2-nav-brand img { height: 28px; width: auto; }
+
+.lp2-nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.2vw, 30px);
+  margin-left: auto;
+}
+.lp2-nav-links a, .lp2-nav-links button {
+  font: 500 14.5px/1 var(--font-body);
+  color: var(--ink);
+  background: none;
+  border: 0;
+  padding: 6px 2px;
+  cursor: pointer;
+  text-decoration: none;
+  opacity: .82;
+}
+.lp2-nav-links a:hover, .lp2-nav-links button:hover { opacity: 1; color: var(--accent-ink); }
+
+.btn.lp-nav-cta {
+  border-radius: 999px;
+  background: var(--cta);
+  border-color: var(--cta);
+  color: #fff;
+  font-weight: 600;
+  padding: 11px 22px;
+  font-size: 14.5px;
+}
+.btn.lp-nav-cta:hover:not(:disabled) { background: var(--cta-hover); border-color: var(--cta-hover); }
+
+@media (max-width: 860px) {
+  .lp2-nav-links { display: none; }
+  .lp2-nav-brand { margin-right: auto; }
+}
+
+/* --- hero ---------------------------------------------------------------- */
+.lp2-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: .22em;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+  margin: 0 0 clamp(14px, 2vw, 26px);
+}
+
+.lp2-h1 em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.lp2-hero .lp2-lead {
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.55;
+  max-width: 34ch;
+  color: var(--muted);
+  margin-bottom: clamp(26px, 3.4vw, 40px);
+}
+
+.lp2-ctas { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+
+.btn.lp-ghost {
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  padding: 8px 2px;
+  color: var(--ink);
+  font-weight: 500;
+}
+.btn.lp-ghost:hover:not(:disabled) { border-bottom-color: var(--ink); }
+
+/* the old brand lockup lived in the hero; the nav carries it now */
+.lp2-hero .lp2-brand { display: none; }
+
+/* --- three-up strip ------------------------------------------------------ */
+.lp2-strip {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: clamp(26px, 3.4vw, 44px) clamp(22px, 5vw, 68px);
+}
+.lp2-strip-in {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(22px, 4vw, 64px);
+  max-width: 1240px;
+  margin: 0 auto;
+}
+.lp2-sitem { display: grid; grid-template-columns: 30px 1fr; column-gap: 16px; row-gap: 3px; align-items: start; }
+.lp2-sitem + .lp2-sitem { border-left: 1px solid var(--line); padding-left: clamp(22px, 4vw, 64px); margin-left: calc(-1 * clamp(11px, 2vw, 32px)); }
+.lp2-sicon { grid-row: 1 / span 2; color: var(--ink); display: block; }
+.lp2-sicon svg { width: 26px; height: 26px; display: block; }
+.lp2-sitem h3 { margin: 0; font: 600 16px/1.3 var(--font-body); color: var(--ink); letter-spacing: -.005em; }
+.lp2-sitem p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
+
+@media (max-width: 860px) {
+  .lp2-strip-in { grid-template-columns: 1fr; gap: 20px; }
+  .lp2-sitem + .lp2-sitem { border-left: 0; padding-left: 0; margin-left: 0; border-top: 1px solid var(--line); padding-top: 20px; }
+}
+
+/* --- sections ------------------------------------------------------------ */
+.lp2-sec { padding: clamp(56px, 7vw, 104px) clamp(22px, 5vw, 68px); }
+.lp2-sec-lead { font-size: 16.5px; line-height: 1.7; color: var(--muted); max-width: 68ch; margin-top: 18px; }
+.lp2-close { background: var(--paper); border-top: 1px solid var(--line); padding: clamp(56px, 7vw, 100px) clamp(22px, 5vw, 68px); text-align: center; }
+.lp2-close .lp2-ctas { justify-content: center; }
+
+
+/* ============================================================================
+   Homepage — built to the Dentomic website brief
+
+   Palette: midnight navy #092032, signature blue #2391D1, warm cream #EFE5DE,
+   soft taupe #B8A99B, warm ivory #F8F5F1. No pure white on this page.
+   Type scale, nav layout, hero proportions and the benefits strip follow the
+   brief's stated figures rather than measurements off the mockup.
+   ========================================================================= */
+
+.lp2 { --navy: #092032; --sig: #2391d1; --cream: #efe5de; --taupe: #b8a99b; --ivory: #f8f5f1; }
+
+/* --- hero block: photography behind both nav and hero, one composition ---- */
+.hp-top {
+  /* The photograph is 1536x672, so it is far wider than it is tall: with `cover`, its scale was set by the
+     section's HEIGHT at every realistic window width, and any extra space in the copy above made the laptop
+     grow. The height is pinned to the section's own minimum instead, so the photograph keeps the size and
+     position it had whatever the copy does. Pinned this way it is 1712px wide at a 1440px window, so it still
+     runs past both edges. Anchored bottom-right: if the copy ever makes the section taller than the pinned
+     height, the spare space falls at the top, behind the scrim and the words, rather than under the laptop. */
+  /* The bar across the top wears the footer's navy, so the page opens and closes on the same colour.
+     Painted as a band on the section itself rather than on .hp-nav, so it runs the full width of the
+     page while the links stay on the 6% margin with everything else. */
+  --hp-band: #092032;
+  --hp-body: var(--cream);
+  background: linear-gradient(var(--hp-band) 0 var(--hp-nav-h), var(--hp-body) var(--hp-nav-h) 100%);
+  /* The height of the nav row, so the photograph can start beneath its rule: the row's padding top and
+     bottom, the logo mark (the tallest thing in it), and the 1px border itself. Keep in step with
+     .hp-nav's padding and .hp-mark's size below. */
+  --hp-nav-h: calc(clamp(18px, 2vw, 30px) * 2 + clamp(30px, 2.7vw, 42px) + 1px);
+  position: relative;
+  isolation: isolate;
+  padding: 0 6%;
+  min-height: clamp(540px, 52vw, 800px);   /* brief: 750–800px at 1440–1536 */
+  display: flex;
+  flex-direction: column;
+}
+/* The photograph. It starts at the rule under the dentomic logo and never reaches above it, so the
+   wordmark and the links always sit on clean cream. Anchored bottom right; spare height shows as cream. */
+.hp-top::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 0; top: var(--hp-nav-h);
+  z-index: -2;
+  /* `contain`, not a fixed height: the whole photograph is always inside this box, so the laptop is never
+     cropped at the top and can never reach above the rule, whatever the copy above it does. Anchored bottom
+     right, so the spare width falls on the left where the words are. The .webp is 104KB against 173KB for
+     the .jpg; image-set lets a browser without WebP take the JPEG. */
+  background: image-set(url("../img/hero-workspace.webp") type("image/webp"), url("../img/hero-workspace.jpg") type("image/jpeg")) right bottom / contain no-repeat;
+  background: -webkit-image-set(url("../img/hero-workspace.webp") type("image/webp"), url("../img/hero-workspace.jpg") type("image/jpeg")) right bottom / contain no-repeat;
+  pointer-events: none;
+}
+@supports not (background: image-set(url("a.webp") type("image/webp"))) {
+  .hp-top::after { background: url("../img/hero-workspace.jpg") right bottom / contain no-repeat; }
+}
+.hp-top::before {
+  content: "";
+  position: absolute; inset: var(--hp-nav-h) 0 0 0; z-index: -1;
+  /* Reaches further right than the copy does, so text that overlaps the laptop
+     still sits on near-solid colour. */
+  background: linear-gradient(90deg,
+    rgba(239, 229, 222, .97) 0%,
+    rgba(239, 229, 222, .94) 36%,
+    rgba(239, 229, 222, .78) 50%,
+    rgba(239, 229, 222, .38) 64%,
+    rgba(239, 229, 222, .08) 78%,
+    rgba(239, 229, 222, 0) 92%);
+}
+
+/* --- navigation: slim, transparent, thin divider beneath ------------------ */
+.hp-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.6vw, 40px);
+  padding: clamp(18px, 2vw, 30px) 0;
+  border-bottom: 1px solid rgba(9, 32, 50, .13);
+}
+.hp-logo {
+  display: inline-flex; align-items: center; gap: clamp(7px, .7vw, 11px);
+  flex: none; text-decoration: none;
+}
+/* The vector mark that already shipped with the app, rather than the raster
+   extraction, which was a soft alpha matte and blurred at every size. */
+.hp-mark { width: clamp(30px, 2.7vw, 42px); height: clamp(30px, 2.7vw, 42px); display: block; overflow: visible; }
+.hp-mark .lg-tooth { stroke: var(--navy); }
+.hp-mark .lg-mic { stroke: var(--sig); }
+
+/* Wordmark as live text: crisp at any size, and no halo against the cream. */
+.hp-wm {
+  font-family: "Raleway", var(--font-body);
+  font-weight: 300;
+  font-size: clamp(23px, 2.1vw, 33px);
+  line-height: 1;
+  letter-spacing: -.005em;
+  display: inline-flex;
+}
+.hp-wm b { font-weight: 300; color: var(--navy); }
+.hp-wm i { font-weight: 300; font-style: normal; color: var(--sig); }
+
+.hp-links { display: flex; align-items: center; gap: clamp(16px, 2.3vw, 36px); margin-left: auto; }
+.hp-links a, .hp-links button {
+  font: 400 clamp(13.5px, 1vw, 15px)/1 var(--font-body);
+  color: var(--navy);
+  background: none; border: 0; padding: 6px 0; cursor: pointer; text-decoration: none;
+  transition: color .18s ease;
+}
+.hp-links a:hover, .hp-links button:hover { color: var(--sig); }
+
+/* The hero call to action. Deliberate literal colours, not var(--navy) / var(--ivory): those are declared on
+   .lp2, so anywhere the button renders outside that scope the fill fell back to black and the label to the
+   inherited dark ink, which is unreadable. #1a6fa5 on white is 5.4:1. */
+.btn.hp-cta {
+  flex: none;
+  margin-left: clamp(16px, 2.3vw, 36px);
+  border-radius: 999px;
+  background: #1a6fa5;
+  border: 1px solid #1a6fa5;
+  color: #ffffff;
+  font: 500 clamp(13.5px, 1vw, 15px)/1 var(--font-body);
+  padding: clamp(12px, 1.05vw, 15px) clamp(20px, 1.8vw, 27px);
+  gap: 9px;
+  transition: background .2s ease, border-color .2s ease;
+}
+.btn.hp-cta:hover:not(:disabled) { background: #15587f; border-color: #15587f; }
+
+.hp-burger { display: none; }
+
+/* --- hero ----------------------------------------------------------------- */
+/* The copy sits high and runs over the photograph rather than beside it, so the
+   eyebrow comes up into the space under the nav and the headline crosses the image. */
+.hp-hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  width: 60%;
+  min-width: 0;
+  padding: clamp(24px, 3.2vw, 52px) 0 clamp(40px, 5vw, 80px);
+}
+.hp-eyebrow {
+  margin: 0 0 clamp(46px, 5.2vw, 76px);
+  font: 400 clamp(11px, .85vw, 13px)/1 var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: .3em;
+  color: var(--navy);
+}
+.hp-h1 {
+  margin: 0 0 clamp(18px, 2.2vw, 32px);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(44px, 6.1vw, 96px);    /* brief: 80–96px desktop */
+  line-height: 1.04;
+  letter-spacing: -.005em;
+  color: var(--navy);
+}
+.hp-h1 em { font-style: italic; font-weight: 400; color: var(--sig); }
+
+.hp-sub {
+  margin: 0 0 clamp(88px, 9vw, 138px);   /* two lines of clear space above the call to action */
+  font: 300 clamp(16.5px, 1.6vw, 25px)/1.42 var(--font-body);
+  color: #27394b;
+  max-width: 21em;
+}
+
+.hp-ctas { display: flex; align-items: center; flex-wrap: wrap; }
+.btn.hp-cta-lg {
+  margin-left: 0;
+  padding: clamp(13px, 1.25vw, 18px) clamp(22px, 2.2vw, 34px);
+  font-size: clamp(14.5px, 1.1vw, 17px);
+}
+.hp-div {
+  width: 1px; align-self: stretch; min-height: 42px;
+  background: rgba(9, 32, 50, .2);
+  margin: 0 clamp(16px, 1.9vw, 30px);
+}
+.hp-play {
+  display: inline-flex; align-items: center; gap: 13px;
+  background: none; border: 0; padding: 0; cursor: pointer;
+  color: var(--navy);
+  font: 400 clamp(14.5px, 1.1vw, 17px)/1 var(--font-body);
+}
+.hp-play-t { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.hp-play-c {
+  display: inline-grid; place-items: center;
+  width: clamp(28px, 2.2vw, 34px); height: clamp(28px, 2.2vw, 34px);
+  border: 1.5px solid var(--navy); border-radius: 50%;
+  transition: background .18s ease, color .18s ease;
+}
+.hp-play:hover .hp-play-c { background: var(--navy); color: var(--ivory); }
+
+.hp-mobile-shot { display: none; }
+.lp2 .hn { display: none; }               /* the photograph is the product visual here */
+
+/* --- benefits strip: no cards, hairline dividers, serif headings ---------- */
+.hp-strip {
+  background: var(--cream);
+  padding: clamp(28px, 3.4vw, 50px) 6% 0;
+}
+.hp-strip-in { display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; }
+.hp-sitem {
+  display: flex; align-items: center; gap: clamp(14px, 1.5vw, 22px);
+  padding: clamp(8px, 1.1vw, 16px) clamp(16px, 2.6vw, 40px);
+}
+.hp-sitem + .hp-sitem { border-left: 1px solid rgba(9, 32, 50, .14); }
+.hp-sitem:first-child { padding-left: 0; }
+.hp-sicon { color: var(--navy); flex: none; }
+.hp-sicon svg { width: clamp(26px, 2.2vw, 34px); height: clamp(26px, 2.2vw, 34px); display: block; }
+.hp-sitem h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(19px, 1.75vw, 26px);   /* brief: feature headings 22–26px */
+  line-height: 1.2;
+  color: var(--navy);
+}
+.hp-sitem p { margin: 0; font: 400 clamp(14px, 1.08vw, 16px)/1.45 var(--font-body); color: #6a7885; }
+
+/* --- credibility row (no third-party logos) -------------------------------
+   Sits below the "Reclaim time" copy now, with clear space above it. */
+.hp-assure {
+  display: flex; align-items: center; gap: clamp(14px, 2vw, 30px);
+  padding: clamp(22px, 2.6vw, 38px) 0 clamp(24px, 2.8vw, 42px);
+  margin-top: clamp(34px, 4.2vw, 62px);
+  border-top: 1px solid rgba(9, 32, 50, .12);
+}
+.hp-assure-l {
+  font: 400 clamp(10.5px, .85vw, 13px)/1 var(--font-body);
+  text-transform: uppercase; letter-spacing: .28em; color: var(--navy); flex: none;
+}
+.hp-assure-r { height: 1px; width: clamp(24px, 4vw, 72px); background: rgba(9, 32, 50, .24); flex: none; }
+.hp-assure ul { display: flex; align-items: center; gap: clamp(16px, 2.6vw, 44px); list-style: none; margin: 0; padding: 0; }
+.hp-assure li { font: 400 clamp(13px, 1.05vw, 16px)/1 var(--font-body); color: #3c4f60; }
+
+/* --- the time it gives back, above the credibility row -------------------- */
+.hp-time {
+  display: grid; gap: clamp(14px, 1.4vw, 20px);
+  max-width: 62ch;
+  padding: clamp(26px, 3.2vw, 48px) 0 0;
+}
+.hp-time h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(30px, 2.9vw, 44px);
+  line-height: 1.12;
+  letter-spacing: -.006em;
+  color: var(--navy);
+}
+/* The same type as the three points above it (.hp-sitem p), a shade darker for a longer line. */
+.hp-time p { margin: 0; font: 400 clamp(14px, 1.08vw, 16px)/1.45 var(--font-body); color: #5c6b79; }
+.hp-time p b { font-weight: 600; color: var(--navy); }
+@media (max-width: 760px) { .hp-time { max-width: none; } }
+
+/* --- page sections keep the warm palette, never pure white ---------------- */
+.lp2 .lp2-sec { background: var(--ivory); }
+.lp2 .lp2-sec:nth-of-type(even) { background: var(--cream); }
+.lp2 .lp2-close { background: var(--cream); }
+
+/* --- tablet ---------------------------------------------------------------- */
+@media (max-width: 1100px) {
+  /* Below this the copy column can no longer clear the laptop, so the composition changes
+     rather than the text running across the screen: cream at the top for the words, the
+     photograph feathered in beneath them. The nav keeps its links down to 820px. */
+  .hp-top::after { content: none; }   /* the inline .hp-mobile-shot takes over here */
+  .hp-top {
+    --hp-body: var(--ivory);
+    min-height: min(92svh, 720px);
+    overflow: hidden;                /* the photograph is sized past the edges */
+  }
+  .hp-top::before {
+    display: block;
+    background: linear-gradient(180deg,
+      rgba(248, 245, 241, .92) 0%,
+      rgba(248, 245, 241, .86) 38%,
+      rgba(248, 245, 241, .66) 56%,
+      rgba(248, 245, 241, .34) 72%,
+      rgba(248, 245, 241, .08) 86%,
+      rgba(248, 245, 241, 0) 96%);
+  }
+  .hp-hero { width: 100%; padding: clamp(22px, 3.4vw, 40px) 0 clamp(120px, 26vw, 220px); }
+  .hp-h1 { font-size: clamp(44px, 5.9vw, 64px); }
+  .hp-sub { max-width: 30em; }
+  .hp-div { display: none; }
+  .hp-mobile-shot {
+    display: block;
+    position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+    width: max(118%, 86vh); max-width: none; height: auto; margin: 0;
+    z-index: -2; pointer-events: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, rgba(0,0,0,.34) 9%, rgba(0,0,0,.72) 22%, rgba(0,0,0,.92) 34%, #000 44%);
+            mask-image: linear-gradient(180deg, transparent 0, rgba(0,0,0,.34) 9%, rgba(0,0,0,.72) 22%, rgba(0,0,0,.92) 34%, #000 44%);
+  }
+}
+
+/* --- mobile and narrow windows: the copy sits over the photograph --------- */
+@media (max-width: 820px) {
+  .hp-top {
+    --hp-body: var(--ivory);
+    padding: 0 7%;
+    min-height: min(96svh, 760px);
+    overflow: hidden;              /* the photograph is sized past the edges */
+  }
+  /* The scrim turns vertical here: the copy runs full width, so it needs cover
+     from the top down rather than from the left in. */
+  /* Carries further down the page than before, because the words now sit on top
+     of the image rather than above it. */
+  .hp-top::before {
+    display: block;
+    background: linear-gradient(180deg,
+      rgba(248, 245, 241, .90) 0%,
+      rgba(248, 245, 241, .84) 38%,
+      rgba(248, 245, 241, .66) 56%,
+      rgba(248, 245, 241, .34) 72%,
+      rgba(248, 245, 241, .08) 86%,
+      rgba(248, 245, 241, 0) 96%);
+  }
+  .hp-nav { gap: 12px; padding: 16px 0; flex-wrap: wrap; }
+  .hp-logo img { height: 30px; }
+  .hp-burger {
+    display: inline-flex; flex-direction: column; justify-content: center; gap: 5px;
+    margin-left: auto; width: 40px; height: 36px;
+    background: none; border: 0; cursor: pointer; padding: 0;
+  }
+  .hp-burger span { display: block; height: 1.5px; width: 22px; background: var(--navy); margin-left: auto; }
+  .btn.hp-cta { margin-left: 12px; padding: 10px 16px; font-size: 13.5px; }
+  .hp-links {
+    display: none; order: 3; width: 100%;
+    flex-direction: column; align-items: flex-start; gap: 2px;
+    padding: 10px 0 4px; margin-left: 0;
+  }
+  .hp-links.open { display: flex; }
+  .hp-links a, .hp-links button { padding: 10px 0; font-size: 16px; width: 100%; text-align: left; }
+
+  /* The copy runs down over the photograph instead of clearing it, so the laptop
+     sits behind the headline and buttons rather than underneath them. */
+  .hp-hero { width: 100%; padding: clamp(22px, 6vw, 36px) 0 clamp(96px, 30vw, 180px); }
+  .hp-h1 { font-size: clamp(38px, 11vw, 56px); }
+  .hp-sub { font-size: 17px; max-width: none; }
+  .hp-ctas { gap: 14px; }
+  .hp-div { display: none; }
+  .btn.hp-cta-lg { width: 100%; justify-content: center; }
+  @media (min-width: 561px) { .btn.hp-cta-lg { width: auto; } }
+
+  /* The same photograph as the desktop hero, now the backdrop to the copy.
+     It stays an <img> rather than becoming a background so its top edge can be
+     feathered into the cream with a mask, which keeps the headline clear of
+     the laptop at every height. */
+  .hp-mobile-shot {
+    display: block;
+    position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+    width: max(132%, 92vh); max-width: none; height: auto; margin: 0;
+    z-index: -2; pointer-events: none;
+    /* Feathered over a shorter run, so the laptop reads as present behind the text
+       rather than dissolving before it reaches it. */
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, rgba(0,0,0,.34) 9%, rgba(0,0,0,.72) 22%, rgba(0,0,0,.92) 34%, #000 44%);
+            mask-image: linear-gradient(180deg, transparent 0, rgba(0,0,0,.34) 9%, rgba(0,0,0,.72) 22%, rgba(0,0,0,.92) 34%, #000 44%);
+  }
+  .hp-strip { padding: clamp(24px, 6vw, 36px) 7% 0; }
+  .hp-strip-in { grid-template-columns: 1fr; }
+  .hp-sitem { padding: 18px 0; }
+  .hp-sitem + .hp-sitem { border-left: 0; border-top: 1px solid rgba(9, 32, 50, .14); }
+  .hp-assure { flex-wrap: wrap; gap: 12px; }
+  .hp-assure-r { display: none; }
+  .hp-assure ul { flex-wrap: wrap; gap: 10px 20px; }
+}
+
+/* --- restrained entrance, honoured only where motion is welcome ----------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hp-eyebrow, .hp-h1, .hp-sub, .hp-ctas { animation: hpRise .72s cubic-bezier(.22,.61,.36,1) both; }
+  .hp-h1 { animation-delay: .06s; }
+  .hp-sub { animation-delay: .12s; }
+  .hp-ctas { animation-delay: .18s; }
+  @keyframes hpRise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+}
+
+/* ============================================================================
+   One bar, not two
+
+   The signed-out page carries its own navigation, so the app's bar stands down
+   while it is on screen. This used to test for #homeLanding, but that element
+   is built at load and only hidden, never removed, so the test was true for
+   everyone and the bar was hidden from signed-in clinicians too. The state the
+   rule actually wants is the signed-out one.
+   ========================================================================= */
+body.signed-out .topbar { display: none; }
+body.signed-out { --topbar-h: 0px; }
+
+/* ============================================================================
+   Views, not anchors
+
+   Product, Why dentomic and Security are separate pages within the signed-out
+   homepage. Only the sections belonging to the current view are in the
+   document flow; the nav and footer persist, and the hero photograph collapses
+   to a plain bar away from home.
+   ========================================================================= */
+.lp2 [data-view] { display: none; }
+.lp2[data-view="home"]     [data-view~="home"],
+.lp2[data-view="product"]  [data-view~="product"],
+.lp2[data-view="why"]      [data-view~="why"],
+.lp2[data-view="security"] [data-view~="security"],
+.lp2[data-view="limits"]   [data-view~="limits"] { display: revert; }
+
+/* sections that use grid or flex keep their own display when shown */
+.lp2 .hp-strip[data-view] { display: none; }
+.lp2[data-view="home"] .hp-strip[data-view~="home"] { display: block; }
+.lp2 .hp-hero[data-view] { display: none; }
+.lp2[data-view="home"] .hp-hero[data-view~="home"] { display: flex; }
+
+/* away from home the photograph gives way to a plain cream bar */
+.lp2:not([data-view="home"]) .hp-top {
+  background: var(--ivory);
+  min-height: 0;
+}
+.lp2:not([data-view="home"]) .hp-top::before { display: none; }
+
+/* A link set in running text, where the surrounding element is a button. */
+.lp2-inline {
+  font: inherit; color: var(--sig);
+  background: none; border: 0; padding: 0; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.lp2-inline:hover { color: var(--navy); }
+
+.hp-links a[aria-current="page"], .hp-links button[aria-current="page"] {
+  color: var(--sig);
+  box-shadow: inset 0 -1px 0 0 var(--sig);
+}
+
+/* the first section of a view needs the breathing room the hero used to give */
+.lp2:not([data-view="home"]) .lp2-sec:first-of-type { padding-top: clamp(44px, 5.5vw, 86px); }
+
+/* ============================================================================
+   Optical alignment of the two hero actions
+
+   Both are centred on the same flex line, but the underline beneath "See it in
+   action" carries visual weight below its text box, so the pill reads as
+   sitting higher. A small nudge puts them on the same perceived line.
+   ========================================================================= */
+.hp-ctas { align-items: center; }
+.btn.hp-cta-lg { transform: translateY(3px); }
+
+/* A landscape phone leaves the hero too short for the feathered top of the
+   photograph to land above the copy, so the scrim carries more of the work. */
+@media (max-width: 820px) and (max-height: 540px) {
+  .hp-top { min-height: 92svh; }
+  .hp-top::before {
+    background: linear-gradient(180deg,
+      rgba(248, 245, 241, .93) 0%,
+      rgba(248, 245, 241, .78) 45%,
+      rgba(248, 245, 241, .45) 75%,
+      rgba(248, 245, 241, .22) 100%);
+  }
+}
+
+/* ============================================================================
+   Brand lockup: mark, wordmark and the standing brand line
+
+   One piece of markup in both places, so the nav and the footer can never
+   drift apart. In the footer it inverts onto the navy.
+   ========================================================================= */
+.hp-logo { align-items: center; gap: clamp(10px, 1vw, 16px); }
+.hp-mark { width: clamp(46px, 4.3vw, 70px); height: clamp(46px, 4.3vw, 70px); }
+/* The brand line hangs off the right, flush with the end of the wordmark. */
+.hp-lk-text { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; line-height: 1; }
+.hp-wm { font-size: clamp(32px, 3.1vw, 51px); }
+.hp-pa {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: clamp(10px, .78vw, 12px);
+  letter-spacing: .13em;
+  text-transform: lowercase;
+  color: #6a7885;
+}
+
+/* --- footer ---------------------------------------------------------------- */
+.lp2-foot-brand .hp-logo-foot { display: inline-flex; }
+.hp-logo-foot .hp-mark .lg-tooth { stroke: #ffffff; }
+.hp-logo-foot .hp-mark .lg-mic { stroke: var(--sig); }
+.hp-logo-foot .hp-wm b { color: #ffffff; }
+.hp-logo-foot .hp-wm i { color: var(--sig); }
+.hp-logo-foot .hp-pa { color: #9fb4c6; }
+
+/* Footer links stay white whether or not they have been visited. */
+.lp2-foot a,
+.lp2-foot a:link,
+.lp2-foot a:visited,
+.lp2-foot button { color: #ffffff; }
+.lp2-foot a:hover,
+.lp2-foot a:focus-visible,
+.lp2-foot button:hover { color: #ffffff; text-decoration-color: var(--sig); }
+.lp2-foot h3 { color: #cfe0ee; }
+
+/* landing-v2.css colours these with `.lp2-foot ul button`, which outranks a
+   plain `.lp2-foot button`; matching its specificity from a later file wins. */
+.lp2-foot ul button,
+.lp2-foot ul button:hover,
+.lp2-foot ul button:focus-visible { color: #ffffff; }
+.lp2-foot address, .lp2-foot-base { color: #c3d4e3; }
+
+/* The lockup is bigger than the old raster logo, so the narrow bar needs it
+   brought back down; the rule it replaces targeted an <img> that is now gone. */
+@media (max-width: 820px) {
+  .hp-mark { width: 40px; height: 40px; }
+  .hp-wm { font-size: 27px; }
+  .hp-pa { font-size: 10px; }
+}
+
+/* ============================================================================
+   Signed in: the same hand as the public page
+
+   The clinician shouldn't cross a visual border at sign-in. The tokens above
+   already carry the palette into the app; these rules carry the three things
+   that gave the signed-out page its character — the editorial serif on
+   headings, the navy pill, and warm paper in place of the old lilac.
+   ========================================================================= */
+
+/* --- warm the chip, banner and hover family off the old lilac ------------- */
+html:root, html[data-theme="light"], html[data-theme="dark"] {
+  --lilac: #f1e8e0;
+  --lilac-ink: #3c5468;
+}
+
+/* --- headings: the serif continues past the sign-in --------------------- */
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: -.008em;
+  color: var(--ink);
+}
+.panel > h2, .pane h2 { letter-spacing: -.012em; }
+
+/* --- buttons: the navy pill from the hero, at working-screen size -------- */
+.btn, .btn.small { border-radius: 999px; }
+.btn.primary, #recStart {
+  background: var(--cta);
+  border-color: var(--cta);
+  color: #fff;
+  box-shadow: 0 8px 20px -14px rgba(9, 32, 50, .55);
+}
+.btn.primary:hover:not(:disabled), #recStart:hover:not(:disabled) {
+  background: var(--cta-hover);
+  border-color: var(--cta-hover);
+  color: #fff;
+}
+/* Text buttons and the recording control keep their own colour: a navy pill
+   would read as a second call to action beside the real one. */
+.btn.link { border-radius: 0; }
+
+/* --- surfaces: warm paper, hairlines rather than tinted blocks ----------- */
+.sidebar { background: var(--paper); }
+.tabs, .seg { background: var(--paper); }
+.profilehint, .accessbanner, .checkline { background: var(--paper); color: var(--ink); }
+
+/* --- the letter and consent sheets stay white paper, as printed --------- */
+.letter, .cform { background: #fff; }
+
+/* ============================================================================
+   One site, signed out or in
+
+   The app bar now wears the public nav's clothes: the same lockup on the left,
+   the same cream and hairline, the same quiet type. Where the public page puts
+   "Start free trial", the signed-in bar puts the clinician's name, because
+   that is the one thing that differs between the two states.
+   ========================================================================= */
+html:root { --topbar-h: 68px; }
+body.signed-out { --topbar-h: 0px; }
+
+.topbar {
+  background: var(--paper);
+  border-bottom: 1px solid rgba(9, 32, 50, .13);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 0 clamp(14px, 2.2vw, 30px) 0 clamp(12px, 1.4vw, 20px);
+}
+.topbar .brand { gap: clamp(7px, .7vw, 10px); }
+.topbar .mark.hp-mark { width: 36px; height: 36px; }
+.topbar .hp-mark .lg-tooth { stroke: var(--ink); }
+.topbar .hp-mark .lg-mic { stroke: var(--accent); }
+.topbar .hp-wm { font-size: 27px; }
+.topbar .hp-wm b { color: var(--ink); }
+.topbar .hp-wm i { color: var(--accent); }
+.topbar .hp-pa { font-size: 9.5px; color: var(--muted); }
+.topbar .tb-profile { height: 38px; font: 500 14px/1 var(--font-body); }
+.topbar .tb-icon { color: var(--muted); }
+
+/* --- the logo goes to the public page, not to a second home --------------- */
+body.landing-on #homeLanding { display: block !important; }
+body.landing-on .home-inner { display: none; }          /* the hero says it instead */
+body.landing-on .hp-nav { display: none; }              /* the app bar is already up there */
+body.landing-on .hp-top { padding-top: clamp(20px, 2.4vw, 36px); }
+body.landing-on #homeView { padding: 0; }
+
+/* --- the public footer, at the bottom of the app too ---------------------- */
+.app-foot { display: block; }
+body.signed-out .app-foot, body.home-on .app-foot { display: none; }
+
+/* --- the public nav's links, carried into the app bar --------------------- */
+.topbar { grid-template-columns: auto auto minmax(0, 1fr) auto; }
+.tb-links { display: flex; align-items: center; gap: clamp(14px, 1.6vw, 26px); margin-left: clamp(10px, 1.6vw, 26px); }
+.tb-links a, .tb-links button { font-size: 14px; padding: 6px 0; }
+body.corp-on .tb-links { display: none; }
+@media (max-width: 1100px) { .tb-links { display: none; } }
+
+/* On the page itself the sidebar stands down, so a clinician sees exactly what a
+   visitor sees, with their name where the trial button would be. */
+body.landing-on .sidebar, body.landing-on #ssToggle, body.landing-on .ss-scrim { display: none; }
+body.landing-on .shell > .wrap { max-width: none; padding: 0; }
+
+/* The lockup's brand line runs wider than the wordmark at this size. */
+.topbar .brand, .topbar .wm-h { overflow: visible; }
+.topbar .hp-pa { letter-spacing: .1em; white-space: nowrap; }
+
+/* Signed in, the footer's "Start free trial" and "Sign in" have nothing to offer. */
+body:not(.signed-out) .lp2-foot [data-lp="trial"],
+body:not(.signed-out) .lp2-foot [data-lp="signin"] { display: none; }
+
+/* ============================================================================
+   The bar at the top, in the footer's navy
+
+   The page used to open on cream and close on navy. The same deep navy now runs
+   across the top of both the public page and the app, so the two ends of every
+   screen match and the bar reads as chrome rather than as part of the page. The
+   band itself is painted by .hp-top's background gradient above, which is why
+   there is no background here: this block is only the colours of the things
+   standing on it.
+   ========================================================================= */
+
+/* --- the public page's nav row -------------------------------------------- */
+.hp-nav { border-bottom: 1px solid rgba(255, 255, 255, .16); }
+.hp-nav .hp-mark .lg-tooth { stroke: #ffffff; }
+.hp-nav .hp-mark .lg-mic { stroke: var(--sig); }
+.hp-nav .hp-wm b { color: #ffffff; }
+.hp-nav .hp-wm i { color: var(--sig); }
+.hp-nav .hp-pa { color: #9fb4c6; }
+.hp-links a, .hp-links button { color: #dce7f0; }
+.hp-links a:hover, .hp-links button:hover,
+.hp-links a:focus-visible, .hp-links button:focus-visible { color: #ffffff; }
+.hp-links a[aria-current="page"], .hp-links button[aria-current="page"] { color: #ffffff; }
+.hp-burger span { background: #ffffff; }
+/* Signed in, the app bar is already at the top of the page: no second band. */
+body.landing-on .hp-top { --hp-nav-h: 0px; }
+
+/* --- the app bar, inside a session and everywhere else -------------------- */
+.topbar {
+  background: #092032;
+  border-bottom: 1px solid rgba(255, 255, 255, .14);
+}
+.topbar .hp-mark .lg-tooth { stroke: #ffffff; }
+.topbar .hp-mark .lg-mic { stroke: var(--accent); }
+.topbar .hp-wm b { color: #ffffff; }
+.topbar .hp-wm i { color: var(--accent); }
+.topbar .hp-pa { color: #9fb4c6; }
+.topbar .tb-icon { color: #c7d7e6; }
+.topbar .tb-icon:hover { background: rgba(255, 255, 255, .10); border-color: transparent; color: #ffffff; }
+.topbar .tb-icon[aria-expanded="true"] { color: #ffffff; }
+.topbar .tb-links a, .topbar .tb-links button { color: #dce7f0; }
+.topbar .tb-links a:hover, .topbar .tb-links button:hover { color: #ffffff; }
+.topbar .tb-mid .ss-current { color: #b9cbda; }
+.topbar .tb-pill {
+  background: rgba(255, 255, 255, .08);
+  border-color: rgba(255, 255, 255, .20);
+  color: #eaf1f7;
+}
+.topbar .tb-pill:hover { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .30); color: #ffffff; }
+.topbar .tb-profile {
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .22);
+  color: #ffffff;
+}
+.topbar .tb-profile:hover { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .34); }
+.topbar .tb-profile .sub2 { color: #a8bccd; }
+.topbar .userswitch { background: rgba(255, 255, 255, .10); }
+.topbar .userswitch button { color: #c7d7e6; }
+.topbar .userswitch button[aria-pressed="true"] { background: #ffffff; color: #092032; }
+/* The menu that drops out of the bar stays on paper, so only the bar is dark. */
+.topbar .menu, .topbar .pop { color: var(--ink); }
+
+/* ============================================================================
+   The credibility line, centred
+
+   Four short claims, centred under the copy with a blue dot between them rather
+   than a left-aligned row: at the foot of the section it reads as a signature.
+   ========================================================================= */
+.hp-assure {
+  justify-content: center;
+  margin-top: clamp(44px, 5.2vw, 78px);
+  padding: clamp(28px, 3.2vw, 46px) 0 clamp(26px, 3vw, 44px);
+}
+.hp-assure ul { justify-content: center; flex-wrap: wrap; gap: 0; row-gap: 10px; }
+.hp-assure li { display: inline-flex; align-items: center; }
+.hp-assure li + li::before {
+  content: "";
+  flex: none;
+  width: 4px; height: 4px; border-radius: 50%;
+  background: var(--sig); opacity: .6;
+  margin: 0 clamp(13px, 1.7vw, 26px);
+}
+@media (max-width: 760px) {
+  .hp-assure { flex-wrap: wrap; justify-content: center; }
+  .hp-assure ul { gap: 0; row-gap: 8px; }
+  .hp-assure li + li::before { margin: 0 12px; }
+}
+
+/* ============================================================================
+   The record button on the left
+
+   The button was at the far right of the appointment row, the length of the bar
+   away from the Appointment picker it follows. Tools first, so Record is the
+   first thing in the box and the state reads to the right of it.
+   ========================================================================= */
+.ab-row {
+  display: grid;
+  grid-template-columns: minmax(200px, 320px) minmax(0, 1fr);
+  column-gap: 12px;
+  row-gap: 8px;
+  align-items: start;
+}
+.ab-type { grid-column: 1; grid-row: 1; flex: none; }
+.ab-rec  { grid-column: 1; grid-row: 2; }
+.apptbar .recbox { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; }
+.ab-rec .tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+/* The button is the one thing on this row that should look pressable from across the surgery. */
+.ab-rec #recStart { flex: 1 1 auto; justify-content: center; }
+.apptbar .ab-rec .tools .btn { padding: 7px 14px; font-size: 13.5px; line-height: 1.3; border-radius: 9px; box-shadow: none; }
+.apptbar .recbar { justify-content: flex-start; }
+
+/* On a phone the three stack: appointment, record, then the state and microphone. */
+@media (max-width: 760px) {
+  .ab-row { grid-template-columns: minmax(0, 1fr); }
+  .ab-type { grid-column: 1; grid-row: 1; }
+  .ab-rec { grid-column: 1; grid-row: 2; }
+  .apptbar .recbox { grid-column: 1; grid-row: 3; }
+  .apptbar .ab-rec .tools .btn { padding: 10px 16px; font-size: 15px; }
+}
+
+/* --- writing your own line into a section, from the analysis panel --------- */
+#critique .cwrite { gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+#critique .cwrite .cw-row { display: flex; align-items: center; gap: 8px; }
+#critique .cwrite .cw-row label { flex: none; font-size: 12.5px; color: var(--muted); }
+#critique .cwrite select {
+  flex: 1; min-width: 0;
+  font: inherit; font-size: 13px; padding: 5px 8px;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: var(--field); color: var(--ink);
+}
+#critique .cwrite textarea {
+  width: 100%; box-sizing: border-box; resize: vertical;
+  font: inherit; font-size: 13.5px; line-height: 1.45; padding: 8px 10px;
+  border: 1px solid var(--line); border-radius: 10px;
+  background: var(--field); color: var(--ink);
+}
+#critique .cwrite textarea::placeholder { color: var(--faint); }
+#critique .cwrite textarea:focus-visible, #critique .cwrite select:focus-visible {
+  outline: none; border-color: var(--accent); box-shadow: var(--focus);
+}
+
+/* ============================================================================
+   The app bar on a phone: two rows
+
+   The bar is a four-column grid, and the rule above sets those columns for every
+   width — it loads after index.html's own narrow-width rule, so that rule never
+   applied and the bar stayed in one row on a phone. With the lockup allowed to
+   overflow its track (.brand and .wm-h are overflow: visible, so the brand line
+   can run wider than the wordmark), "dentomic / your dental PA" sat on top of the
+   Sessions pill. Below 760px the bar becomes two rows instead: the name on the
+   first, the controls on the second, scrolling sideways if there are more than fit.
+   ========================================================================= */
+@media (max-width: 760px) {
+  html:root { --topbar-h: 96px; }
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    height: var(--topbar-h);
+    row-gap: 6px;
+    column-gap: 8px;
+    padding: 6px 10px;
+    grid-template-columns: none;
+  }
+  .tb-left { flex: 0 0 100%; order: 1; min-width: 0; }
+  .tb-right {
+    flex: 0 0 100%; order: 2;
+    justify-content: flex-start;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tb-right::-webkit-scrollbar { display: none; }
+  .tb-right > * { flex: none; }
+  /* Inside its own row the lockup no longer needs to bleed out of a grid track. */
+  .topbar .brand, .topbar .wm-h { overflow: hidden; }
+  .topbar .hp-wm { font-size: 23px; }
+  /* Index.html hides the mark below 400px to buy width in a single row; the name has its own
+     row now, so it comes back. */
+  .topbar .mark.hp-mark { display: block; width: 30px; height: 30px; }
+  .topbar .hp-pa { font-size: 9px; }
+}
+
+/* --- the microphone picker: a short box, not the width of its longest name ---
+   A <select> sizes itself to its widest option, so "System default: MacBook Pro
+   Microphone" stretched the box across the row. Capped here instead: the closed
+   control is short and truncates, and the dropdown still opens at the full width
+   of the list, so nothing is hidden when choosing. */
+.apptbar .microw select {
+  width: clamp(110px, 13vw, 168px);
+  min-width: 0;
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+@media (max-width: 760px) {
+  .apptbar .microw select { width: clamp(104px, 40vw, 176px); }
+}
+
+/* ============================================================================
+   The navy, carried through the app
+
+   The bar at the top and the footer are navy; these are the places that colour
+   belongs next: the record dot, the tab that is open, and the headings inside
+   the panels. Nothing else changes, so the surfaces stay on paper.
+   ========================================================================= */
+
+/* --- the record button's dot, in the recording red ------------------------ */
+.apptbar #recStart::before { background: #c94f67; opacity: 1; }
+/* While it is live the whole button is that red, so the dot goes back to white. */
+.apptbar #recStart.live::before { background: #ffffff; }
+
+/* --- the open section reads as a navy chip -------------------------------- */
+.tab[aria-selected="true"] {
+  background: #092032;
+  color: #ffffff;
+  box-shadow: 0 1px 2px rgba(9, 32, 50, .14), 0 6px 16px -10px rgba(9, 32, 50, .5);
+}
+.tab[aria-selected="true"]:hover { background: #16364f; color: #ffffff; }
+.tab:hover:not([aria-selected="true"]) { color: #092032; }
+
+/* --- panel headings ------------------------------------------------------- */
+h2, .pane h2, .panel h2 { color: #092032; }
+h3, .pane h3, .panel h3 { color: #092032; }
+details.box > summary { color: #092032; }
+
+/* --- the patient letter's own subheadings --------------------------------- */
+/* They were 16px semibold against 15px body copy, so they read as a slightly
+   bolder sentence rather than as a heading. */
+.letter .lhead {
+  font: 700 19px/1.3 var(--font-display);
+  color: #092032;
+  letter-spacing: -.005em;
+  margin-top: 6px;
+}
+.letter .lsec { gap: 4px; }
+
+/* --- the footer's column titles ------------------------------------------- */
+/* They were set at the same size as the links beneath them. */
+.lp2-foot h3 {
+  font: 600 17.5px/1.3 var(--font-display);
+  letter-spacing: .005em;
+  color: #e4eef7;
+  margin: 0 0 14px;
+}
+
+/* --- "Generate clinical notes", in the same navy as Record ----------------- */
+/* It was the pastel blue of the wordmark, which read as a lesser button than the
+   one above it. The dark-mode selector is matched too, or dark.css outranks this. */
+.btn.gen-blue,
+html[data-theme="dark"] .btn.gen-blue {
+  background: #092032;
+  border-color: #092032;
+  color: #ffffff;
+  box-shadow: 0 6px 16px -10px rgba(9, 32, 50, .55);
+}
+.btn.gen-blue:hover:not(:disabled),
+html[data-theme="dark"] .btn.gen-blue:hover:not(:disabled) {
+  background: #16364f;
+  border-color: #16364f;
+  color: #ffffff;
+}
+.btn.gen-blue:disabled,
+html[data-theme="dark"] .btn.gen-blue:disabled {
+  background: #9aabb8;
+  border-color: #9aabb8;
+  color: #ffffff;
+  opacity: 1;
+}
+
+/* --- writing each flagged item before it goes in the note ----------------- */
+/* The panel used to show the suggested wording as a read-only line. It is a box
+   now: the section is already decided by the analysis, so the wording is the one
+   thing left for the clinician to settle, and it is settled here. */
+#critique .addedit { display: grid; gap: 5px; }
+#critique .addedit label {
+  font: 600 11.5px/1.2 var(--font-body);
+  letter-spacing: .02em;
+  color: var(--accent);
+}
+#critique .addedit textarea {
+  width: 100%; box-sizing: border-box; resize: vertical;
+  font: inherit; font-size: 13.5px; line-height: 1.45; padding: 7px 9px;
+  border: 1px solid var(--line); border-radius: 9px;
+  background: var(--field); color: var(--ink);
+}
+#critique .addedit textarea::placeholder { color: var(--faint); }
+#critique .addedit textarea:focus-visible {
+  outline: none; border-color: var(--accent); box-shadow: var(--focus);
+}
+
+/* ============================================================================
+   Hero spacing, at a specificity that actually wins
+
+   .hp-eyebrow and .hp-sub are paragraphs, and css/landing-v2.css carries
+   `.lp2 p { margin: 0 }` — two classes, so it outranked the single-class rules
+   in this file and both gaps computed to zero no matter what was set there.
+   Matching that specificity restores them: clear air under the eyebrow, and
+   about two lines of it between the strapline and the call to action.
+   ========================================================================= */
+.lp2 .hp-eyebrow { margin: 0 0 clamp(44px, 4.6vw, 72px); }
+.lp2 .hp-sub { margin: 0 0 clamp(64px, 6.2vw, 100px); }
+
+/* --- the hero button, in the navy of the bar and the footer --------------- */
+.btn.hp-cta {
+  background: #092032;
+  border-color: #092032;
+  color: #ffffff;
+}
+.btn.hp-cta:hover:not(:disabled) { background: #16364f; border-color: #16364f; }
+
+/* ============================================================================
+   Headings that read as headings
+
+   Set in the display face, Cormorant Garamond, these looked smaller than the
+   body text beside them however many points were added: Cormorant has an
+   unusually small x-height, so 17.5px of it sits lower than 15px of Inter. Both
+   of these are labels standing directly above body copy, where being legibly
+   bigger matters more than carrying the display face, so they move to the body
+   font where the size on the page matches the size in the stylesheet.
+   ========================================================================= */
+.lp2-foot h3 {
+  font: 700 18px/1.3 var(--font-body);
+  letter-spacing: .005em;
+  color: #ffffff;
+  margin: 0 0 16px;
+}
+.lp2-foot a, .lp2-foot a:link, .lp2-foot a:visited, .lp2-foot ul button { color: #c3d4e3; }
+.lp2-foot a:hover, .lp2-foot a:focus-visible,
+.lp2-foot ul button:hover, .lp2-foot ul button:focus-visible { color: #ffffff; }
+
+.letter .lhead {
+  font: 700 17px/1.35 var(--font-body);
+  color: #092032;
+  letter-spacing: .005em;
+  margin-top: 8px;
+}

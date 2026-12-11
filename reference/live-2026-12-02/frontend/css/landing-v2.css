@@ -1,0 +1,418 @@
+/* ===== Public home page, Nov 2026 redesign (js/landing.js, .lp2) =====
+   Pastel dentomic-blue blocks top and bottom with navy text, more room everywhere, the brand and a note
+   writing itself in the hero, wide alternating rows for the three main outputs. Signed-out page only. */
+:root {
+  --dm-blue: #6f9dd0;        /* the wordmark blue, used as the block colour */
+  --dm-blue-soft: #93bde2;
+  --dm-navy: #0f2744;        /* text on the blue blocks: 5.3:1 */
+  --dm-paper: #fffefb;
+  --dm-margin: rgba(208, 108, 128, .38);
+}
+
+/* --- Top bar: a solid blue block while signed out --- */
+body.signed-out .topbar { background: var(--dm-blue); border-bottom: 0; height: 64px; padding: 0 clamp(16px, 4vw, 48px); backdrop-filter: none; }
+body.signed-out .topbar .wordmark .wm-a, body.signed-out .topbar .wordmark .wm-b { fill: #fff; }
+body.signed-out .topbar .mark .lg-tooth, body.signed-out .topbar .mark .lg-mic { stroke: #fff; }
+body.signed-out .topbar .wordmark { height: 22px; }
+body.signed-out .topbar .mark { width: 30px; height: 30px; }
+body.signed-out .topbar .brand[role="button"]:hover { background: rgba(255,255,255,.16); }
+body.signed-out .lp-tb { gap: 4px; }
+body.signed-out .lp-tb .tb-pill { background: transparent; border-color: transparent; color: var(--dm-navy); font-size: 14px; font-weight: 600; height: 36px; padding: 0 14px; }
+body.signed-out .lp-tb .tb-pill:hover { background: rgba(255,255,255,.28); border-color: transparent; color: var(--dm-navy); }
+body.signed-out .lp-tb .lp-tb-cta.btn.primary { height: 38px; padding: 0 18px; font-size: 14px; margin-left: 8px; background: var(--dm-navy); border-color: var(--dm-navy); color: #fff; }
+body.signed-out .lp-tb .lp-tb-cta.btn.primary:hover { background: #fff; border-color: #fff; color: var(--dm-navy); }
+body.signed-out .topbar .themebtn { color: var(--dm-navy); border-color: transparent; background: transparent; }
+body.signed-out .topbar .themebtn:hover { background: rgba(255,255,255,.28); }
+body.signed-out .topbar :focus-visible { outline: 2px solid var(--dm-navy); outline-offset: 2px; }
+
+/* --- Page frame --- */
+body.signed-out main.wrap { max-width: none; padding: 0; display: block; }
+.lp2 { display: block; padding: 0; gap: 0; }
+.lp2 > section { width: min(1180px, 100% - 2 * clamp(20px, 5vw, 56px)); margin-inline: auto; }
+.lp2 h3 { margin: 0; }
+.lp2 p { margin: 0; }
+.lp2 .lp-big { padding: 14px 26px; font-size: 15.5px; border-radius: 999px; }
+.lp2-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* --- Hero: brand and promise on the left, a note writing itself on a notepad page on the right --- */
+.lp2-hero { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: clamp(40px, 6vw, 96px); align-items: center;
+  min-height: calc(100svh - 64px); padding-block: clamp(64px, 9vw, 120px); }
+.lp2-brand { display: flex; align-items: center; gap: clamp(12px, 1.6vw, 20px); margin-bottom: clamp(36px, 5vw, 56px); }
+.lp2-brand .home-mark { width: clamp(56px, 7vw, 92px); height: auto; margin: 0; filter: none; }
+.lp2-brand .lp-brand-name { display: inline-grid; justify-items: end; gap: 4px; }
+.lp2-brand .wm-h { line-height: 0; }
+.lp2-brand .wordmark { height: clamp(48px, 7.4vw, 96px); }
+.lp2-brand .lp-brand-pa { font-size: clamp(15px, 1.7vw, 21px); }
+.lp2-h1 { font: 600 clamp(30px, 3.6vw, 46px)/1.12 var(--font-display); letter-spacing: -0.028em; color: var(--dm-navy); max-width: 22ch; margin: 0 0 22px; text-wrap: balance; }
+.lp2-h1 span { display: block; }
+.lp2-lead { font-size: clamp(16px, 1.3vw, 18.5px); line-height: 1.65; color: var(--muted); max-width: 52ch; margin-bottom: 36px !important; }
+
+.lp2-madeup { font-size: 12px; color: var(--muted); }
+
+/* --- Sections --- */
+.lp2-sec { padding-block: clamp(72px, 10vw, 140px); }
+.lp2-sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 64px; align-items: end; margin-bottom: clamp(44px, 6vw, 80px); }
+.lp2-h2 { font: 600 clamp(28px, 3.2vw, 42px)/1.15 var(--font-display); letter-spacing: -0.025em; color: var(--dm-navy); margin: 0; text-wrap: balance; max-width: 20ch; }
+.lp2-sec-head p { font-size: 17px; line-height: 1.65; color: var(--muted); max-width: 46ch; }
+#lpFeatures { border-top: 1px solid var(--line); scroll-margin-top: 64px; }
+
+/* The three main outputs: wide rows, demo alternating sides */
+.lp2-rows { display: grid; gap: clamp(56px, 8vw, 112px); }
+.lp2-row.lp-feat { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 88px); align-items: center; background: none; border: 0; padding: 0; border-radius: 0; }
+.lp2-row.lp-feat:hover, .lp2-row.lp-feat:focus-visible { transform: none; box-shadow: none; }
+.lp2-row.lp-feat:focus-visible { outline: 2px solid var(--accent); outline-offset: 12px; border-radius: 12px; }
+.lp2-row:nth-child(even) .lp2-row-copy { order: 2; }
+.lp2-row-copy { display: grid; gap: 14px; justify-items: start; max-width: 44ch; }
+.lp2-row-copy .lp-ic { width: 44px; height: 44px; border-radius: 12px; }
+.lp2-row-copy h3 { font: 600 clamp(22px, 2.2vw, 28px)/1.2 var(--font-display); letter-spacing: -0.02em; color: var(--dm-navy); }
+.lp2-row-copy p { font-size: 16.5px; line-height: 1.7; color: var(--muted); }
+.lp2 .lp2-stage { zoom: 1.5; height: 150px; border-radius: 10px; background: #f3f7fc; border-color: #dde8f4; padding: 12px 14px; }
+.lp2-row .lp2-stage { box-shadow: 0 24px 48px -36px rgba(15,39,68,.45); }
+
+/* Checks and tools: three open columns, no card boxes */
+.lp2-tools-sec { border-top: 1px solid var(--line); }
+.lp2-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px); }
+.lp2-tool.lp-feat { display: grid; gap: 12px; align-content: start; background: none; border: 0; padding: 0; border-radius: 0; }
+.lp2-tool.lp-feat:hover, .lp2-tool.lp-feat:focus-visible { transform: none; box-shadow: none; }
+.lp2-tool.lp-feat:focus-visible { outline: 2px solid var(--accent); outline-offset: 10px; border-radius: 10px; }
+.lp2-tool .lp2-stage { zoom: 1.12; height: 150px; margin-bottom: 10px; }
+.lp2-tool h3 { font: 600 19px/1.3 var(--font-display); color: var(--dm-navy); }
+.lp2-tool p { font-size: 15.5px; line-height: 1.65; color: var(--muted); }
+.lp2-hint { margin-top: 40px !important; font-size: 13.5px; color: var(--muted); }
+
+/* How it works: a real sequence, so numbered */
+.lp2-how { border-top: 1px solid var(--line); }
+.lp2-how .lp2-h2 { margin-bottom: clamp(40px, 5vw, 64px); }
+.lp2-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px); counter-reset: none; }
+.lp2-steps li { display: grid; gap: 12px; align-content: start; padding-top: 28px; border-top: 2px solid var(--dm-blue); }
+.lp2-n { font: 600 15px/1 "Quicksand", var(--font-brand, sans-serif); color: #3a6fae; }
+.lp2-steps h3 { font: 600 20px/1.3 var(--font-display); color: var(--dm-navy); }
+.lp2-steps p { font-size: 15.5px; line-height: 1.65; color: var(--muted); max-width: 36ch; }
+
+/* Closing call */
+.lp2-close { display: grid; justify-items: center; text-align: center; gap: 18px; padding-block: clamp(80px, 11vw, 160px); border-top: 1px solid var(--line); }
+.lp2-close .lp2-h2 { max-width: none; }
+.lp2-close p { font-size: 17px; color: var(--muted); }
+.lp2-close .lp2-ctas { justify-content: center; margin-top: 14px; }
+
+/* --- Footer: a full-width blue block --- */
+.lp2 .lp2-foot { max-width: none; margin: 0; text-align: left; font-size: 15px; }
+.lp2-foot { background: var(--dm-blue); color: var(--dm-navy); padding: clamp(56px, 7vw, 96px) clamp(20px, 5vw, 56px) 28px; }
+.lp2-foot-in, .lp2-foot-base { width: min(1180px, 100%); margin-inline: auto; }
+.lp2-foot-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 48px; padding-bottom: clamp(48px, 6vw, 80px); }
+.lp2-foot-brand { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: center; column-gap: 14px; row-gap: 10px; align-self: start; }
+.lp2-foot-brand .home-mark { width: 52px; height: 52px; margin: 0; filter: none; }
+.lp2-foot-brand .home-mark .lg-tooth, .lp2-foot-brand .home-mark .lg-mic { stroke: #fff; }
+.lp2-foot-brand .wm-h { line-height: 0; }
+.lp2-foot-brand .wordmark { height: 46px; }
+.lp2-foot-brand .wordmark .wm-a, .lp2-foot-brand .wordmark .wm-b { fill: #fff; }
+.lp2-foot-brand p { grid-column: 2; justify-self: end; font: 600 16px/1.2 "Quicksand", var(--font-brand, sans-serif); color: var(--dm-navy); }
+.lp2-foot-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.lp2-foot h3 { font: 600 15px/1.3 var(--font-display); color: var(--dm-navy); margin: 0 0 16px; }
+.lp2-foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.lp2-foot a, .lp2-foot ul button { font: inherit; font-size: 15px; color: var(--dm-navy); text-decoration: none; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+.lp2-foot a:hover, .lp2-foot ul button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.lp2-foot :focus-visible { outline: 2px solid var(--dm-navy); outline-offset: 3px; border-radius: 3px; }
+.lp2-foot address { font-style: normal; font-size: 15px; line-height: 1.6; }
+.lp2-foot-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; border-top: 1px solid rgba(15,39,68,.22); padding-top: 22px; font-size: 13px; line-height: 1.5; }
+
+/* --- Smaller screens --- */
+@media (max-width: 980px) {
+  .lp2-hero { grid-template-columns: 1fr; min-height: 0; }
+  .lp2-sec-head { grid-template-columns: 1fr; }
+  .lp2-row.lp-feat { grid-template-columns: 1fr; }
+  .lp2-row:nth-child(even) .lp2-row-copy { order: 0; }
+  .lp2-tools { grid-template-columns: 1fr; max-width: 560px; }
+  .lp2-foot-in { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  body.signed-out .topbar { height: 56px; padding: 0 12px; }
+  body.signed-out .lp-tb .tb-pill { padding: 0 9px; font-size: 13px; }
+  body.signed-out .lp-tb .lp-tb-cta.btn.primary { padding: 0 14px; font-size: 13px; margin-left: 2px; height: 34px; }
+  .lp2 .lp2-stage { zoom: 1.15; }
+  .lp2-steps { grid-template-columns: 1fr; }
+  .lp2-foot-cols { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 420px) { body.signed-out .lp-tb .lp-tb-link { display: none; } }
+
+/* --- Dark theme: the blocks become deep blue with light text --- */
+html[data-theme="dark"] body.signed-out .topbar, html[data-theme="dark"] .lp2-foot { background: #1d3557; }
+html[data-theme="dark"] body.signed-out .lp-tb .tb-pill, html[data-theme="dark"] body.signed-out .topbar .themebtn, html[data-theme="dark"] .lp2-foot,
+html[data-theme="dark"] .lp2-foot h3, html[data-theme="dark"] .lp2-foot a, html[data-theme="dark"] .lp2-foot ul button, html[data-theme="dark"] .lp2-foot-brand p { color: #e6eef8; }
+html[data-theme="dark"] body.signed-out .lp-tb .lp-tb-cta.btn.primary { background: #93bde2; border-color: #93bde2; color: #0f2744; }
+html[data-theme="dark"] .lp2-h1, html[data-theme="dark"] .lp2-h2, html[data-theme="dark"] .lp2-row-copy h3, html[data-theme="dark"] .lp2-tool h3, html[data-theme="dark"] .lp2-steps h3 { color: var(--ink); }
+html[data-theme="dark"] .lp2-n { color: #93bde2; }
+html[data-theme="dark"] .lp2 .lp2-stage { background: rgba(255,255,255,.04); border-color: var(--line); }
+html[data-theme="dark"] .lp2-foot-base { border-top-color: rgba(230,238,248,.2); }
+html[data-theme="dark"] .lp2-foot-brand .wordmark .wm-a, html[data-theme="dark"] .lp2-foot-brand .wordmark .wm-b { fill: #fff; }
+html[data-theme="dark"] .lp2-foot-brand .home-mark .lg-tooth, html[data-theme="dark"] .lp2-foot-brand .home-mark .lg-mic { stroke: #fff; }
+body.signed-out .lp-tb .lp-tb-cta.btn.primary { white-space: nowrap; }
+@media (max-width: 420px) { body.signed-out .lp-tb .lp-tb-cta.btn.primary { padding: 0 12px; font-size: 12.5px; } body.signed-out .topbar .wordmark { height: 18px; } }
+
+.lp2-hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+.lp2-lead { max-width: 60ch; }
+@media (max-width: 980px) { .lp2-hero { grid-template-columns: 1fr; } }
+.lp2-brand .home-mark { flex: none; }
+
+/* Subheadings above each animation (Nov 2026) */
+.lp2-fh { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.lp2-fh .lp-ic { width: 40px; height: 40px; border-radius: 11px; }
+.lp2-fh h3 { font: 600 clamp(20px, 1.9vw, 24px)/1.25 var(--font-display); letter-spacing: -0.02em; color: var(--dm-navy); }
+.lp2-tool .lp2-fh { margin-bottom: 4px; }
+.lp2-tool .lp2-fh .lp-ic { width: 34px; height: 34px; border-radius: 10px; }
+.lp2-tool .lp2-fh h3 { font-size: 18px; }
+.lp2-row.lp-feat { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; }
+.lp2-row:nth-child(odd) .lp2-row-media { order: 2; }
+.lp2-row:nth-child(even) .lp2-row-copy { order: 2; }
+.lp2-row-copy { max-width: 40ch; }
+.lp2-row-copy p { font-size: 17.5px; line-height: 1.7; }
+@media (max-width: 980px) {
+  .lp2-row.lp-feat { grid-template-columns: 1fr; gap: 20px; }
+  .lp2-row:nth-child(odd) .lp2-row-media, .lp2-row:nth-child(even) .lp2-row-copy { order: 0; }
+}
+html[data-theme="dark"] .lp2-fh h3 { color: var(--ink); }
+/* Rows: subheading over the animation, the description beside the animation and level with its top */
+@media (min-width: 981px) {
+  .lp2-row.lp-feat { align-items: start; row-gap: 0; column-gap: clamp(40px, 5vw, 72px); grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-areas: ". head" "copy stage"; }
+  .lp2-row:nth-child(even).lp-feat { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); grid-template-areas: "head ." "stage copy"; }
+  .lp2-row-media { display: contents; }
+  .lp2-row .lp2-fh { grid-area: head; }
+  .lp2-row .lp2-stage { grid-area: stage; }
+  .lp2-row-copy { grid-area: copy; order: 0 !important; padding-top: 6px; }
+  .lp2-row:nth-child(odd) .lp2-row-copy { justify-self: end; }
+}
+
+/* Top bar, Nov 2026: a little taller, with Plans and pricing as a wide white pill that stands out */
+body.signed-out { --topbar-h: 72px; }
+body.signed-out .topbar { height: 72px; }
+.lp2-hero { min-height: calc(100svh - 72px); }
+#lpFeatures { scroll-margin-top: 72px; }
+body.signed-out .lp-tb .tb-pill.lp-tb-price { background: #fff; border: 1px solid #fff; color: var(--dm-navy); height: 40px; padding: 0 26px; margin: 0 6px 0 10px; box-shadow: 0 6px 16px -10px rgba(15,39,68,.5); }
+body.signed-out .lp-tb .tb-pill.lp-tb-price:hover { background: #eef4fb; border-color: #eef4fb; color: var(--dm-navy); }
+body.signed-out .lp-tb .lp-tb-cta.btn.primary { height: 40px; }
+.lp-tb-short { display: none; }
+@media (max-width: 640px) {
+  body.signed-out { --topbar-h: 60px; }
+  body.signed-out .topbar { height: 60px; }
+  body.signed-out .lp-tb .tb-pill.lp-tb-price { padding: 0 14px; margin: 0 2px 0 4px; height: 34px; }
+  body.signed-out .lp-tb .lp-tb-cta.btn.primary { height: 34px; }
+  .lp-tb-long { display: none; } .lp-tb-short { display: inline; }
+}
+@media (max-width: 420px) { body.signed-out .topbar .themebtn { display: none; } body.signed-out .lp-tb .tb-pill { padding: 0 8px; } body.signed-out .lp-tb .tb-pill.lp-tb-price { padding: 0 12px; } }
+html[data-theme="dark"] body.signed-out .lp-tb .tb-pill.lp-tb-price { background: #e6eef8; border-color: #e6eef8; color: #0f2744; }
+/* The longer features heading */
+#lpToolsH { max-width: 30ch; font-size: clamp(26px, 2.8vw, 36px); line-height: 1.2; }
+.lp2-sec-head:has(#lpFeatH), .lp2-sec-head:has(#lpToolsH) { grid-template-columns: 1fr; }
+@media (max-width: 860px) { body.signed-out .lp-tb .lp-tb-link { display: none; } }
+
+/* No theme switch: Start free trial sits at the right edge */
+body.signed-out .lp-tb .lp-tb-cta.btn.primary { margin-right: 0; }
+#lpFeatH { max-width: 30ch; }
+@media (max-width: 380px) {
+  body.signed-out .topbar { padding: 0 8px; gap: 6px; }
+  body.signed-out .topbar .wordmark { height: 15px; }
+  body.signed-out .lp-tb { gap: 2px; }
+  body.signed-out .lp-tb .tb-pill { padding: 0 6px; font-size: 12.5px; }
+  body.signed-out .lp-tb .tb-pill.lp-tb-price { padding: 0 10px; margin: 0 2px; }
+  body.signed-out .lp-tb .lp-tb-cta.btn.primary { padding: 0 10px; font-size: 12.5px; }
+}
+/* How it works, condensed */
+.lp2-sec.lp2-how { padding-block: clamp(48px, 6vw, 80px); }
+.lp2-how .lp2-h2 { margin-bottom: clamp(24px, 3vw, 36px); }
+.lp2-steps { gap: clamp(20px, 3vw, 40px); }
+.lp2-steps li { gap: 6px; padding-top: 16px; }
+.lp2-steps h3 { font-size: 18px; }
+.lp2-steps p { font-size: 15px; line-height: 1.55; }
+.lp2-tools-sec { padding-bottom: clamp(64px, 8vw, 110px); }
+.lp2-close { padding-block: clamp(64px, 8vw, 120px); }
+@media (max-width: 640px) { .lp2-steps { gap: 20px; } }
+
+/* Headings back to the earlier style (Nov 2026): smaller, in dentomic dark blue rather than near-black */
+.lp2 { --dm-head: #1e3a5f; }
+.lp2-h1, .lp2-h2, #lpFeatH, #lpToolsH, .lp2-fh h3, .lp2-row-copy h3, .lp2-tool h3, .lp2-steps h3 { color: var(--dm-head); letter-spacing: -0.015em; }
+.lp2-h1 { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.25; margin-bottom: 14px; max-width: none; }
+.lp2-h2, #lpFeatH, #lpToolsH { font-size: clamp(20px, 2.2vw, 24px); line-height: 1.3; }
+#lpFeatH, #lpToolsH { max-width: 40ch; }
+.lp2-sec-head { margin-bottom: clamp(32px, 4vw, 52px); }
+.lp2-fh { margin-bottom: 12px; gap: 10px; }
+.lp2-fh .lp-ic { width: 32px; height: 32px; border-radius: 9px; }
+.lp2-fh h3 { font-size: 17px; }
+.lp2-tool .lp2-fh .lp-ic { width: 30px; height: 30px; }
+.lp2-tool .lp2-fh h3 { font-size: 16px; }
+.lp2-steps h3 { font-size: 16px; }
+.lp2-lead { font-size: 15.5px; line-height: 1.65; margin-bottom: 28px !important; }
+.lp2-row-copy p { font-size: 15.5px; line-height: 1.65; }
+.lp2-tool p, .lp2-steps p { font-size: 14.5px; }
+.lp2-how .lp2-h2 { margin-bottom: 24px; }
+.lp2-close .lp2-h2 { font-size: clamp(22px, 2.4vw, 28px); }
+
+/* ===== Hero note (21 Nov 2026): one self-contained block, replacing the earlier stacked .lp2-sheet/.lp2-note rules.
+   A notepad page with one thing the patient said and the short note written from it. It writes itself once when the
+   page opens, in CSS alone, and uses the page's own body font (no extra font families). ===== */
+.hn { --hn-blue: #3a6fae; --hn-margin: rgba(208, 108, 128, .38); --hn-rule: rgba(111, 157, 208, .22);
+  position: relative; margin: 0; justify-self: end; width: 100%; max-width: 440px; padding: 22px 22px 16px 54px;
+  font-size: 13px; color: #2b2a3f; border-radius: 4px 4px 14px 14px; transform: rotate(-1.4deg);
+  background: #fffefb linear-gradient(90deg, transparent 0 38px, var(--hn-margin) 38px 39px, transparent 39px 42px, var(--hn-margin) 42px 43px, transparent 43px);
+  box-shadow: 0 1px 0 rgba(15,39,68,.06), 0 30px 60px -30px rgba(15,39,68,.42), 0 12px 24px -18px rgba(15,39,68,.2); }
+.hn-say { display: flex; align-items: flex-start; gap: 6px; margin: 0 0 14px; line-height: 1.45; }
+.hn-av { flex: none; display: grid; place-items: center; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: #dfe9f6; color: var(--hn-blue); }
+.hn-bub { background: #eef4fb; border-radius: 14px 14px 14px 4px; padding: 5px 10px; font-style: italic; }
+.hn-note { display: grid; line-height: 28px; background: repeating-linear-gradient(180deg, transparent 0 27px, var(--hn-rule) 27px 28px); }
+.hn-note > div { display: grid; grid-template-columns: 104px 1fr; column-gap: 6px; }
+.hn-note > .hn-full { grid-template-columns: 1fr; }
+.hn-note b { color: var(--hn-blue); font-weight: 700; }
+/* Animation: the patient's words pop in, then each line of the note writes left to right. */
+.hn-say { animation: hnPop .38s .15s both cubic-bezier(.3, 1.5, .5, 1); }
+.hn-note > div { animation: hnWrite .55s var(--d, 0s) both ease-out; }
+@keyframes hnPop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes hnWrite { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) { .hn-say, .hn-note > div { animation: none; } }
+@media (max-width: 980px) { .hn { justify-self: start; } }
+@media (max-width: 640px) { .hn { width: calc(100% - 6px); padding: 20px 16px 14px 48px; transform: rotate(-.8deg); } .hn-note > div { grid-template-columns: 96px 1fr; } }
+
+/* Small print: important information and limitations (21 Nov 2026) */
+.lp2-fine { padding-block: 8px clamp(40px, 5vw, 64px); }
+.lp2-fine ul, .lp2-fine p { max-width: 860px; }
+.lp2-fine h2 { font: 600 15px/1.3 var(--font-display); color: var(--dm-navy); margin: 0 0 10px; }
+.lp2-fine ul { margin: 0 0 10px; padding-left: 18px; display: grid; gap: 6px; }
+.lp2-fine li, .lp2-fine p { font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+.lp2-fine li b { color: var(--ink); font-weight: 600; }
+.lp2-fine a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+/* Two tools after Analyse note moved up beside the clinical note (21 Nov 2026) */
+@media (min-width: 981px) { .lp2-tools.lp2-tools-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 900px; } }
+
+/* Equal spacing between sections (21 Nov 2026): every section after the hero gets the same top and bottom padding,
+   and the hero ends with the same space instead of stretching to fill the screen, so each gap between sections
+   is the same size. */
+#homeLanding { --lp2-gap: clamp(56px, 7vw, 96px); }
+#homeLanding > .lp2-hero { min-height: 0; padding-bottom: var(--lp2-gap); }
+#homeLanding > section.lp2-sec, #homeLanding > section.lp2-close { padding-block: var(--lp2-gap); }
+#homeLanding > section.lp2-fine { border-top: 1px solid var(--line); }
+#homeLanding > section > :first-child { margin-top: 0; }
+
+/* Notepad paper on the paper-based animations (21 Nov 2026): clinical note, Analyse note, patient letter and consent
+   form use the same cream page as the hero, with the red double margin and blue ruled lines. Each line of content is
+   one ruled line high so the text sits on the lines. */
+.lp2 .np { --np-lh: 16px; --np-top: 6px; position: relative; display: grid; gap: 0; line-height: var(--np-lh);
+  padding: var(--np-top) 10px 6px 24px; border: 1px solid #ebe5d8; border-radius: 3px 3px 10px 10px; background-color: #fffefb;
+  background-image: linear-gradient(90deg, transparent 0 13px, rgba(208,108,128,.38) 13px 14px, transparent 14px 16px, rgba(208,108,128,.38) 16px 17px, transparent 17px),
+    repeating-linear-gradient(180deg, transparent 0 calc(var(--np-lh) - 1px), rgba(111,157,208,.24) calc(var(--np-lh) - 1px) var(--np-lh));
+  background-position: 0 0, 0 var(--np-top); box-shadow: 0 10px 20px -16px rgba(15,39,68,.35); }
+.lp2 .np > * { min-height: var(--np-lh); }
+.lp2 .np .st-ln { margin: 5.5px 0; min-height: 0; }
+.lp2 .np.st-dim { gap: 0; padding-bottom: 6px; }
+/* Letter: letterhead, date, then the body */
+.lp2 .st-paper.np { width: 78%; }
+.lp2 .np .st-lhd { font: 7.5px/16px var(--font-body, sans-serif); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lp2 .np .st-lhd b { color: var(--dm-navy); font-weight: 700; }
+.lp2 .np .st-date { font: 8px/16px var(--font-body, sans-serif); color: var(--muted); text-align: right; }
+.lp2 .np .st-h { margin: 0; line-height: var(--np-lh); }
+.lp2 .np .st-fee { border-top: 0; padding: 0; margin: 0; line-height: var(--np-lh); }
+/* Consent */
+.lp2 .np .st-ck { min-height: var(--np-lh); }
+.lp2 .np .st-box { width: 12px; height: 12px; }
+.lp2 .np .st-sign { margin: 0; height: var(--np-lh); }
+.lp2 .np .st-sign svg { height: 15px; border-bottom: 0; }
+/* Room for the letterhead: the four main rows' animations are a little taller */
+.lp2-row .lp2-stage { height: 172px; }
+.lp2 .np .st-chip { font-size: 9px; line-height: 12px; padding: 1px 7px; }
+.lp2 .np .st-ck { align-items: flex-start; }
+.lp2 .np .st-ck .st-box { margin-top: 2px; }
+.lp2 .np .st-ck .st-chip { margin-top: 1px; }
+.lp2 .np .st-lhd { white-space: normal; overflow: visible; }
+
+/* Document animations match the hero (21 Nov 2026): the whole animation box is the cream notepad page, tilted like the
+   hero, with the red margin on the page and ruled lines only under the note text. The inner sheets lose their own
+   card look so the content sits straight on the page. */
+.lp2-row .lp2-stage.st-note, .lp2-row .lp2-stage.st-check, .lp2-row .lp2-stage.st-letter, .lp2-row .lp2-stage.st-consent {
+  --pg-margin: rgba(208, 108, 128, .38);
+  border: 0; border-radius: 4px 4px 14px 14px; padding: 12px 14px 12px 34px; transform: rotate(-1.4deg); overflow: hidden;
+  background: #fffefb linear-gradient(90deg, transparent 0 21px, var(--pg-margin) 21px 22px, transparent 22px 24px, var(--pg-margin) 24px 25px, transparent 25px);
+  box-shadow: 0 1px 0 rgba(15,39,68,.06), 0 30px 60px -30px rgba(15,39,68,.42), 0 12px 24px -18px rgba(15,39,68,.2); }
+.lp2-row .lp2-stage .np { background-color: transparent; background-image: repeating-linear-gradient(180deg, transparent 0 calc(var(--np-lh) - 1px), rgba(111,157,208,.24) calc(var(--np-lh) - 1px) var(--np-lh));
+  background-position: 0 var(--np-top); border: 0; border-radius: 0; box-shadow: none; padding-left: 0; padding-right: 0; }
+.lp2-row .lp2-stage .st-paper.np { width: 74%; }
+.lp2-row .lp2-stage.st-letter { padding-left: 34px; }
+@media (max-width: 640px) { .lp2-row .lp2-stage.st-note, .lp2-row .lp2-stage.st-check, .lp2-row .lp2-stage.st-letter, .lp2-row .lp2-stage.st-consent { transform: rotate(-.8deg); } }
+
+/* Hero page a little wider */
+.hn { max-width: 500px; }
+#homeLanding > .lp2-hero { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); }
+@media (max-width: 980px) { #homeLanding > .lp2-hero { grid-template-columns: 1fr; } }
+
+/* Smaller animations, wider descriptions (21 Nov 2026): each row's title and description take the wide column and the
+   animation sits small and narrow beside them, at close to normal text size. */
+.lp2 .lp2-row .lp2-stage { zoom: 1.04; height: auto; min-height: 136px; width: 100%; max-width: 330px; transform: none; }
+.lp2-row .lp2-stage.st-note { padding-bottom: 30px; }
+.lp2-row .lp2-stage.st-letter { padding-top: 28px; }
+.lp2-row .lp2-stage .st-paper.np { width: 100%; }
+.lp2-row .lp2-stage.st-letter .st-tr { top: 6px; }
+.lp2-row .lp2-stage.st-note, .lp2-row .lp2-stage.st-check, .lp2-row .lp2-stage.st-letter, .lp2-row .lp2-stage.st-consent { transform: rotate(-1deg); }
+.lp2-row-copy p { font-size: 16.5px; }
+@media (min-width: 981px) {
+  .lp2-row.lp-feat { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); grid-template-areas: "head stage" "copy stage"; column-gap: clamp(40px, 6vw, 88px); align-items: start; }
+  .lp2-row:nth-child(even).lp-feat { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); grid-template-areas: "stage head" "stage copy"; }
+  .lp2-row .lp2-stage { align-self: center; justify-self: center; }
+  .lp2-row-copy, .lp2-row:nth-child(odd) .lp2-row-copy { justify-self: start; max-width: 60ch; padding-top: 0; }
+  .lp2-row .lp2-fh { margin-bottom: 12px; }
+}
+@media (max-width: 980px) { .lp2 .lp2-row .lp2-stage { max-width: 360px; } }
+@media (min-width: 981px) { .lp2-row.lp-feat, .lp2-row:nth-child(even).lp-feat { grid-template-rows: auto 1fr; } }
+.lp2 .np .st-intro { line-height: var(--np-lh); font-size: 10.5px; }
+/* Consent draft: two headed groups, and a risk that doesn't apply to this tooth struck through (21 Nov 2026) */
+.lp2 .np .st-sub { font: 600 8.5px/var(--np-lh) var(--font-body, sans-serif); text-transform: uppercase; letter-spacing: .06em; color: var(--dm-blue, #6f9dd0); }
+.lp2 .np .st-cut { color: var(--muted); }
+.lp2 .np .st-box-off { background: transparent; border: 1.4px solid #c9cfdb; }
+.lp2 .np .st-cut-t { position: relative; }
+.lp2 .np .st-cut-l { position: absolute; left: -2px; right: -2px; top: 50%; height: 1.5px; background: #c0504d; transform-origin: left center; transform: scaleX(1); }
+.lp-feat.play .np .st-cut-l { animation: npStrike .45s var(--d, 0s) both ease-out; }
+@keyframes npStrike { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.lp2 .np .st-cut .st-rv, .lp2 .np .st-cut-t.rv { overflow: visible; }
+.lp2 .np .st-cut-t { white-space: nowrap; }
+.lp2 .np .st-cut .st-chip { margin-left: auto; }
+
+/* One font across all the animations (22 Nov 2026): the serif used for "Dear Sam," in the letter, so every example
+   reads like the written page. Applies to the hero note and every feature and tool animation, labels and chips included. */
+/* (reverted 22 Nov 2026: animations use the site font) */
+/* Consent draft, roomier (22 Nov 2026): taller ruled lines, a blank line between groups, plain dark group headings,
+   and the ticked items indented under them. */
+.lp2 .np.st-consent { --np-lh: 18px; }
+.lp2 .np.st-consent .st-sub { font: 600 10.5px/var(--np-lh) var(--font-body, sans-serif); text-transform: none; letter-spacing: 0; color: var(--ink, #2b2a3f); }
+.lp2 .np.st-consent .st-ck { padding-left: 8px; gap: 6px; align-items: center; height: var(--np-lh); }
+.lp2 .np.st-consent .st-ck .st-box { margin-top: 0; }
+.lp2 .np.st-consent .st-ck .st-chip { margin-top: 0; }
+.lp2 .np.st-consent .st-sign { height: var(--np-lh); }
+
+
+/* ===== One style for every animation (22 Nov 2026) =====
+   The hero note and all six feature animations share: the site font, the cream notepad page with the red margin, the
+   same tilt and shadow, the same blue for labels, the same highlighted patient quote, and the same small tags. */
+#homeLanding { --anim-label: #3a6fae; --anim-quote: #eef4fb; --anim-av: #dfe9f6; --anim-tilt: -1deg;
+  --anim-page: #fffefb linear-gradient(90deg, transparent 0 21px, rgba(208,108,128,.38) 21px 22px, transparent 22px 24px, rgba(208,108,128,.38) 24px 25px, transparent 25px);
+  --anim-shadow: 0 1px 0 rgba(15,39,68,.06), 0 30px 60px -30px rgba(15,39,68,.42), 0 12px 24px -18px rgba(15,39,68,.2); }
+#homeLanding .lp-stage.lp2-stage { font-family: inherit; color: #2b2a3f; border: 0; border-radius: 4px 4px 14px 14px; padding: 12px 14px 12px 34px;
+  background: var(--anim-page); box-shadow: var(--anim-shadow); transform: rotate(var(--anim-tilt)); overflow: hidden; }
+#homeLanding .lp2-row .lp-stage.lp2-stage.st-letter { padding-top: 28px; }
+#homeLanding .lp2-row .lp-stage.lp2-stage.st-note { padding-bottom: 30px; }
+#homeLanding .lp2-tool .lp-stage.lp2-stage { zoom: 1.04; height: 164px; margin: 4px 4px 14px; }
+#homeLanding .hn { transform: rotate(var(--anim-tilt)); box-shadow: var(--anim-shadow); }
+/* Labels */
+#homeLanding .lp-stage .st-sheet b, #homeLanding .hn-note b { color: var(--anim-label); }
+/* Highlighted patient quotes */
+#homeLanding .lp-stage .st-say > span:last-child, #homeLanding .hn-bub { background: var(--anim-quote); border-radius: 14px 14px 14px 4px; padding: 5px 10px; font-style: italic; color: #2b2a3f; }
+#homeLanding .lp-stage .st-av, #homeLanding .hn-av { background: var(--anim-av); color: var(--anim-label); }
+/* Tags */
+#homeLanding .lp-stage .st-chip { font-size: 9.5px; line-height: 12px; padding: 2px 8px; font-weight: 600; }
+@media (max-width: 640px) { #homeLanding { --anim-tilt: -.8deg; } }
+#homeLanding .lp-stage .st-paper { font-family: inherit; }
+#homeLanding .lp2-row .lp-stage.lp2-stage.st-consent { max-width: 356px; padding-right: 10px; }
+#homeLanding .lp-stage .np .st-cut .st-chip { margin-left: 6px; }
+
+/* The practice logo on the example letterhead: small enough to read as a mark on a
+   letterhead line rather than an icon of its own, and it takes the line's colour. */
+.lp2 .np .st-lmark { display: inline-flex; vertical-align: -1px; margin-right: 3px; color: var(--dm-blue, #2391d1); }
+.lp2 .np .st-lmark svg { display: block; }
+
+/* Steps 2 and 3 of "How dentomic works" carry no heading, so their text takes a little more weight */
+.lp2-steps li.lp2-nohead p { font-size: 16.5px; color: var(--dm-navy); max-width: 38ch; }
+html[data-theme="dark"] .lp2-steps li.lp2-nohead p { color: #dce8f3; }

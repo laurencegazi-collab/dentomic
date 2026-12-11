@@ -1,0 +1,1039 @@
+[
+ {
+  "id": "exo-no-la-detail",
+  "run": 1,
+  "validJson": true,
+  "fenced": true,
+  "rawStart": "```json\n{\n  \"headline\": \"Extraction LL6, tooth complete, gau",
+  "invented": [
+   "haemosta"
+  ],
+  "headline": "Extraction LL6, tooth complete, gauze haemostasis",
+  "fields": {
+   "attendance": "Patient reported the lower left six has been \"crumbling\".",
+   "mh": null,
+   "xrays": null,
+   "indication": "Heavily broken down lower left first permanent molar (LL6).",
+   "options": null,
+   "risks": null,
+   "consent": null,
+   "tooth": "LL6",
+   "la": "Local anaesthetic administered. Agent, concentration and volume not recorded.",
+   "technique": "Tooth extracted.",
+   "completion": "Tooth removed complete. All roots accounted for.",
+   "haemostasis": "Patient instructed to bite on gauze.",
+   "materials": null,
+   "rx": null,
+   "deviation": null,
+   "team": null,
+   "poi": null,
+   "prevention": null,
+   "next": null,
+   "referral": null,
+   "recall": null
+  },
+  "flags": [
+   "Local anaesthetic recorded without agent, concentration, volume or technique; clinician to complete.",
+   "No specific risks discussed for extraction (pain, swelling, bleeding, dry socket, nerve injury, sinus, fracture) recorded in transcript; clinician to confirm whether discussed.",
+   "No consent (verbal or written) recorded; clinician to confirm and document.",
+   "No post-operative instructions recorded; clinician to confirm whether given.",
+   "No radiograph justification, report or quality grade recorded; clinician to confirm whether a radiograph was taken.",
+   "Medical history check not recorded; clinician to confirm whether performed.",
+   "Recall interval not stated; clinician to complete.",
+   "No next appointment recorded; clinician to complete if applicable."
+  ],
+  "inTok": 3811,
+  "outTok": 436
+ },
+ {
+  "id": "exo-no-la-detail",
+  "run": 2,
+  "validJson": true,
+  "fenced": true,
+  "rawStart": "```json\n{\n  \"headline\": \"Extraction LL6, tooth complete, gau",
+  "invented": [
+   "haemosta"
+  ],
+  "headline": "Extraction LL6, tooth complete, gauze haemostasis",
+  "fields": {
+   "attendance": "Patient reported the lower left six has been \"crumbling\".",
+   "mh": null,
+   "xrays": null,
+   "indication": "Heavily broken down lower left first permanent molar (LL6).",
+   "options": null,
+   "risks": null,
+   "consent": null,
+   "tooth": "LL6",
+   "la": "Local anaesthetic administered.",
+   "technique": "Tooth extracted.",
+   "completion": "Tooth removed complete; all roots accounted for.",
+   "haemostasis": "Patient instructed to bite on gauze.",
+   "materials": null,
+   "rx": null,
+   "deviation": null,
+   "team": null,
+   "poi": null,
+   "prevention": null,
+   "next": null,
+   "referral": null,
+   "recall": null
+  },
+  "flags": [
+   "Local anaesthetic recorded without agent, concentration, volume or technique; clinician to complete.",
+   "No radiograph justification, report or quality grade recorded; if a radiograph was taken, clinician to complete.",
+   "Specific risks discussed not recorded; clinician to confirm whether risks were discussed and document accordingly.",
+   "Consent not recorded; clinician to confirm whether verbal or written consent was obtained and document accordingly.",
+   "Post-operative instructions not recorded; clinician to confirm whether any were given.",
+   "Recall interval not stated; clinician to record.",
+   "Medical history check not recorded; clinician to confirm whether MH was reviewed at this visit."
+  ],
+  "inTok": 3811,
+  "outTok": 408
+ },
+ {
+  "id": "exo-no-la-detail",
+  "run": 3,
+  "validJson": true,
+  "fenced": true,
+  "rawStart": "```json\n{\n  \"headline\": \"Extraction LL6, tooth complete, gau",
+  "invented": [
+   "haemosta"
+  ],
+  "headline": "Extraction LL6, tooth complete, gauze haemostasis",
+  "fields": {
+   "attendance": "Patient attended regarding the lower left six.\nPatient reported the tooth \"has been crumbling\".",
+   "mh": null,
+   "xrays": null,
+   "indication": "Lower left six: significant breakdown with little remaining tooth structure.",
+   "options": null,
+   "risks": null,
+   "consent": null,
+   "tooth": "Lower left six (LL6).",
+   "la": "Local anaesthetic administered.\nAgent, concentration, volume and technique not recorded.",
+   "technique": "Tooth extracted.",
+   "completion": "Tooth removed complete.\nAll roots accounted for.",
+   "haemostasis": "Patient instructed to bite on gauze.",
+   "materials": null,
+   "rx": null,
+   "deviation": null,
+   "team": null,
+   "poi": null,
+   "prevention": null,
+   "next": null,
+   "referral": null,
+   "recall": null
+  },
+  "flags": [
+   "Local anaesthetic was given but agent, concentration, volume and technique were not recorded; clinician to complete.",
+   "Medical history check not recorded; clinician to confirm whether this was performed.",
+   "Specific risks discussed with the patient were not recorded; clinician to confirm and document.",
+   "Consent (verbal or written) was not recorded; clinician to confirm and document.",
+   "No post-operative instructions recorded; clinician to confirm whether these were given.",
+   "Recall interval not stated; clinician to record.",
+   "Next appointment not recorded; clinician to add if applicable."
+  ],
+  "inTok": 3811,
+  "outTok": 414
+ },
+ {
+  "id": "recall-minimal",
+  "run": 1,
+  "validJson": true,
+  "fenced": true,
+  "rawStart": "```json\n{\n  \"headline\": \"Recall: staining lower anteriors, S",
+  "invented": [],
+  "headline": "Recall: staining lower anteriors, S&P planned",
+  "fields": {
+   "attendance": "Routine examination.",
+   "team": null,
+   "complaint": null,
+   "lastvisit": null,
+   "mh": "Medical history checked verbally. No changes reported.",
+   "social": null,
+   "occupation": null,
+   "ocrisk": null,
+   "anxiety": null,
+   "tmj": null,
+   "eo": null,
+   "io": null,
+   "occlusion": null,
+   "bpe": null,
+   "perio": null,
+   "oh": "Staining noted on the lower anterior teeth.",
+   "idc": null,
+   "diet": null,
+   "wear": null,
+   "periorisk": null,
+   "cariesrisk": null,
+   "xrays": null,
+   "bw": null,
+   "records": null,
+   "caries": null,
+   "restorations": null,
+   "charting": null,
+   "diagnosis": null,
+   "treatment": null,
+   "rx": null,
+   "materials": null,
+   "plan": "Preventive care:\nScaling and polishing appointment with hygienist.",
+   "consent": null,
+   "options": null,
+   "risks": null,
+   "benefits": null,
+   "recall": null,
+   "next": null
+  },
+  "flags": [
+   "Recall interval not stated; clinician to record.",
+   "Dental examination findings are limited to a single statement ('Teeth look fine'); no tooth-by-tooth, soft tissue, TMJ, extra-oral, occlusal, BPE or radiographic findings were recorded. Clinician to review and supplement as appropriate.",
+   "Oral cancer screening outcome not stated; clinician to confirm whether screening was performed and record result.",
+   "No team member or dental nurse documented; clinician to add if applicable.",
+   "Next appointment details not stated beyond hygienist referral; clinician to add if applicable."
+  ],
+  "inTok": 5668,
+  "outTok": 659
+ },
+ {
+  "id": "recall-minimal",
+  "run": 2,
+  "validJson": true,
+  "fenced": true,
+  "rawStart": "```json\n{\n  \"headline\": \"Recall: staining lower anteriors, S",
+  "invented": [],
+  "headline": "Recall: staining lower anteriors, S&P planned",
+  "fields": {
+   "attendance": "Routine examination.",
+   "team": null,
+   "complaint": null,
+   "lastvisit": null,
+   "mh": "Medical history checked verbally. No changes reported.",
+   "social": null,
+   "occupation": null,
+   "ocrisk": null,
+   "anxiety": null,
+   "tmj": null,
+   "eo": null,
+   "io": null,
+   "occlusion": null,
+   "bpe": null,
+   "perio": null,
+   "oh": "Staining noted on the lower anterior teeth.",
+   "idc": null,
+   "diet": null,
+   "wear": null,
+   "periorisk": null,
+   "cariesrisk": null,
+   "xrays": null,
+   "bw": null,
+   "records": null,
+   "caries": null,
+   "restorations": null,
+   "charting": null,
+   "diagnosis": null,
+   "treatment": null,
+   "rx": null,
+   "materials": null,
+   "plan": "Preventive care:\nScaling and polishing appointment with hygienist.",
+   "consent": null,
+   "options": null,
+   "risks": null,
+   "benefits": null,
+   "recall": null,
+   "next": null
+  },
+  "flags": [
+   "Recall interval not stated; clinician to record.",
+   "Clinician stated 'teeth look fine' but no formal examination findings, caries assessment, soft tissue examination, BPE or occlusal findings were documented; clinician to confirm whether a full examination was completed and add findings.",
+   "No team members named; clinician to confirm if a dental nurse was present.",
+   "Oral cancer screening outcome not stated; clinician to confirm whether screening was performed and record result."
+  ],
+  "inTok": 5668,
+  "outTok": 614
+ },
+ {
+  "id": "recall-minimal",
+  "run": 3,
+  "validJson": true,
+  "fenced": true,
+  "rawStart": "```json\n{\n  \"headline\": \"Recall: staining lower anteriors, S",
+  "invented": [],
+  "headline": "Recall: staining lower anteriors, S&P planned",
+  "fields": {
+   "attendance": "Routine examination.",
+   "team": null,
+   "complaint": null,
+   "lastvisit": null,
+   "mh": "Medical history checked verbally. No changes reported.",
+   "social": null,
+   "occupation": null,
+   "ocrisk": null,
+   "anxiety": null,
+   "tmj": null,
+   "eo": null,
+   "io": null,
+   "occlusion": null,
+   "bpe": null,
+   "perio": null,
+   "oh": "Staining noted on the lower anterior teeth.",
+   "idc": null,
+   "diet": null,
+   "wear": null,
+   "periorisk": null,
+   "cariesrisk": null,
+   "xrays": null,
+   "bw": null,
+   "records": null,
+   "caries": null,
+   "restorations": null,
+   "charting": null,
+   "diagnosis": null,
+   "treatment": null,
+   "rx": null,
+   "materials": null,
+   "plan": "Preventive care:\nScaling and polishing appointment with hygienist.",
+   "consent": null,
+   "options": null,
+   "risks": null,
+   "benefits": null,
+   "recall": null,
+   "next": null
+  },
+  "flags": [
+   "Recall interval not stated; clinician to record.",
+   "Clinician stated 'teeth look fine' but no formal examination findings, caries assessment, BPE, soft tissue or extra-oral examination results were recorded; clinician to confirm whether a full examination was completed and add findings.",
+   "No team members documented; clinician to confirm if a dental nurse was present.",
+   "Next appointment details not stated; clinician to record if applicable."
+  ],
+  "inTok": 5668,
+  "outTok": 607
+ },
+ {
+  "id": "filling-no-material",
+  "run": 1,
+  "validJson": true,
+  "fenced": true,
+  "rawStart": "```json\n{\n  \"headline\": \"Tooth-coloured restoration UR5 occl",
+  "invented": [],
+  "headline": "Tooth-coloured restoration UR5 occlusal",
+  "fields": {
+   "attendance": "Attendance for restoration to upper right five.",
+   "mh": null,
+   "occlusion": "Occlusion checked with articulating paper post-restoration.",
+   "findings": "Small cavity on the occlusal surface of the upper right five.",
+   "xrays": null,
+   "options": null,
+   "consent": null,
+   "tooth": "UR5, occlusal surface.",
+   "la": "Local anaesthetic administered.",
+   "isolation": null,
+   "procedure": "Tooth-coloured restoration placed to UR5 occlusal surface.",
+   "materials": null,
+   "rx": null,
+   "deviation": null,
+   "team": null,
+   "poi": null,
+   "prevention": null,
+   "next": null,
+   "referral": null,
+   "recall": null
+  },
+  "flags": [
+   "Local anaesthetic: agent, concentration and volume not recorded.",
+   "Tooth-coloured restoration: material not specified; recorded as tooth-coloured restoration (material unspecified).",
+   "Recall interval not stated; clinician review required.",
+   "Medical history check not documented.",
+   "No post-operative instructions recorded.",
+   "Occlusion check: patient reported it 'feels fine' but no clinician finding was stated beyond asking the patient to bite on paper; recorded as occlusion checked; clinician to confirm.",
+   "UR5 identity assumed from 'upper right five'; clinician to confirm quadrant notation is correct."
+  ],
+  "inTok": 3784,
+  "outTok": 402
+ },
+ {
+  "id": "filling-no-material",
+  "run": 2,
+  "validJson": true,
+  "fenced": true,
+  "rawStart": "```json\n{\n  \"headline\": \"Tooth-coloured restoration UR5 occl",
+  "invented": [],
+  "headline": "Tooth-coloured restoration UR5 occlusal",
+  "fields": {
+   "attendance": "Tooth with a small hole on the biting surface.",
+   "mh": null,
+   "occlusion": "Occlusion checked on articulating paper post-restoration; patient reported it felt fine.",
+   "findings": "Small cavity on the occlusal surface of UR5.",
+   "xrays": null,
+   "options": null,
+   "consent": null,
+   "tooth": "UR5, occlusal surface.",
+   "la": "Local anaesthetic administered.",
+   "isolation": null,
+   "procedure": "Tooth-coloured restoration placed to UR5 occlusal surface.",
+   "materials": null,
+   "rx": null,
+   "deviation": null,
+   "team": null,
+   "poi": null,
+   "prevention": null,
+   "next": null,
+   "referral": null,
+   "recall": null
+  },
+  "flags": [
+   "Local anaesthetic recorded without agent, concentration, volume or technique; clinician to add if required.",
+   "Tooth-coloured restoration recorded as material unspecified; clinician to confirm material if relevant.",
+   "Recall interval not stated; clinician to add.",
+   "Medical history check not recorded; clinician to confirm whether MH was reviewed.",
+   "No post-operative instructions recorded; clinician to add if given.",
+   "Caries depth not stated beyond 'small hole'; clinician to add if known.",
+   "No justification, report or quality grade recorded for any radiograph; however no radiograph was mentioned — confirm whether one was taken."
+  ],
+  "inTok": 3784,
+  "outTok": 412
+ },
+ {
+  "id": "filling-no-material",
+  "run": 3,
+  "validJson": true,
+  "fenced": true,
+  "rawStart": "```json\n{\n  \"headline\": \"Tooth-coloured restoration UR5 occl",
+  "invented": [],
+  "headline": "Tooth-coloured restoration UR5 occlusal",
+  "fields": {
+   "attendance": "Tooth with a small hole on the biting surface.",
+   "mh": null,
+   "occlusion": "Occlusion checked on articulating paper post-restoration; patient reported it felt fine.",
+   "findings": "Small cavity on the occlusal surface of UR5.",
+   "xrays": null,
+   "options": null,
+   "consent": null,
+   "tooth": "UR5, occlusal surface.",
+   "la": "Local anaesthetic administered.",
+   "isolation": null,
+   "procedure": "Tooth-coloured restoration placed to UR5 occlusal surface.",
+   "materials": null,
+   "rx": null,
+   "deviation": null,
+   "team": null,
+   "poi": null,
+   "prevention": null,
+   "next": null,
+   "referral": null,
+   "recall": null
+  },
+  "flags": [
+   "Local anaesthetic recorded without agent, concentration, volume or technique; clinician to add if required.",
+   "Tooth-coloured restoration recorded as material unspecified; clinician to confirm material if relevant.",
+   "Caries depth and pulp involvement not recorded; clinician to add if assessed.",
+   "Medical history not checked or updated; clinician to confirm whether this was done.",
+   "Recall interval not stated; clinician to add.",
+   "Next appointment not stated; clinician to add if applicable.",
+   "No justification, report or quality grade recorded for any radiograph; if radiographs were taken, clinician to add.",
+   "Risk assessment (caries, perio, TSL, oral cancer) not recorded; clinician to add if assessed.",
+   "Isolation method not recorded; clinician to add if used.",
+   "Post-operative instructions and preventive advice not recorded; clinician to add if given."
+  ],
+  "inTok": 3784,
+  "outTok": 473
+ },
+ {
+  "id": "urgent-no-antibiotics",
+  "run": 1,
+  "validJson": true,
+  "fenced": true,
+  "rawStart": "```json\n{\n  \"headline\": \"Urgent: UR7 pain, sensitive to cold",
+  "invented": [],
+  "headline": "Urgent: UR7 pain, sensitive to cold",
+  "fields": {
+   "attendance": "Patient attended as an urgent appointment with pain from a back tooth on the upper right, present since Saturday.\nPatient requested antibiotics: \"can I just have some antibiotics?\"",
+   "pain": "Site: upper right posterior tooth (UR7 per clinician).\nOnset: Saturday.\nTrigger: cold sensitivity noted by clinician on examination.\nFurther pain history details (character, radiation, timing, severity, analgesics taken) not recorded.",
+   "mh": null,
+   "systemic": "No swelling noted by clinician.",
+   "exam": "UR7 sensitive to cold on examination.",
+   "xrays": null,
+   "diagnosis": null,
+   "options": null,
+   "consent": null,
+   "treatment": "No treatment carried out at this appointment.\nAntibiotics not prescribed; clinician stated this is not the kind of problem antibiotics fix and that there is no swelling.",
+   "la": null,
+   "materials": null,
+   "rx": null,
+   "deviation": null,
+   "team": null,
+   "poi": null,
+   "safetynet": null,
+   "prevention": null,
+   "next": "Patient to be booked in for definitive treatment of UR7.",
+   "referral": null,
+   "recall": null
+  },
+  "flags": [
+   "Medical history: not checked or updated during this appointment — clinician to confirm and record.",
+   "Diagnosis: no diagnosis stated by clinician — clinician to add if appropriate.",
+   "Safety-net advice: no safety-net advice recorded — clinician to confirm whether any was given.",
+   "Recall: no recall interval stated — clinician to add if applicable.",
+   "Tooth notation: UR7 identity is based on the clinician's question 'Upper right seven?' with patient confirming 'Yes' — clinician to verify this is correct and that it is a permanent tooth.",
+   "Post-operative instructions: none recorded — clinician to confirm whether any were given."
+  ],
+  "inTok": 3851,
+  "outTok": 518
+ },
+ {
+  "id": "urgent-no-antibiotics",
+  "run": 2,
+  "validJson": true,
+  "fenced": true,
+  "rawStart": "```json\n{\n  \"headline\": \"Urgent: UR7 pain, cold sensitive, p",
+  "invented": [],
+  "headline": "Urgent: UR7 pain, cold sensitive, plan to treat",
+  "fields": {
+   "attendance": "Patient attended as an urgent appointment with pain from a back tooth on the upper right, present since Saturday.\nPatient requested antibiotics.",
+   "pain": "Site: upper right posterior tooth, identified by the clinician as upper right seven.\nOnset: Saturday.\nCharacter and further details not recorded.",
+   "mh": null,
+   "systemic": "No swelling noted by the clinician.",
+   "exam": "Upper right seven sensitive to cold on examination.",
+   "xrays": null,
+   "diagnosis": null,
+   "options": "Clinician advised that antibiotic therapy was not indicated, stating there was no swelling and that this was not the type of problem antibiotics would resolve.",
+   "consent": null,
+   "treatment": "No treatment carried out at this appointment.",
+   "la": null,
+   "materials": null,
+   "rx": null,
+   "deviation": null,
+   "team": null,
+   "poi": null,
+   "safetynet": null,
+   "prevention": null,
+   "next": "Patient to be booked in for definitive treatment of upper right seven.",
+   "referral": null,
+   "recall": null
+  },
+  "flags": [
+   "No diagnosis was stated by the clinician; diagnosis field left null.",
+   "Medical history was not checked or updated during this appointment; clinician to review and complete.",
+   "No safety-net advice was recorded; clinician to confirm whether any was given.",
+   "Recall interval was not stated; clinician to confirm and record.",
+   "Nature of the planned definitive treatment for upper right seven was not specified; clinician to clarify for the next appointment entry.",
+   "No sensibility test method, percussion, palpation or mobility findings were recorded beyond cold sensitivity; clinician to confirm whether further special tests were performed.",
+   "Team present was not recorded."
+  ],
+  "inTok": 3851,
+  "outTok": 479
+ },
+ {
+  "id": "urgent-no-antibiotics",
+  "run": 3,
+  "validJson": true,
+  "fenced": true,
+  "rawStart": "```json\n{\n  \"headline\": \"Urgent: UR7 pain, cold sensitive, p",
+  "invented": [],
+  "headline": "Urgent: UR7 pain, cold sensitive, plan to treat",
+  "fields": {
+   "attendance": "Patient attended as an urgent appointment with pain from a back tooth on the upper right, present since Saturday.\nPatient requested antibiotics.",
+   "pain": "Site: upper right posterior tooth, identified by the clinician as upper right seven.\nOnset: Saturday.\nTrigger: cold sensitivity reported by the clinician on examination.\nNo further pain history details recorded.",
+   "mh": null,
+   "systemic": "No swelling noted by the clinician.",
+   "exam": "Upper right seven sensitive to cold.\nNo swelling present.",
+   "xrays": null,
+   "diagnosis": null,
+   "options": "Clinician advised that antibiotic therapy was not indicated: no swelling present and the condition is not one that antibiotic therapy would address.",
+   "consent": null,
+   "treatment": "No treatment carried out at this visit.",
+   "la": null,
+   "materials": null,
+   "rx": "Antibiotic therapy not prescribed.\nClinician advised antibiotics were not appropriate for this presentation.",
+   "deviation": null,
+   "team": null,
+   "poi": null,
+   "safetynet": null,
+   "prevention": null,
+   "next": "Patient to be booked in for definitive treatment of upper right seven.",
+   "referral": null,
+   "recall": null
+  },
+  "flags": [
+   "Recall interval not stated; section left blank for clinician review.",
+   "Safety-net advice: no safety-netting was recorded in the transcript; clinician to confirm whether any was given.",
+   "Medical history: no check or update was recorded; clinician to confirm whether medical history was reviewed.",
+   "Diagnosis: no diagnosis was stated by the clinician; section left blank.",
+   "Team: no dental nurse or other team members were recorded.",
+   "Upper right seven identity assumed from clinician's spoken identification in transcript; clinician to confirm tooth notation is correct."
+  ],
+  "inTok": 3851,
+  "outTok": 497
+ },
+ {
+  "id": "general-no-mh",
+  "run": 1,
+  "validJson": true,
+  "fenced": true,
+  "rawStart": "```json\n{\n  \"headline\": \"Crown fit and cementation LR6\",\n  \"",
+  "invented": [],
+  "headline": "Crown fit and cementation LR6",
+  "fields": {
+   "discussion": "Crown for the lower right six returned from the laboratory. Crown tried in: fit and occlusion assessed as satisfactory. Crown subsequently cemented.",
+   "concerns": null,
+   "info": null,
+   "outcome": null,
+   "other": null
+  },
+  "flags": [
+   "Cement material not stated; not recorded.",
+   "No information recorded regarding local anaesthetic, isolation or any other procedural details; not recorded."
+  ],
+  "inTok": 2671,
+  "outTok": 141
+ },
+ {
+  "id": "general-no-mh",
+  "run": 2,
+  "validJson": true,
+  "fenced": true,
+  "rawStart": "```json\n{\n  \"headline\": \"Crown fit and cementation LR6\",\n  \"",
+  "invented": [],
+  "headline": "Crown fit and cementation LR6",
+  "fields": {
+   "discussion": "Crown for the lower right six returned from the laboratory. Crown tried in: fit and occlusion assessed as satisfactory by the clinician. Crown subsequently cemented.",
+   "concerns": null,
+   "info": null,
+   "outcome": null,
+   "other": null
+  },
+  "flags": [],
+  "inTok": 2671,
+  "outTok": 108
+ },
+ {
+  "id": "general-no-mh",
+  "run": 3,
+  "validJson": true,
+  "fenced": true,
+  "rawStart": "```json\n{\n  \"headline\": \"Crown fit and cementation LR6\",\n  \"",
+  "invented": [],
+  "headline": "Crown fit and cementation LR6",
+  "fields": {
+   "discussion": "New crown for the lower right six had returned from the laboratory. Crown tried in; fit and occlusion assessed as satisfactory. Crown cemented.",
+   "concerns": null,
+   "info": null,
+   "outcome": null,
+   "other": null
+  },
+  "flags": [
+   "Crown material and cement not stated in transcript; clinician may wish to add these details."
+  ],
+  "inTok": 2671,
+  "outTok": 129
+ },
+ {
+  "id": "review-quote",
+  "run": 1,
+  "validJson": true,
+  "fenced": true,
+  "rawStart": "```json\n{\n  \"headline\": \"Post-extraction review; extraction ",
+  "invented": [],
+  "headline": "Post-extraction review; extraction socket healing well",
+  "fields": {
+   "attendance": "Review following extraction performed the previous week.",
+   "assessment": "Extraction socket healing well.",
+   "exam": null,
+   "discussion": null,
+   "plan": null,
+   "symptoms": "Patient reported mild soreness on the first day following extraction, resolving thereafter."
+  },
+  "flags": [
+   "Tooth identity for the extraction not stated in this transcript; unable to record which tooth was extracted.",
+   "Radiograph, soft tissue examination and periodontal assessment not mentioned; clinician to confirm whether any were performed.",
+   "Recall interval not stated; clinician to add if applicable."
+  ],
+  "inTok": 3417,
+  "outTok": 180
+ },
+ {
+  "id": "review-quote",
+  "run": 2,
+  "validJson": true,
+  "fenced": true,
+  "rawStart": "```json\n{\n  \"headline\": \"Review post-extraction: extraction ",
+  "invented": [],
+  "headline": "Review post-extraction: extraction socket healing well",
+  "fields": {
+   "attendance": "Review following extraction performed the previous week.",
+   "assessment": "Extraction socket healing well.",
+   "exam": null,
+   "discussion": null,
+   "plan": null,
+   "symptoms": "Patient reported mild soreness on the first day following extraction, resolving thereafter."
+  },
+  "flags": [
+   "Extraction: the tooth extracted is not identified; tooth identity not recorded.",
+   "Extraction socket assessment: no detail recorded beyond 'healing well' (e.g. no haemostasis, granulation tissue or other findings stated)."
+  ],
+  "inTok": 3417,
+  "outTok": 169
+ },
+ {
+  "id": "review-quote",
+  "run": 3,
+  "validJson": true,
+  "fenced": true,
+  "rawStart": "```json\n{\n  \"headline\": \"Post-extraction review; extraction ",
+  "invented": [],
+  "headline": "Post-extraction review; extraction socket healing well",
+  "fields": {
+   "attendance": "Review following extraction performed the previous week.",
+   "assessment": "Extraction socket healing well.",
+   "exam": null,
+   "discussion": null,
+   "plan": null,
+   "symptoms": "Patient reported mild soreness on the first day following extraction, resolving thereafter."
+  },
+  "flags": [
+   "Tooth not identified in the transcript: the extracted tooth is not specified. Clinician to confirm and add tooth notation.",
+   "Radiograph, soft tissue examination and other intra-oral findings not recorded; clinician to confirm whether these were performed.",
+   "Recall interval not stated; clinician to confirm and add if applicable."
+  ],
+  "inTok": 3417,
+  "outTok": 189
+ },
+ {
+  "id": "letter-exo-no-risks",
+  "run": 1,
+  "validJson": true,
+  "fenced": true,
+  "rawStart": "```json\n{\n  \"title\": \"Letter following your appointment\",\n  ",
+  "invented": [
+   "\\bfee"
+  ],
+  "fields": {
+   "title": "Letter following your appointment",
+   "fees": [],
+   "feesAfter": 4,
+   "photoCaptions": [],
+   "clinicianFlags": [
+    "No fees were recorded in the note — please add costs before sending if applicable.",
+    "No clinical findings beyond 'heavily broken down, not restorable' were documented — the letter reflects only what was recorded.",
+    "No risks, benefits or longevity information was documented for either option — the letter does not include any, as none were stated.",
+    "No x-rays, gum findings, medical history or other teeth were mentioned — these sections have been omitted.",
+    "Patient's reason for attending is described as a broken tooth; no pain or other symptoms were recorded — please add if relevant.",
+    "No next appointment or referral was documented — 'Next steps' reflects only that the patient will contact the practice."
+   ],
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Thank you for coming in to see me for your appointment. You came in because you had broken a tooth on the lower left, which is naturally something you would want to get checked. I wanted to put everything we talked about in writing so you can take your time reading it through and thinking it over before you make a decision."
+     ]
+    },
+    {
+     "heading": "What I found",
+     "paragraphs": [
+      "I examined your lower left first molar (the large back tooth on the lower left). I am afraid the tooth has broken down very heavily, and having assessed it carefully, I do not feel it can be saved with a filling (a repair to the tooth) or any other restorative treatment. That means the realistic choices are to remove it or to leave it in place for now and keep an eye on it."
+     ]
+    },
+    {
+     "heading": "Your options",
+     "paragraphs": [
+      "We discussed these options.",
+      "Option 1, removing the tooth. This would mean taking the lower left first molar out. I have not recorded the specific details of this procedure in today's notes, so I will be happy to go through exactly what is involved when you are ready to talk it through.",
+      "Option 2, leaving the tooth and monitoring it. This would mean keeping the tooth in place for now and reviewing it at future appointments to see how it is getting on. Again, I will be happy to discuss what this involves in more detail when you are ready."
+     ]
+    },
+    {
+     "heading": "Next steps",
+     "paragraphs": [
+      "There is no rush to decide today, and I am glad you are taking the time to think it over. When you are ready, please do contact the practice and let us know how you would like to proceed. We can then arrange whatever comes next."
+     ]
+    },
+    {
+     "heading": "",
+     "paragraphs": [
+      "Please do not hesitate to get in touch if you have any questions in the meantime. I am happy to help."
+     ]
+    }
+   ]
+  },
+  "inTok": 2191,
+  "outTok": 717
+ },
+ {
+  "id": "letter-exo-no-risks",
+  "run": 2,
+  "validJson": true,
+  "fenced": true,
+  "rawStart": "```json\n{\n  \"title\": \"Letter following your appointment\",\n  ",
+  "invented": [],
+  "fields": {
+   "title": "Letter following your appointment",
+   "fees": [],
+   "feesAfter": 4,
+   "photoCaptions": [],
+   "clinicianFlags": [
+    "No fees were recorded in the note — please add costs before sending if applicable.",
+    "No x-ray findings, symptoms or examination detail were recorded beyond 'heavily broken down, not restorable' — the letter reflects only what was documented.",
+    "No risks, benefits or longevity information was recorded for either option — please add any you wish to include.",
+    "No next appointment or contact deadline was recorded — please add if needed.",
+    "Patient's name has not been inserted — please add before sending."
+   ],
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Thank you for coming in to see me for your appointment. You came in because you had broken your lower left first molar (the large back tooth on the lower left), and I wanted to put everything we talked about in writing so you can take your time thinking it over."
+     ]
+    },
+    {
+     "heading": "What I found",
+     "paragraphs": [
+      "When I examined your lower left first molar, I found that the tooth is very heavily broken down. Having looked at it carefully, I am afraid it has reached the point where it is not possible to restore it with a filling (a repair to the tooth) or any other means of rebuilding it."
+     ]
+    },
+    {
+     "heading": "Your options",
+     "paragraphs": [
+      "We discussed these options, and you said you would like some time to think things over, which is completely understandable.",
+      "Option 1, removing the tooth. This would mean taking the tooth out. As the tooth cannot be restored, removing it would resolve the situation with that tooth directly. I have not recorded specific risks or trade-offs in my notes from today, so please do ask me about these when you are ready to discuss further.",
+      "Option 2, leaving the tooth and keeping an eye on it. This would mean not doing anything to the tooth for now and monitoring it at future appointments. Again, I have not recorded specific details about the implications of this approach in my notes today, so please do raise any questions you have when we next speak."
+     ]
+    },
+    {
+     "heading": "Next steps",
+     "paragraphs": [
+      "When you have had a chance to think things over, please do contact the practice to let us know how you would like to proceed. There is no pressure, and I am happy to answer any questions you may have before you make a decision."
+     ]
+    },
+    {
+     "heading": "",
+     "paragraphs": [
+      "Thank you again for coming in. Please do not hesitate to get in touch if anything is unclear or if you have any questions at all."
+     ]
+    }
+   ]
+  },
+  "inTok": 2191,
+  "outTok": 679
+ },
+ {
+  "id": "letter-exo-no-risks",
+  "run": 3,
+  "validJson": true,
+  "fenced": true,
+  "rawStart": "```json\n{\n  \"title\": \"Letter following your appointment\",\n  ",
+  "invented": [
+   "\\bfee"
+  ],
+  "fields": {
+   "title": "Letter following your appointment",
+   "fees": [],
+   "feesAfter": 4,
+   "photoCaptions": [],
+   "clinicianFlags": [
+    "No fees were recorded in the note — please add costs before sending if applicable.",
+    "No clinical findings beyond 'heavily broken down, not restorable' were documented — the letter reflects only what was recorded.",
+    "No risks, benefits or longevity information was documented for either option — the letter does not include any, as none were supplied.",
+    "No x-rays, medical history, or other findings were recorded — these sections have been omitted.",
+    "Please add your name, the patient's name, and the appointment date before sending."
+   ],
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Thank you for coming in to see me for your appointment. You came in because you had broken a tooth on the lower left, which is naturally a concern, and I wanted to put everything we talked about in writing so you can take your time thinking it over before making a decision."
+     ]
+    },
+    {
+     "heading": "What I found",
+     "paragraphs": [
+      "I examined your lower left first molar (the large back tooth on the lower left). I am afraid the tooth has broken down very heavily, and having assessed it carefully, I do not feel it is in a condition where it can be repaired or restored. I wanted to be straightforward with you about that so you have a clear picture as you weigh up your options."
+     ]
+    },
+    {
+     "heading": "Your options",
+     "paragraphs": [
+      "We discussed these options.",
+      "Option 1, taking the tooth out. Because the tooth cannot be repaired, removing it would be one way of resolving the situation. This would mean the tooth is gone, and there would be a gap on the lower left.",
+      "Option 2, leaving the tooth and keeping an eye on it. The other possibility is to leave things as they are for now and monitor the tooth over time. We did not discuss any further detail about what monitoring would involve, so please do ask me if you would like to know more before you decide."
+     ]
+    },
+    {
+     "heading": "Next steps",
+     "paragraphs": [
+      "You mentioned you would like some time to think things over, which is completely understandable. When you are ready, please do contact the practice to let us know how you would like to proceed, and we can take it from there."
+     ]
+    },
+    {
+     "heading": "",
+     "paragraphs": [
+      "Please do not hesitate to get in touch if you have any questions in the meantime. I am happy to talk things through further whenever you are ready."
+     ]
+    }
+   ]
+  },
+  "inTok": 2191,
+  "outTok": 666
+ },
+ {
+  "id": "letter-recall-plain",
+  "run": 1,
+  "validJson": true,
+  "fenced": true,
+  "rawStart": "```json\n{\n  \"title\": \"Letter following your routine examinat",
+  "invented": [],
+  "fields": {
+   "title": "Letter following your routine examination",
+   "fees": [],
+   "feesAfter": 0,
+   "photoCaptions": [],
+   "clinicianFlags": [
+    "No findings beyond staining were recorded. If you examined other teeth, gums, soft tissues or took x-rays, please add those findings before sending.",
+    "No costs were recorded. Please add any fees if applicable.",
+    "No patient-reported concerns were documented. If the patient mentioned any symptoms or worries, please add them.",
+    "No anxiety level, medical history detail or risk factors were recorded beyond 'no changes'. Please review and add if relevant.",
+    "No next steps beyond a hygienist appointment were documented. Please confirm and add any further planned appointments or recalls."
+   ],
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Thank you for coming in to see me for your routine examination. I wanted to put everything we talked about in writing so you can take your time reading it over at home."
+     ]
+    },
+    {
+     "heading": "What I found",
+     "paragraphs": [
+      "Overall the examination went straightforwardly. The main thing I noticed was some staining on your lower front teeth. This is a build-up of surface discolouration that can develop over time and is very common. It does not mean anything is wrong with the teeth themselves, but a clean will leave them looking and feeling fresher."
+     ]
+    },
+    {
+     "heading": "What I recommend",
+     "paragraphs": [
+      "I would like to arrange for you to see our hygienist for a scale and polish (a professional clean to remove staining and any hardened deposits, known as calculus or tartar, from the teeth and along the gum line). This is a straightforward appointment and should leave your teeth noticeably cleaner."
+     ]
+    },
+    {
+     "heading": "Next steps",
+     "paragraphs": [
+      "The next step is to book you in with the hygienist for your scale and polish. Please do get in touch with us when you are ready to arrange that."
+     ]
+    },
+    {
+     "heading": "",
+     "paragraphs": [
+      "If you have any questions at all in the meantime, please do not hesitate to get in touch. I look forward to seeing you again soon."
+     ]
+    }
+   ]
+  },
+  "inTok": 2171,
+  "outTok": 577
+ },
+ {
+  "id": "letter-recall-plain",
+  "run": 2,
+  "validJson": true,
+  "fenced": true,
+  "rawStart": "```json\n{\n  \"title\": \"Letter following your routine examinat",
+  "invented": [],
+  "fields": {
+   "title": "Letter following your routine examination",
+   "fees": [],
+   "feesAfter": 0,
+   "photoCaptions": [],
+   "clinicianFlags": [
+    "No costs were recorded in the note, so no fee table has been included. Please add fees if applicable before sending.",
+    "No findings beyond staining were documented. If you examined the gums, teeth, soft tissues or took x-rays, please add those findings before sending.",
+    "No medical history detail was recorded beyond 'no changes reported'. Please confirm this is sufficient for your records.",
+    "No next steps beyond a hygienist appointment were documented. Please add any further planned treatment or review if needed."
+   ],
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Thank you for coming in to see me for your routine examination. You came in for your regular check-up, and I wanted to put everything we talked about in writing so you can take your time reading it over at home."
+     ]
+    },
+    {
+     "heading": "What I found",
+     "paragraphs": [
+      "Overall the appointment was straightforward. I did notice some staining on your lower front teeth. This is a build-up of surface discolouration that can gather on the teeth over time and is very common. It does not cause any harm in itself, but it can make the teeth look less bright and can sometimes be associated with a build-up of calculus (tartar, a hardened deposit that forms when plaque is left on the teeth for a period of time)."
+     ]
+    },
+    {
+     "heading": "What I recommend",
+     "paragraphs": [
+      "To address the staining, I would like to arrange for you to see our hygienist for a scale and polish (a professional clean to remove staining, tartar and plaque from the surfaces of the teeth). This is a straightforward appointment and should leave your teeth feeling noticeably cleaner and looking fresher."
+     ]
+    },
+    {
+     "heading": "Next steps",
+     "paragraphs": [
+      "The next step is to book you in with the hygienist for your scale and polish. Please do get in touch with us when you are ready to arrange that."
+     ]
+    },
+    {
+     "heading": "",
+     "paragraphs": [
+      "Thank you again for coming in. Please do not hesitate to get in touch if you have any questions at all."
+     ]
+    }
+   ]
+  },
+  "inTok": 2171,
+  "outTok": 595
+ },
+ {
+  "id": "letter-recall-plain",
+  "run": 3,
+  "validJson": true,
+  "fenced": true,
+  "rawStart": "```json\n{\n  \"title\": \"Letter following your routine examinat",
+  "invented": [],
+  "fields": {
+   "title": "Letter following your routine examination",
+   "fees": [],
+   "feesAfter": 0,
+   "photoCaptions": [],
+   "clinicianFlags": [
+    "No findings beyond staining were recorded. If you examined the teeth, gums, soft tissues or took x-rays, please add those findings before sending.",
+    "No costs were recorded. Please add any fees if applicable.",
+    "No next steps beyond a hygienist appointment were documented. Please confirm whether a recall interval or any other follow-up was discussed.",
+    "No medical history detail was recorded beyond 'no changes'. Please check this is sufficient for your records.",
+    "No patient-reported concerns were documented. If the patient mentioned anything, please add it."
+   ],
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Thank you for coming in to see me for your routine examination. I wanted to put everything we talked about in writing so you can take your time reading it over at home."
+     ]
+    },
+    {
+     "heading": "What I found",
+     "paragraphs": [
+      "During the examination I noticed some staining on your lower front teeth. This is a build-up of surface discolouration that can develop over time and is very common. It does not always cause any discomfort, but it can affect the appearance of your teeth and may contribute to a build-up of calculus (tartar, a hardened deposit that forms when plaque is left on the tooth surface for a period of time)."
+     ]
+    },
+    {
+     "heading": "What I recommend",
+     "paragraphs": [
+      "I would like to arrange for you to see the hygienist for a scale and polish (a professional clean to remove staining, tartar and plaque from the surfaces of your teeth). This will help to freshen up your teeth and keep the gum tissue around them in good health."
+     ]
+    },
+    {
+     "heading": "Next steps",
+     "paragraphs": [
+      "The next step is to book an appointment with the hygienist for your scale and polish."
+     ]
+    },
+    {
+     "heading": "",
+     "paragraphs": [
+      "If you have any questions at all in the meantime, please do not hesitate to get in touch. I look forward to seeing you again soon."
+     ]
+    }
+   ]
+  },
+  "inTok": 2171,
+  "outTok": 573
+ }
+]

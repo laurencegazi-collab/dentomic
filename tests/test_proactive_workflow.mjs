@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
 
-const read = name => readFileSync(new URL('../inputs/application/local-development/frontend/js/' + name + '.js', import.meta.url), 'utf8');
+const read = name => readFileSync(new URL('../frontend/js/' + name + '.js', import.meta.url), 'utf8');
 const extract = (file, first, last) => {
   const start = file.indexOf(first);
   const end = file.indexOf(last, start);
@@ -152,7 +152,7 @@ test('live periodontal voice holds numbers when provider confidence is missing o
 });
 
 test('C07 extended fictional case keeps UR7 assessment referral separate from consent', () => {
-  const reference = JSON.parse(readFileSync(new URL('../compliance/working/C07-UR7-EXT-SYNTH-01.json', import.meta.url), 'utf8'));
+  const reference = JSON.parse(readFileSync(new URL('./fixtures/C07-UR7-EXT-SYNTH-01.json', import.meta.url), 'utf8'));
   const source = reference.consultation.join('\n');
   const fn = extract(read('workspace-2026'), '  const tokens=', '  async function prepare(');
   const validate = vm.runInNewContext(fn + '\nvalidated');

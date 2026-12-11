@@ -4,21 +4,54 @@
     "domainName": "dentomic.co.uk",
     "fromEmail": "no-reply@dentomic.co.uk",
     "authDomainPrefix": "dentomic-auth",
-    "appOrigins": [
-      "https://app.dentomic.co.uk",
-      "https://www.dentomic.co.uk",
-      "http://localhost:5173"
-    ],
     "modelWrite": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
     "modelCheck": "eu.anthropic.claude-sonnet-4-6",
     "modelBest": "eu.anthropic.claude-sonnet-4-6",
     "speechmaticsModel": "melia-1",
     "speechmaticsLanguage": "multi",
     "allowSignUp": false,
-    "ownerEmail": "redacted-contact@example.invalid",
     "modelQuick": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
     "modelDocument": "eu.anthropic.claude-sonnet-4-6",
     "modelLens": "eu.anthropic.claude-sonnet-4-6",
-    "modelCoach": "eu.anthropic.claude-sonnet-4-6"
+    "modelCoach": "eu.anthropic.claude-sonnet-4-6",
+    "stages": {
+      "production": {
+        "modelWrite": "anthropic.claude-sonnet-4-6",
+        "modelCheck": "anthropic.claude-sonnet-4-6",
+        "modelQuick": "anthropic.claude-sonnet-4-6",
+        "modelDocument": "anthropic.claude-sonnet-4-6",
+        "modelLens": "anthropic.claude-sonnet-4-6",
+        "modelCoach": "anthropic.claude-sonnet-4-6",
+        "modelBest": "anthropic.claude-sonnet-4-6",
+        "appOrigins": [
+          "https://app.dentomic.co.uk",
+          "https://www.dentomic.co.uk"
+        ],
+        "authDomainPrefix": "dentomic-auth",
+        "sesEnabled": true,
+        "transcriptionProvider": "soniox",
+        "sonioxSecretId": "dentomic/production/soniox",
+        "speechmaticsSecretId": "dentomic/speechmatics",
+        "pilotFeatures": "notes,quick,letter,letterReview,templates"
+      },
+      "staging": {
+        "modelWrite": "anthropic.claude-sonnet-4-6",
+        "modelCheck": "anthropic.claude-sonnet-4-6",
+        "modelQuick": "anthropic.claude-sonnet-4-6",
+        "modelDocument": "anthropic.claude-sonnet-4-6",
+        "modelLens": "anthropic.claude-sonnet-4-6",
+        "modelCoach": "anthropic.claude-sonnet-4-6",
+        "modelBest": "anthropic.claude-sonnet-4-6",
+        "appOrigins": [
+          "https://main.dto41llan5ics.amplifyapp.com"
+        ],
+        "authDomainPrefix": "dentomic-auth-staging",
+        "sesEnabled": false,
+        "transcriptionProvider": "soniox",
+        "sonioxSecretId": "dentomic/staging/soniox-api-key",
+        "speechmaticsSecretId": "dentomic/staging/speechmatics",
+        "pilotFeatures": "notes,quick,letter,letterReview,templates"
+      }
+    }
   }
 }

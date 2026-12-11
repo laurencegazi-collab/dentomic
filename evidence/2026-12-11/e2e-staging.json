@@ -1,0 +1,78 @@
+[
+ {
+  "check": "A can save a note",
+  "pass": true
+ },
+ {
+  "check": "A can read own note",
+  "pass": true
+ },
+ {
+  "check": "B cannot see A's note",
+  "pass": true
+ },
+ {
+  "check": "B writing the same id cannot change A's note",
+  "pass": true
+ },
+ {
+  "check": "B deleting the same id leaves A's note",
+  "pass": true
+ },
+ {
+  "check": "No sign-in is refused",
+  "pass": true
+ },
+ {
+  "check": "Unknown collection is refused",
+  "pass": true
+ },
+ {
+  "check": "30-day choice stored as 30 days",
+  "pass": true
+ },
+ {
+  "check": "Out-of-range retention falls back to 7 days",
+  "pass": true
+ },
+ {
+  "check": "A later save cannot extend the deletion date",
+  "pass": true
+ },
+ {
+  "check": "Note text is stored encrypted-at-rest table (KMS)",
+  "pass": true
+ },
+ {
+  "check": "Recording policy is Soniox EU realtime",
+  "pass": true
+ },
+ {
+  "check": "Recording grant mints a single-use temporary Soniox key",
+  "pass": true
+ },
+ {
+  "check": "Temporary key expires within about a minute",
+  "pass": true
+ },
+ {
+  "check": "Grant response carries no long-lived API key",
+  "pass": true
+ },
+ {
+  "check": "Finalise succeeds and stores nothing",
+  "pass": true
+ },
+ {
+  "check": "Recording grant without sign-in is refused",
+  "pass": true
+ },
+ {
+  "check": "Unknown recording operation is refused",
+  "pass": true
+ },
+ {
+  "check": "Clean-up removed the fictional notes",
+  "pass": true
+ }
+]

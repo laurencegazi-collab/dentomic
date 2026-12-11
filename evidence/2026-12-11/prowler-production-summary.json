@@ -1,0 +1,234 @@
+{
+ "scanner": "prowler",
+ "account": "production 797205944334",
+ "date": "2026-12-11",
+ "totals": {
+  "PASS": 279,
+  "FAIL": 145,
+  "MANUAL": 29
+ },
+ "critical_and_high_failures": [
+  {
+   "severity": "critical",
+   "check": "awslambda_function_no_secrets_in_code",
+   "resource": "DentomicApp-PurgeA5E825D9-sbPZ3ieQT020",
+   "detail": "Potential secret found in Lambda function DentomicApp-PurgeA5E825D9-sbPZ3ieQT020 code -> index.mjs: Generic Username and Password on line 2, Generic Username and Password on line 23, Generic Username "
+  },
+  {
+   "severity": "critical",
+   "check": "awslambda_function_no_secrets_in_code",
+   "resource": "DentomicApp-Ai3EB8BFD6-FZWbfcJIWHBV",
+   "detail": "Potential secret found in Lambda function DentomicApp-Ai3EB8BFD6-FZWbfcJIWHBV code -> index.mjs: Generic Username and Password on line 9, Generic Username and Password on line 13, Generic Username and"
+  },
+  {
+   "severity": "critical",
+   "check": "awslambda_function_no_secrets_in_code",
+   "resource": "DentomicApp-Transcribe1417A260-qBdMuPZRoXM9",
+   "detail": "Potential secret found in Lambda function DentomicApp-Transcribe1417A260-qBdMuPZRoXM9 code -> index.mjs: Generic Username and Password on line 9, Generic Username and Password on line 23, Generic User"
+  },
+  {
+   "severity": "critical",
+   "check": "awslambda_function_no_secrets_in_code",
+   "resource": "DentomicApp-Data666C94C7-yMqmdjlSFvl3",
+   "detail": "Potential secret found in Lambda function DentomicApp-Data666C94C7-yMqmdjlSFvl3 code -> index.mjs: Generic Username and Password on line 2, Generic Username and Password on line 23, Generic Username a"
+  },
+  {
+   "severity": "critical",
+   "check": "awslambda_function_not_publicly_accessible",
+   "resource": "DentomicApp-Ai3EB8BFD6-FZWbfcJIWHBV",
+   "detail": "Lambda function DentomicApp-Ai3EB8BFD6-FZWbfcJIWHBV has a resource-based policy with public access."
+  },
+  {
+   "severity": "critical",
+   "check": "awslambda_function_not_publicly_accessible",
+   "resource": "dentomic-waitlist",
+   "detail": "Lambda function dentomic-waitlist has a resource-based policy with public access."
+  },
+  {
+   "severity": "high",
+   "check": "awslambda_function_url_public",
+   "resource": "DentomicApp-Ai3EB8BFD6-FZWbfcJIWHBV",
+   "detail": "Lambda function DentomicApp-Ai3EB8BFD6-FZWbfcJIWHBV has a publicly accessible function URL."
+  },
+  {
+   "severity": "high",
+   "check": "awslambda_function_url_public",
+   "resource": "dentomic-waitlist",
+   "detail": "Lambda function dentomic-waitlist has a publicly accessible function URL."
+  },
+  {
+   "severity": "high",
+   "check": "bedrock_guardrail_iam_condition_enforcement_enabled",
+   "resource": "policy/DentomicCfnExecution",
+   "detail": "Custom policy DentomicCfnExecution allows bedrock:InvokeModel, bedrock:InvokeModelWithResponseStream without requiring the bedrock:GuardrailIdentifier condition key, so models can be invoked without a"
+  },
+  {
+   "severity": "high",
+   "check": "bedrock_guardrail_iam_condition_enforcement_enabled",
+   "resource": "role/DentomicApp-AiServiceRole19626142-ylrqYtY8Gg5e",
+   "detail": "Inline policy AiServiceRoleDefaultPolicyAAB45AAA of DentomicApp-AiServiceRole19626142-ylrqYtY8Gg5e allows bedrock:InvokeModel, bedrock:InvokeModelWithResponseStream without requiring the bedrock:Guard"
+  },
+  {
+   "severity": "high",
+   "check": "bedrockagentcore_payments_process_payment_role_separation",
+   "resource": "u-west-2/AWSReservedSSO_AdministratorAccess_11b708e78f912472",
+   "detail": "IAM Role AWSReservedSSO_AdministratorAccess_11b708e78f912472 allows both bedrock-agentcore:CreatePaymentSession and bedrock-agentcore:ProcessPayment."
+  },
+  {
+   "severity": "high",
+   "check": "bedrockagentcore_payments_process_payment_role_separation",
+   "resource": "t-2/AWSReservedSSO_ClaudeOperatorProduction_7b1ff2f7b20a5201",
+   "detail": "IAM Role AWSReservedSSO_ClaudeOperatorProduction_7b1ff2f7b20a5201 allows both bedrock-agentcore:CreatePaymentSession and bedrock-agentcore:ProcessPayment."
+  },
+  {
+   "severity": "high",
+   "check": "bedrockagentcore_payments_process_payment_role_separation",
+   "resource": "role/OrganizationAccountAccessRole",
+   "detail": "IAM Role OrganizationAccountAccessRole allows both bedrock-agentcore:CreatePaymentSession and bedrock-agentcore:ProcessPayment."
+  },
+  {
+   "severity": "high",
+   "check": "config_delegated_admin_and_org_aggregator_all_regions",
+   "resource": "config-aggregator/unknown",
+   "detail": "AWS Config has no Organization Aggregator configured in any region (delegated administrator status could not be determined)."
+  },
+  {
+   "severity": "high",
+   "check": "guardduty_ai_protection_enabled",
+   "resource": "detector/5ad132cf48f1ea99cd4e04d6c2ca851c",
+   "detail": "GuardDuty detector 5ad132cf48f1ea99cd4e04d6c2ca851c does not have AI Protection enabled."
+  },
+  {
+   "severity": "high",
+   "check": "guardduty_runtime_monitoring_enabled",
+   "resource": "detector/5ad132cf48f1ea99cd4e04d6c2ca851c",
+   "detail": "GuardDuty detector 5ad132cf48f1ea99cd4e04d6c2ca851c does not have Runtime Monitoring enabled."
+  },
+  {
+   "severity": "critical",
+   "check": "iam_aws_attached_policy_no_administrative_privileges",
+   "resource": "policy/AdministratorAccess",
+   "detail": "AWS policy AdministratorAccess is attached and allows '*:*' administrative privileges."
+  },
+  {
+   "severity": "high",
+   "check": "iam_customer_attached_policy_no_administrative_privileges",
+   "resource": "policy/DentomicCfnExecution",
+   "detail": "Custom policy DentomicCfnExecution is attached and allows '*:*' administrative privileges."
+  },
+  {
+   "severity": "high",
+   "check": "iam_inline_policy_allows_privilege_escalation",
+   "resource": "role/cdk-hnb659fds-deploy-role-797205944334-eu-west-2",
+   "detail": "Inline policy default attached to role cdk-hnb659fds-deploy-role-797205944334-eu-west-2 allows privilege escalation using the following actions: 'cloudformation:CreateChangeSet', 'cloudformation:Creat"
+  },
+  {
+   "severity": "high",
+   "check": "iam_no_custom_policy_permissive_role_assumption",
+   "resource": "policy/DentomicCfnExecution",
+   "detail": "Custom Policy DentomicCfnExecution allows permissive STS Role assumption."
+  },
+  {
+   "severity": "high",
+   "check": "iam_policy_allows_privilege_escalation",
+   "resource": "policy/DentomicCfnExecution",
+   "detail": "Custom Policy arn:aws:iam::797205944334:policy/DentomicCfnExecution allows privilege escalation using the following actions: 'apprunner:CreateService', 'apprunner:UpdateService', 'autoscaling:CreateAu"
+  },
+  {
+   "severity": "high",
+   "check": "iam_role_administratoraccess_policy",
+   "resource": "u-west-2/AWSReservedSSO_AdministratorAccess_11b708e78f912472",
+   "detail": "IAM Role AWSReservedSSO_AdministratorAccess_11b708e78f912472 has AdministratorAccess policy attached."
+  },
+  {
+   "severity": "high",
+   "check": "iam_role_administratoraccess_policy",
+   "resource": "role/OrganizationAccountAccessRole",
+   "detail": "IAM Role OrganizationAccountAccessRole has AdministratorAccess policy attached."
+  },
+  {
+   "severity": "high",
+   "check": "iam_role_cross_service_confused_deputy_prevention",
+   "resource": "role/cdk-hnb659fds-cfn-exec-role-797205944334-eu-west-2",
+   "detail": "IAM Service Role cdk-hnb659fds-cfn-exec-role-797205944334-eu-west-2 does not prevent against a cross-service confused deputy attack."
+  },
+  {
+   "severity": "high",
+   "check": "iam_role_cross_service_confused_deputy_prevention",
+   "resource": "role/dentomic-waitlist-role",
+   "detail": "IAM Service Role dentomic-waitlist-role does not prevent against a cross-service confused deputy attack."
+  },
+  {
+   "severity": "high",
+   "check": "iam_role_cross_service_confused_deputy_prevention",
+   "resource": "role/DentomicApp-AiServiceRole19626142-ylrqYtY8Gg5e",
+   "detail": "IAM Service Role DentomicApp-AiServiceRole19626142-ylrqYtY8Gg5e does not prevent against a cross-service confused deputy attack."
+  },
+  {
+   "severity": "high",
+   "check": "iam_role_cross_service_confused_deputy_prevention",
+   "resource": "role/DentomicApp-DataServiceRoleB36F30CE-2hnneQ3xxQ8X",
+   "detail": "IAM Service Role DentomicApp-DataServiceRoleB36F30CE-2hnneQ3xxQ8X does not prevent against a cross-service confused deputy attack."
+  },
+  {
+   "severity": "high",
+   "check": "iam_role_cross_service_confused_deputy_prevention",
+   "resource": "role/DentomicApp-PurgeServiceRoleE686554B-4EAnhSGJJ7de",
+   "detail": "IAM Service Role DentomicApp-PurgeServiceRoleE686554B-4EAnhSGJJ7de does not prevent against a cross-service confused deputy attack."
+  },
+  {
+   "severity": "high",
+   "check": "iam_role_cross_service_confused_deputy_prevention",
+   "resource": "role/DentomicApp-TranscribeServiceRoleC8F08317-zWW6vkRAoZy4",
+   "detail": "IAM Service Role DentomicApp-TranscribeServiceRoleC8F08317-zWW6vkRAoZy4 does not prevent against a cross-service confused deputy attack."
+  },
+  {
+   "severity": "high",
+   "check": "iam_role_cross_service_confused_deputy_prevention",
+   "resource": "role/DentomicCfnExecutionRole",
+   "detail": "IAM Service Role DentomicCfnExecutionRole does not prevent against a cross-service confused deputy attack."
+  },
+  {
+   "severity": "high",
+   "check": "secretsmanager_automatic_rotation_enabled",
+   "resource": "dentomic/speechmatics-1OFpoj",
+   "detail": "SecretsManager secret dentomic/speechmatics has rotation disabled."
+  },
+  {
+   "severity": "high",
+   "check": "secretsmanager_automatic_rotation_enabled",
+   "resource": "dentomic/production/soniox-U6DKUs",
+   "detail": "SecretsManager secret dentomic/production/soniox has rotation disabled."
+  },
+  {
+   "severity": "high",
+   "check": "secretsmanager_has_restrictive_resource_policy",
+   "resource": "dentomic/speechmatics-1OFpoj",
+   "detail": "SecretsManager secret 'dentomic/speechmatics' does not have a resource-based policy or access to the policy is denied for the role 'arn:aws:iam::797205944334:role/AWSReservedSSO_ClaudeOperatorProducti"
+  },
+  {
+   "severity": "high",
+   "check": "secretsmanager_has_restrictive_resource_policy",
+   "resource": "dentomic/production/soniox-U6DKUs",
+   "detail": "SecretsManager secret 'dentomic/production/soniox' does not have a resource-based policy or access to the policy is denied for the role 'arn:aws:iam::797205944334:role/AWSReservedSSO_ClaudeOperatorPro"
+  },
+  {
+   "severity": "high",
+   "check": "securityhub_delegated_admin_enabled_all_regions",
+   "resource": "hub/unknown",
+   "detail": "Security Hub in region eu-west-2 has issues: Security Hub not enabled; the delegated administrator status could not be determined."
+  },
+  {
+   "severity": "high",
+   "check": "securityhub_enabled",
+   "resource": "hub/unknown",
+   "detail": "Security Hub is not enabled."
+  },
+  {
+   "severity": "high",
+   "check": "sns_topics_kms_encryption_at_rest_enabled",
+   "resource": "dentomic-waitlist",
+   "detail": "SNS topic dentomic-waitlist is not encrypted."
+  }
+ ]
+}

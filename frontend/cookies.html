@@ -4,9 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cookie policy · dentomic</title>
-<meta name="description" content="Cookie policy for dentomic, by Dentomic Ltd.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&display=swap">
+<meta name="description" content="How dentomic uses cookies and browser storage.">
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/legal.css">
 <link rel="stylesheet" href="css/theme-2026.css">
 <link rel="stylesheet" href="css/legal-2026.css">
@@ -17,62 +16,46 @@
   <a class="lg-back" href="index.html">Back to dentomic</a>
 </header>
 <div class="lg-wrap">
-  <nav class="lg-toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#what">Cookies and browser storage</a></li><li><a href="#ours">What dentomic stores</a></li><li><a href="#third">Third parties</a></li><li><a href="#control">Managing storage</a></li><li><a href="#changes">Changes</a></li></ol></nav>
+  <nav class="lg-toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#what">Cookies and browser storage</a></li><li><a href="#stores">What dentomic stores</a></li><li><a href="#third">Third parties</a></li><li><a href="#manage">Managing storage</a></li><li><a href="#changes">Changes</a></li></ol></nav>
   <main class="lg-doc" id="main">
 <h1>Cookie policy</h1>
-<p class="lg-meta">Last updated 21 November 2026</p>
-
+<p class="lg-meta">Last updated 11 December 2026</p>
+<div class="lg-draft" role="note"><b>Draft for legal and DPO review, 11 December 2026.</b> Not yet in force. It describes dentomic as configured on 11 December 2026 for the private pilot.</div>
 <div class="lg-summary">
   <h2>In short</h2>
   <ul>
     <li>dentomic doesn't use advertising or analytics cookies, and doesn't track you across other websites.</li>
     <li>We only store what dentomic needs to work: keeping you signed in securely and remembering your settings. That's why there is no cookie banner.</li>
+    <li>Fonts and the PDF library are served from our own site, so no third party learns that you visited.</li>
   </ul>
 </div>
 
-<h2 id="what">1. Cookies and browser storage</h2>
-<p>Cookies are small files a website saves on your device. Websites can also save information in your browser's local storage, which works in a similar way. This policy covers both. Under UK law (the Privacy and Electronic Communications Regulations, as amended by the Data (Use and Access) Act 2025), storage that is strictly necessary to provide a service you have asked for, including for signing in securely and preventing fraud, doesn't need your consent.</p>
 
-<h2 id="ours">2. What dentomic stores</h2>
-<div class="lg-tablewrap"><table class="lg-table">
-  <thead><tr><th>Name</th><th>Type</th><th>What it does</th><th>How long</th></tr></thead>
-  <tbody>
-    <tr><td data-label="Name"><code>CognitoIdentityServiceProvider.*</code></td><td data-label="Type">Local storage</td><td data-label="What it does">Keeps you signed in securely, and remembers devices you have marked as trusted</td><td data-label="How long">Until you sign out or your session ends. Trusted devices: up to 30 days</td></tr>
-    <tr><td data-label="Name"><code>dn_signed_out</code></td><td data-label="Type">Local storage</td><td data-label="What it does">Remembers that you signed out, so the home page shows instead of your workspace</td><td data-label="How long">Until you sign in again</td></tr>
-    <tr><td data-label="Name"><code>dn_profile</code></td><td data-label="Type">Local storage</td><td data-label="What it does">Your profile and preferences, so the app loads quickly. Your account copy is kept on our servers</td><td data-label="How long">Until you clear it or sign out</td></tr>
-    <tr><td data-label="Name"><code>dn_mytpl</code></td><td data-label="Type">Local storage</td><td data-label="What it does">A local copy of your own templates</td><td data-label="How long">Until you clear it</td></tr>
-    <tr><td data-label="Name"><code>dn_mic</code></td><td data-label="Type">Local storage</td><td data-label="What it does">Remembers which microphone you chose</td><td data-label="How long">Until you clear it</td></tr>
-    <tr><td data-label="Name"><code>dn_sessions_open</code></td><td data-label="Type">Local storage</td><td data-label="What it does">Remembers whether the sessions panel is open or closed</td><td data-label="How long">Until you clear it</td></tr>
-    <tr><td data-label="Name"><code>dn_usage</code>, <code>dn_trial_start</code></td><td data-label="Type">Local storage</td><td data-label="What it does">Used on the preview site only, to show plan usage and the trial countdown. On the live service these are kept on our servers</td><td data-label="How long">Until you clear it</td></tr>
-  </tbody>
-</table></div>
-<p>None of these are used for advertising or to track you on other sites.</p>
+<h2 id="what">1. Cookies and browser storage</h2>
+<p>Cookies are small files a website saves on your device. Websites can also save information in your browser's local or session storage, which works in a similar way. This policy covers all of them. Under UK law (the Privacy and Electronic Communications Regulations, as amended by the Data (Use and Access) Act 2025), storage that is strictly necessary to provide a service you have asked for, including signing in securely and preventing fraud, doesn't need your consent.</p>
+
+<h2 id="stores">2. What dentomic stores</h2>
+<div class="lg-tablewrap"><table class="lg-table"><thead><tr><th>Name</th><th>Type</th><th>What it does</th><th>How long</th></tr></thead><tbody><tr><td data-label="Name">dn_rt</td><td data-label="Type">Session storage, or local storage on a trusted device</td><td data-label="What it does">Keeps you signed in securely</td><td data-label="How long">Until you sign out or close the browser. Trusted devices: up to 30 days</td></tr><tr><td data-label="Name">dn_trust, dn_trust_next</td><td data-label="Type">Local and session storage</td><td data-label="What it does">Remembers whether you marked this device as trusted</td><td data-label="How long">Until you sign out or clear it</td></tr><tr><td data-label="Name">dn_pkce, dn_state</td><td data-label="Type">Session storage</td><td data-label="What it does">Protects the sign-in step against forgery</td><td data-label="How long">Until sign-in completes</td></tr><tr><td data-label="Name">dn_idle_min</td><td data-label="Type">Local storage</td><td data-label="What it does">Your chosen inactivity sign-out time</td><td data-label="How long">Until you clear it</td></tr><tr><td data-label="Name">dn_signed_out, dn_signed_out_reason</td><td data-label="Type">Local storage</td><td data-label="What it does">Remembers that you signed out, and why, so the home page shows instead of your workspace</td><td data-label="How long">Until you sign in again</td></tr><tr><td data-label="Name">dn_profile, dn_style, dn_theme, dn_view</td><td data-label="Type">Local storage</td><td data-label="What it does">Your profile, style and display preferences, so the app loads quickly. Your account copy is kept on our servers</td><td data-label="How long">Until you sign out or clear it</td></tr><tr><td data-label="Name">dn_mytpl</td><td data-label="Type">Local storage</td><td data-label="What it does">A local copy of your own templates</td><td data-label="How long">Until you sign out or clear it</td></tr><tr><td data-label="Name">dn_mic, dn_sonic_mode, dn_sonic_vocab</td><td data-label="Type">Local storage</td><td data-label="What it does">Your microphone choice and dictation settings</td><td data-label="How long">Until you clear it</td></tr><tr><td data-label="Name">dn_sessions_open</td><td data-label="Type">Local storage</td><td data-label="What it does">Whether the sessions panel is open</td><td data-label="How long">Until you clear it</td></tr><tr><td data-label="Name">Cognito sign-in cookies (for example XSRF-TOKEN)</td><td data-label="Type">Cookies on our sign-in page (dentomic-auth.auth.eu-west-2.amazoncognito.com)</td><td data-label="What it does">Run the secure sign-in page and protect it against forgery</td><td data-label="How long">Your sign-in session</td></tr></tbody></table></div>
+<p>None of these are used for advertising or to track you on other sites. Patient information is not kept in browser storage after you sign out.</p>
 
 <h2 id="third">3. Third parties</h2>
-<ul>
-  <li><b>Stripe</b> (our payment provider) may set cookies when you subscribe or manage billing, to process payments and prevent fraud. These are strictly necessary for payment. See <a href="https://stripe.com/cookie-settings">Stripe's cookie information</a>.</li>
-  <li><b>Google Fonts</b> and <b>Cloudflare cdnjs</b> deliver fonts and a PDF library to your browser. They receive your IP address to do this, but dentomic doesn't use them to set tracking cookies.</li>
-</ul>
+<p>Stripe (our payment provider), when billing is switched on, may set cookies when you subscribe or manage billing, to process payments and prevent fraud. These are strictly necessary for payment. See Stripe's cookie information.</p>
+<p>dentomic serves its own fonts and PDF library, so they aren't loaded from other companies' servers.</p>
 
-<h2 id="control">4. Managing storage</h2>
-<p>You can delete cookies and site data at any time in your browser settings. If you do, you will be signed out and your device will no longer be trusted, and local settings (such as your microphone choice) will reset. Your account, profile and templates stay safe on our servers.</p>
+<h2 id="manage">4. Managing storage</h2>
+<p>You can delete cookies and site data at any time in your browser settings. If you do, you will be signed out, your device will no longer be trusted, and local settings (such as your microphone choice) will reset. Your account, profile and templates stay safe on our servers.</p>
 
 <h2 id="changes">5. Changes</h2>
-<p>If we ever add cookies that need your consent, such as analytics, we will update this policy and ask for your consent first. Questions: <a href="mailto:hello@dentomic.co.uk">hello@dentomic.co.uk</a>.</p>
+<p>If we ever add cookies that need your consent, such as analytics, we will update this policy and ask for your consent first. Questions: <a href="mailto:dpo@dentomic.co.uk">dpo@dentomic.co.uk</a>.</p>
 
   </main>
 </div>
 <footer class="lg-foot">
   <div class="lg-foot-in">
-    <nav aria-label="Legal"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="cookies.html" aria-current="page">Cookie policy</a><a href="dpa.html">Data processing agreement</a><a href="mailto:hello@dentomic.co.uk">hello@dentomic.co.uk</a></nav>
+    <nav aria-label="Legal"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="cookies.html" aria-current="page">Cookie policy</a><a href="dpa.html">Data processing agreement</a><a href="subprocessors.html">Sub-processors</a><a href="patient-notice.html">Patient recording notice</a><a href="mailto:hello@dentomic.co.uk">hello@dentomic.co.uk</a></nav>
     <div class="lg-foot-base"><span>© 2026 Dentomic Ltd. Registered in England and Wales, company number 17578887. Registered office: 71-75 Shelton Street, Covent Garden, London WC2H 9JQ. dentomic is a trading name of Dentomic Ltd.</span><span>Registered with the Information Commissioner's Office, reference ZC302109.</span></div>
   </div>
 </footer>
-<script>
-(function(){var l=[].slice.call(document.querySelectorAll('.lg-toc a'));if(!('IntersectionObserver' in window)||!l.length)return;
-var m={};l.forEach(function(a){m[a.getAttribute('href').slice(1)]=a});
-var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){l.forEach(function(a){a.classList.remove('on')});var a=m[e.target.id];if(a)a.classList.add('on')}})},{rootMargin:'0px 0px -75% 0px'});
-document.querySelectorAll('.lg-doc h2[id]').forEach(function(h){o.observe(h)});})();
-</script>
+<script src="js/legal-toc.js" defer></script>
 </body>
 </html>

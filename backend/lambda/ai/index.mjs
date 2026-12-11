@@ -4,6 +4,7 @@
 import { CognitoJwtVerifier } from "aws-jwt-verify";
 import { BedrockRuntimeClient, ConverseStreamCommand } from "@aws-sdk/client-bedrock-runtime";
 import { routeFeature } from "../shared/ai-policy.mjs";
+import { NEVER_INVENT } from "../shared/boundary.mjs";
 import { consumeDraftStream } from "../shared/ai-stream.mjs";
 import { founderAdmission, founderGenerationCounter, founderModelAllowed } from "../shared/founder-admission.mjs";
 import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
@@ -28,6 +29,9 @@ const MAX_IMAGE_BYTES = 3_750_000;
 const IMAGE_FORMATS = new Set(["jpeg", "png", "webp", "gif"]);
 const JSON_SYSTEM = "Reply with one valid JSON object only. No prose before or after it, and no code fences.";
 const FOUNDER_SCOPE = "Document the fictional consultation only. Distinguish recorded clinical decisions from missing documentation. Do not add or judge clinical findings, diagnoses, treatments, investigations, prescriptions, referrals or urgency. Draft for clinician review.";
+
+// Features the pilot allows (comma-separated feature names). Unset means every feature the plan includes.
+const PILOT_FEATURES = (process.env.PILOT_FEATURES || "").split(",").map(x => x.trim()).filter(Boolean);
 
 export const handler = awslambda.streamifyResponse(async (event, responseStream) => {
   let out;
@@ -67,6 +71,7 @@ export const handler = awslambda.streamifyResponse(async (event, responseStream)
   if (founderMode && body.images?.length) return fail(400, "bad_image", "Images are unavailable in founder testing.");
   const feature = body.feature ?? "notes";
   if (typeof feature !== "string" || feature.length > 32) return fail(400,"bad_request","Invalid feature.");
+  if (PILOT_FEATURES.length && !PILOT_FEATURES.includes(feature)) return fail(403,"feature_disabled","This feature is switched off for the pilot.");
   let route, modelId, plan;
   try {
     const pk = claims.sub;
@@ -107,7 +112,7 @@ export const handler = awslambda.streamifyResponse(async (event, responseStream)
   try {
     if (admission && Date.now() >= admission.cutoff)
       return fail(403, "founder_access_required", "Founder testing access is closed.");
-    const systemInstruction = [founderMode ? FOUNDER_SCOPE : "", body.json ? JSON_SYSTEM : ""].filter(Boolean).join("\n\n");
+    const systemInstruction = [NEVER_INVENT, founderMode ? FOUNDER_SCOPE : "", body.json ? JSON_SYSTEM : ""].filter(Boolean).join("\n\n");
     const maxTokens = Math.min(Math.max(Number.isFinite(body.maxTokens) ? body.maxTokens : route.maxTokens, 128),
       route.maxTokens, founderMode ? (feature === "consent" ? 5000 : 4000) : Infinity);
     const res = await (founderBedrock || bedrock).send(new ConverseStreamCommand({

@@ -1,6 +1,9 @@
-// Turns the deploy outputs into frontend/aws-config.js for the web app.
+// Turns CDK deploy outputs into the web app's js/aws-config.js.
+// Usage: node scripts/make-config.js [outputs.json] [destination]
 const fs = require("fs");
-const out = JSON.parse(fs.readFileSync("outputs.json", "utf8")).DentomicApp;
+const src = process.argv[2] || "outputs.json";
+const dest = process.argv[3] || "../frontend/js/aws-config.js";
+const out = JSON.parse(fs.readFileSync(src, "utf8")).DentomicApp;
 const cfg = {
   region: out.Region,
   userPoolId: out.UserPoolId,
@@ -8,6 +11,7 @@ const cfg = {
   authDomain: out.AuthDomain,
   apiUrl: out.ApiUrl.replace(/\/$/, ""),
   aiUrl: out.AiUrl,
+  transcription: out.Transcription || "speechmatics",
 };
-fs.writeFileSync("frontend/aws-config.js", `window.DENTOMIC_AWS = ${JSON.stringify(cfg, null, 2)};\n`);
-console.log("Wrote frontend/aws-config.js:\n" + JSON.stringify(cfg, null, 2));
+fs.writeFileSync(dest, `window.DENTOMIC_AWS = ${JSON.stringify(cfg, null, 2)};\n`);
+console.log(`Wrote ${dest}`);

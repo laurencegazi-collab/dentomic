@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
-import {SONIOX_EU_STREAM,openSonioxRealtime,startSonioxMicrophone} from '../inputs/application/local-development/frontend/js/soniox-realtime.mjs';
+import {SONIOX_EU_STREAM,openSonioxRealtime,startSonioxMicrophone} from '../frontend/js/soniox-realtime.mjs';
 
 const now=()=>Date.parse('2026-12-08T20:00:00Z');
 const grant={provider:'soniox',region:'eu',model:'stt-rt-v6',credentialType:'temporary',
@@ -160,7 +160,7 @@ test('microphone waits for flush acknowledgement before finalising and then stop
 test('audio worklet serialises little-endian PCM, flushes before pause and never emits paused audio',()=>{
   let Processor;
   const sent=[];
-  vm.runInNewContext(readFileSync(new URL('../inputs/application/local-development/frontend/js/soniox-pcm-worklet.mjs',import.meta.url),'utf8'),{
+  vm.runInNewContext(readFileSync(new URL('../frontend/js/soniox-pcm-worklet.mjs',import.meta.url),'utf8'),{
     AudioWorkletProcessor:class{constructor(){this.port={postMessage:(...args)=>sent.push(args)};}},
     registerProcessor(name,classRef){assert.equal(name,'dentomic-soniox-pcm');Processor=classRef;},
   });

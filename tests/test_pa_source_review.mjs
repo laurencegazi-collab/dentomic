@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
 
-const source = file => readFileSync(new URL('../inputs/application/local-development/frontend/js/' + file,import.meta.url),'utf8');
+const source = file => readFileSync(new URL('../frontend/js/' + file,import.meta.url),'utf8');
 function between(text, first, last){
   const a=text.indexOf(first), b=text.indexOf(last,a+1);
   assert.ok(a>=0 && b>a);

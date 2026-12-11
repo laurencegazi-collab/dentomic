@@ -2655,7 +2655,7 @@ const LETTER_PLAIN = `- Write for the patient, not a colleague: pitch it for an 
 - Leave out clinician-only detail the patient doesn't need. No tooth surfaces or positions (mesial, distal, distolingual, buccal, palatal, lingual, occlusal, cervical): say "the biting surface", "one of the cusps" or "around the edge of the filling". No tooth notation (UR7, LL6, 36), scores or codes (BPE, 6PPC), and no procedure jargon (subgingival instrumentation, non-surgical periodontal therapy, six-point pocket chart, pulp, periapical, radiograph, restoration).
 - Say what it is in plain words instead: "a large composite filling", "a deep clean with the hygienist", "a more in-depth assessment of your gums (we take detailed measurements of the gums around every tooth)", "the nerve and blood supply in the centre of the tooth" for the pulp, "x-ray" for radiograph, "filling" for restoration. If a treatment's proper name is used in an "About" heading, explain it in the first sentence.
 - Name a tooth in words, then say where it is in brackets the first time: "your lower left first molar (the large back tooth on the lower left)", "your upper right second molar (the back tooth on the upper right)".
-- Explain how a finding causes what the patient noticed, in plain words, for example "The broken cusp leaves a gap where food collects, and the weakened tooth may flex when you bite."
+- Where the note records how a finding causes what the patient noticed, explain it in plain words, for example "The broken cusp leaves a gap where food collects, and the weakened tooth may flex when you bite."
 - Reassure where the note supports it, for example "Reassuringly, there was no sign of infection on your x-ray." Give a hopeful outlook only where the note records one.
 - Mention risk factors such as smoking gently, without lecturing, for example "so it is worth bearing in mind as we work on stabilising your gums."`;
 // Clinician-only words that shouldn't reach a patient letter (checked after writing, shown to the clinician only).
@@ -2667,6 +2667,12 @@ function letterJargon(sections) {
     const k = w.toLowerCase(); if (!seen.has(k)) seen.set(k, w);
   })));
   return [...seen.values()].slice(0, 8);
+}
+// Never invent: timing, urgency and outcome claims the note does not contain are flagged for the clinician.
+const LETTER_UNSUPPORTED = [/\bno rush\b/i, /\bno hurry\b/i, /\burgent(?:ly)?\b/i, /\bas soon as possible\b/i, /\bstraight away\b/i, /\bnothing to worry about\b/i, /\bvery common\b/i, /\b(?:should|will) leave your teeth\b/i, /\bwithout delay\b/i];
+function letterUnsupported(sections, note) {
+  const text = sections.flatMap((s) => s.paragraphs).join(" "), src = String(note || "");
+  return [...new Set(LETTER_UNSUPPORTED.map((re) => (text.match(re) || [])[0]).filter((m) => m && !new RegExp(m.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i").test(src)))];
 }
 function buildSummaryPrompt(noteForAI) {
   const len = $("sLength").value === "short" ? "about 300 to 450 words of text, keeping only the sections that matter most" : "about 600 to 950 words of text";
@@ -2754,6 +2760,8 @@ async function writeLetter() {
       photos: ready.map((p) => letterPhoto(p, p.caption)), isExample: false,
     };
     const flags = (Array.isArray(out.clinicianFlags) ? out.clinicianFlags : []).filter((x) => typeof x === "string").slice(0, 8);
+    const unsupported = letterUnsupported(sections, noteForAI);
+    if (unsupported.length) flags.unshift(`Check before sending: the letter says ${unsupported.map((x) => `"${x}"`).join(", ")}, which is not in your note. Remove it unless you said it.`);
     const jargon = letterJargon(sections);
     if (jargon.length) flags.push(`Technical ${jargon.length === 1 ? "term" : "terms"} left in: ${jargon.join(", ")}. Consider plain words.`);
     if (out.__repaired) flags.unshift("The reply was cut short, so the end of the letter may be missing. Check the last section, or write it again with Short length.");
@@ -3115,6 +3123,8 @@ function toLetter(s) {
 
 // ================= Saved notes (private, auto-deleting) =================
 let uid = null, notesCol = null, savedNotes = [], settings = { retentionDays: 7 }, settingsLoaded = false;
+// The note's retention period travels with each save, so the server enforces the clinician's choice (30 days at most).
+window.dentomicRetentionDays = () => settings.retentionDays;
 // Recording sessions belonging to the note on screen. The audio of each one sits in S3 under its session id,
 // so this list is the only link between a saved note and its recording: it is written into the note document
 // (audioSessions) and read back when the note is reopened, and every delete path clears the audio first.
@@ -3461,7 +3471,7 @@ function startSavedNotes(d, id) {
     const st = docs.find((x) => x.id === "settings");
     if (st && !settingsPending) {
       const data = st.data() || {};
-      const r = Math.min(7, +data.retentionDays); if ([1, 2, 3, 7].includes(r)) settings.retentionDays = r;
+      const r = +data.retentionDays; if ([1, 3, 7, 14, 30].includes(r)) settings.retentionDays = r;
       if (data.profile) { profile = cleanProfile(data.profile); try { localStorage.setItem("dn_profile", JSON.stringify(profile)); } catch (e) {} applyProfile(); }
       if (typeof sopApplySettings === "function") sopApplySettings(data);
       if (Array.isArray(data.myTemplates) && typeof applyMyTemplates === "function") applyMyTemplates(data.myTemplates);
@@ -3688,8 +3698,9 @@ function renderScope(boxId, hiddenList, detailed, who) {
     const ts = tpls.filter((t) => t.group === g), on = ts.filter((t) => !hidden.has(t.id)).length;
     const head = `<input type="checkbox" data-group="${esc(g)}" ${on ? "checked" : ""}>`;
     if (!detailed) return `<label>${head}${esc(g)}</label>`;
-    return `<details class="sg"><summary><label onclick="event.stopPropagation()">${head}${esc(g)}</label><span class="n">${on}/${ts.length}</span></summary><div class="si">${ts.map((t) => `<label><input type="checkbox" data-tpl="${esc(t.id)}" ${hidden.has(t.id) ? "" : "checked"}>${esc(t.menuName || t.name)}</label>`).join("")}</div></details>`;
+    return `<details class="sg"><summary><label data-stop-toggle>${head}${esc(g)}</label><span class="n">${on}/${ts.length}</span></summary><div class="si">${ts.map((t) => `<label><input type="checkbox" data-tpl="${esc(t.id)}" ${hidden.has(t.id) ? "" : "checked"}>${esc(t.menuName || t.name)}</label>`).join("")}</div></details>`;
   }).join("");
+  box.querySelectorAll("label[data-stop-toggle]").forEach((l) => l.addEventListener("click", (e) => e.stopPropagation()));
   box.querySelectorAll("input[data-group]").forEach((c) => {
     const ts = tpls.filter((t) => t.group === c.dataset.group), on = ts.filter((t) => !hidden.has(t.id)).length;
     c.indeterminate = on > 0 && on < ts.length;

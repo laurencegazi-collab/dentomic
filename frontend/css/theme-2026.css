@@ -9,7 +9,7 @@
    Palette from the brand assets: navy #092032, blue #2391D1, cream #EFE5DE.
    ========================================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&family=Raleway:wght@300;400;500&display=swap');
+/* Fonts are self-hosted: see css/fonts.css (loaded by each page). */
 
 html:root, html[data-theme="light"], html[data-theme="dark"] {
   /* --- surfaces: warm paper, white where work happens --------------------- */

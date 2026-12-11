@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Terms of service · dentomic</title>
 <meta name="description" content="Terms of service for dentomic, by Dentomic Ltd.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/legal.css">
 <link rel="stylesheet" href="css/theme-2026.css">
 <link rel="stylesheet" href="css/legal-2026.css">
@@ -20,7 +19,8 @@
   <nav class="lg-toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#about">About these terms</a></li><li><a href="#who">Who can use dentomic</a></li><li><a href="#account">Your account</a></li><li><a href="#clinical">Clinical responsibility</a></li><li><a href="#recording">Recording patients</a></li><li><a href="#use">Acceptable use</a></li><li><a href="#plans">Plans, fair use and payment</a></li><li><a href="#content">Your content</a></li><li><a href="#ours">Our intellectual property</a></li><li><a href="#service">The service</a></li><li><a href="#liability">Liability</a></li><li><a href="#ending">Suspension and ending your account</a></li><li><a href="#changes">Changes to these terms</a></li><li><a href="#general">General</a></li><li><a href="#contact">Contact</a></li></ol></nav>
   <main class="lg-doc" id="main">
 <h1>Terms of service</h1>
-<p class="lg-meta">Last updated 21 November 2026</p>
+<p class="lg-meta">Last updated 11 December 2026</p>
+<div class="lg-draft" role="note"><b>Draft for legal and DPO review, 11 December 2026.</b> Not yet in force. It describes dentomic as configured on 11 December 2026 for the private pilot.</div>
 
 <div class="lg-summary">
   <h2>In short</h2>
@@ -47,24 +47,25 @@
 </ul>
 
 <h2 id="clinical">4. Clinical responsibility</h2>
-<p class="lg-key">dentomic is a documentation tool. It is not a medical device and does not diagnose, recommend treatment, or give clinical advice.</p>
+<p class="lg-key">dentomic is a documentation tool. It is not a medical device and does not diagnose, recommend treatment, or give clinical advice. It is designed to record only what was said, and never to add findings, treatments or advice that weren't.</p>
 <ul>
   <li><b>You must review everything.</b> AI drafts can contain errors or omissions. You must check and edit every note, letter, consent form, chart and summary before you save it to a patient record, give it to a patient or rely on it.</li>
   <li><b>You stay responsible</b> for your clinical decisions, the accuracy and completeness of your records, valid consent, and meeting GDC standards and any CQC or other regulatory requirements.</li>
+  <li><b>Pilot:</b> during the private pilot, dentomic is available by invitation, and only clinical notes, patient letters and templates are switched on. The features below apply when they are switched on. Any charges for the pilot are agreed with you in writing.</li>
   <li><b>Note analysis</b> highlights things that were said but not recorded, against documentation criteria. It is not a clinical safety check. <b>Rate my consultation</b> is feedback on communication and record-keeping for your own reflection.</li>
   <li><b>Medicines finder</b> links to the BNF and other official prescribing guidance. It does not give doses or prescribing advice. Always check the current official source.</li>
   <li><b>Consent forms</b> are drafts based on the consultation and standard information. You must make sure they are correct and suitable for the patient, and that consent is properly obtained.</li>
 </ul>
 
 <h2 id="recording">5. Recording patients</h2>
-<p>Before recording a consultation, you (or your practice) must make sure you have a lawful basis to do so, that patients are told about the recording and the use of AI, and that any patient who objects is not recorded. Your practice, or you, is the controller of patient information; we process it on your behalf under our <a href="dpa.html">data processing agreement</a>.</p>
+<p>Before recording a consultation, you (or your practice) must make sure you have a lawful basis to do so, that patients are told about the recording and the use of AI, and that any patient who objects is not recorded. Your practice, or you, is the controller of patient information; we process it on your behalf under our <a href="dpa.html">data processing agreement</a>. Our <a href="patient-notice.html">patient recording notice</a> has wording you can use.</p>
 
 <h2 id="use">6. Acceptable use</h2>
 <p>You must not:</p>
 <ul>
   <li>use dentomic for anything unlawful, or outside your professional dental work;</li>
   <li>enter more patient identifiers than are needed (dentomic doesn't ask for names, dates of birth or contact details);</li>
-  <li>upload photos showing a patient's face, or try to get around the face check;</li>
+  <li>add photos showing a patient's face or other identifying features (you must check each photo before adding it);</li>
   <li>copy, resell, reverse engineer or try to access dentomic's source code, models or systems, except as the law allows;</li>
   <li>overload, disrupt or test the security of dentomic without our written permission;</li>
   <li>use automated tools to extract content from dentomic, or use it to build a competing product.</li>
@@ -142,15 +143,10 @@
 </div>
 <footer class="lg-foot">
   <div class="lg-foot-in">
-    <nav aria-label="Legal"><a href="privacy.html">Privacy policy</a><a href="terms.html" aria-current="page">Terms of service</a><a href="cookies.html">Cookie policy</a><a href="dpa.html">Data processing agreement</a><a href="mailto:hello@dentomic.co.uk">hello@dentomic.co.uk</a></nav>
+    <nav aria-label="Legal"><a href="privacy.html">Privacy policy</a><a href="terms.html" aria-current="page">Terms of service</a><a href="cookies.html">Cookie policy</a><a href="dpa.html">Data processing agreement</a><a href="subprocessors.html">Sub-processors</a><a href="patient-notice.html">Patient recording notice</a><a href="mailto:hello@dentomic.co.uk">hello@dentomic.co.uk</a></nav>
     <div class="lg-foot-base"><span>© 2026 Dentomic Ltd. Registered in England and Wales, company number 17578887. Registered office: 71-75 Shelton Street, Covent Garden, London WC2H 9JQ. dentomic is a trading name of Dentomic Ltd.</span><span>Registered with the Information Commissioner's Office, reference ZC302109.</span></div>
   </div>
 </footer>
-<script>
-(function(){var l=[].slice.call(document.querySelectorAll('.lg-toc a'));if(!('IntersectionObserver' in window)||!l.length)return;
-var m={};l.forEach(function(a){m[a.getAttribute('href').slice(1)]=a});
-var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){l.forEach(function(a){a.classList.remove('on')});var a=m[e.target.id];if(a)a.classList.add('on')}})},{rootMargin:'0px 0px -75% 0px'});
-document.querySelectorAll('.lg-doc h2[id]').forEach(function(h){o.observe(h)});})();
-</script>
+<script src="js/legal-toc.js" defer></script>
 </body>
 </html>

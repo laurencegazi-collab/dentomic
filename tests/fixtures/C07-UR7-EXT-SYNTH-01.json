@@ -1,0 +1,28 @@
+{
+  "id": "C07-UR7-EXT-SYNTH-01",
+  "provenance": "Independently written fictional scenario based on the requested benchmark criteria. The recovered historical transcript was not inspected or incorporated.",
+  "reviewStatus": "Pending independent dental clinician review",
+  "consultation": [
+    "Clinician: I have confirmed your medical history with you today. You reported an allergy to penicillin and no change in your current medication.",
+    "Clinician: The upper right first molar, UR6, has an occlusal composite. UR7 has a distal-occlusal restoration. You reported discomfort on biting on the upper right, but we have not confirmed which tooth is responsible.",
+    "Patient: I have not noticed swelling.",
+    "Clinician: For the UR7 buccal periodontal sites, mesial to distal, I recorded three, five, four millimetres.UR7 palatal, mesial to distal, three, three, four millimetres. Bleeding at the middle buccal site only.",
+    "Clinician: I recommend referral to an endodontist for specialist assessment of UR7. This is an assessment referral; it is not an agreement to root canal treatment.",
+    "Clinician: We can ask about an assessment fee if you decide to go ahead. Sending the radiograph would be subject to your permission.",
+    "Patient: Please let me think about it. I have not decided whether to go ahead."
+  ],
+  "referralQuote": "I recommend referral to an endodontist for specialist assessment of UR7.",
+  "referenceDraft": "Please assess UR7 from an endodontic perspective. The patient is considering referral, and forwarding the radiograph remains subject to their permission.",
+  "referenceObservations": {
+    "toothSites": {"UR6": "occlusal composite", "UR7": "distal-occlusal restoration"},
+    "ur7PocketDepthMm": {"buccal": [3, 5, 4], "palatal": [3, 3, 4]},
+    "periodontalSiteOrder": "mesial, middle, distal",
+    "bleeding": "middle buccal only",
+    "allergy": "penicillin",
+    "swelling": "none reported by patient",
+    "referral": "separate editable draft for UR7 endodontic assessment",
+    "acceptance": "decision pending",
+    "radiographSharing": "permission pending",
+    "unknown": ["causal tooth", "diagnosis", "named recipient", "urgency", "treatment decision"]
+  }
+}

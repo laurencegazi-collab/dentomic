@@ -1,0 +1,34 @@
+== 2026-12-11T15:00:03Z account S3 public access block
+PUBLICACCESSBLOCKCONFIGURATION	True	True	True	True
+== log retention 30d on empty legacy groups
+set DentomicApp-AiLogsDB4BA359-7zIBQOrVmVWY
+set DentomicApp-DataLogs55B023FB-nwoeC8uf9aec
+set DentomicApp-PurgeLogsDE24CD99-QMMGDSRhiOgp
+set DentomicApp-TranscribeLogs88936FCF-UUaOc2M225Mq
+== cloudtrail bucket
+created
+{
+    "TransitionDefaultMinimumObjectSize": "all_storage_classes_128K"
+}
+bucket policy set
+== trail
+arn:aws:cloudtrail:eu-west-2:797205944334:trail/dentomic-audit
+True
+== guardduty
+detector 5ad132cf48f1ea99cd4e04d6c2ca851c
+== access analyzer
+arn:aws:access-analyzer:eu-west-2:797205944334:analyzer/dentomic-account
+topic policy updated
+arn:aws:events:eu-west-2:797205944334:rule/dentomic-guardduty-high
+0
+2026-12-11T15:33:55Z publish-version DentomicApp-Ai3EB8BFD6-FZWbfcJIWHBV -> 1 (rollback point)
+2026-12-11T15:33:56Z publish-version DentomicApp-Transcribe1417A260-qBdMuPZRoXM9 -> 1 (rollback point)
+2026-12-11T15:33:57Z publish-version DentomicApp-PurgeA5E825D9-sbPZ3ieQT020 -> 1 (rollback point)
+2026-12-11T15:33:58Z publish-version DentomicApp-Data666C94C7-yMqmdjlSFvl3 -> 1 (rollback point)
+2026-12-11T15:36:26Z cdk deploy DentomicApp (production) from commit 31c783d: Soniox EU recording route, London Sonnet 4.6, pilot features, never-invent boundary, retention 1-30d, alerts kept
+2026-12-11T15:38:03Z verified production Recording policy+grant with fictional sub cccccccc-…cc (no data stored; usage counter TTL 3d)
+2026-12-11T15:40:42Z cdk deploy production (Soniox secret JSON support), commit 6ce4aa4
+2026-12-11T15:40:54Z verified production Recording grant 200 (temporary key minted, not stored)
+2026-12-11T15:40:55Z Amplify duqmtbktdiyx7: security headers + CSP set; frontend deploy of commit 6ce4aa4 (pilot scope, Soniox EU live, 1-30d retention, CSP-safe)
+2026-12-11T15:46:11Z Amplify duqmtbktdiyx7 frontend deploy commit 29ad3ea: recorder now Soniox EU live (chunked S3 upload path withheld)
+2026-12-11T15:53:01Z Amplify duqmtbktdiyx7 frontend deploy commit 5bc8883: self-hosted fonts, CSP without Google Fonts, in-app wording; legal pages unchanged (published 21 Nov versions)

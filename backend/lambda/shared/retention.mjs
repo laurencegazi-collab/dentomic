@@ -11,7 +11,14 @@
 //      labelling itself. Exemption is now decided by where the document lives, and any
 //      document naming a recording expires regardless of what it calls itself.
 export const DAY = 86_400;
-export const MAX_DAYS = 7;
+// Notes, transcripts and letters: the clinician chooses 1, 3, 7 (default), 14 or 30 days.
+// MAX_DAYS is the ceiling the server enforces whatever the client sends. Audio stays at 7 days
+// (S3 lifecycle) whatever the note's period.
+export const MAX_DAYS = 30;
+export const DEFAULT_DAYS = 7;
+export const RETENTION_CHOICES = Object.freeze([1, 3, 7, 14, 30]);
+// Any value outside the allowed choices falls back to the default, never to the ceiling.
+export const clampRetention = (v) => RETENTION_CHOICES.includes(Number(v)) ? Number(v) : DEFAULT_DAYS;
 
 // Collections that are a library by design: the clinician's own templates and the practice
 // SOPs. They hold wording, not consultations, and are not on the seven-day clock.
@@ -61,7 +68,8 @@ export function classify(col, sk, data) {
 }
 
 // The expiry for a document whose clock started at `createdAt` (epoch seconds, server-set).
-export const expiryFrom = (createdAt) => Math.floor(createdAt) + MAX_DAYS * DAY;
+// A record found without an expiry is put on the default period, never the ceiling: when in doubt, keep less.
+export const expiryFrom = (createdAt) => Math.floor(createdAt) + DEFAULT_DAYS * DAY;
 
 // Used by the purge to re-derive the right expiry for a record that already exists, and to
 // spot records that somehow carry an expiry further out than the rule allows.

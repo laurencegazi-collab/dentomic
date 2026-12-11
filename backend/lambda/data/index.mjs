@@ -10,6 +10,7 @@ import {
   queueSupplierCleanup, smSessionKey,
 } from "../shared/audio.mjs";
 import { classify, DAY, MAX_DAYS } from "../shared/retention.mjs";
+import { founderAdmission } from "../shared/founder-admission.mjs";
 
 const COLLECTIONS = new Set(["user", "templates", "sops"]);
 const MAX_BYTES = 350_000;
@@ -74,8 +75,11 @@ export function makeHandler({ db, s3, env = process.env, now = () => Math.floor(
   }
 
   return async function handler(event) {
-    const sub = event.requestContext?.authorizer?.jwt?.claims?.sub;
+    const claims = event.requestContext?.authorizer?.jwt?.claims;
+    const sub = claims?.sub;
     if (!sub) return reply(401, { code: "not_signed_in" });
+    if (env.FOUNDER_TEST_ONLY === "true" && !founderAdmission(claims, env, now() * 1000))
+      return reply(403, { code: "founder_access_required" });
     const col = event.pathParameters?.col;
     if (!COLLECTIONS.has(col)) return reply(404, { code: "unknown_collection" });
     const pk = `${sub}#${col}`;

@@ -56,6 +56,8 @@ export function makeHandler({ s3, env = process.env, getSignedUrl = realGetSigne
   return async function handler(event) {
     const sub = event.requestContext?.authorizer?.jwt?.claims?.sub;
     if (!sub) return reply(401, { code: "not_signed_in" });
+    if (env.FOUNDER_TEST_ONLY === "true")
+      return reply(403, { code: "legacy_transcription_disabled" });
     const route = event.routeKey;
     let body = {};
     try { if (event.body) body = JSON.parse(event.isBase64Encoded ? Buffer.from(event.body, "base64").toString("utf8") : event.body); }

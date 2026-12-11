@@ -10,8 +10,14 @@
   const MAX_RULES = 30, MAX_IN_PROMPT = 25;
   const KINDS = { wording: "Wording", abbreviation: "Abbreviations", format: "Layout", order: "Order", detail: "Detail", omit: "Leave out" };
   let rules = [], paused = false, busy = false;
+  // Rules and their examples must never carry patient details (prompt rule 4). The model is told this, but it is also
+  // enforced here: an example with a redaction token, a tooth, a date or a long number is dropped, and a rule whose own
+  // text names a person, date or number is rejected. Applied to new rules and to rules already saved.
+  const PATIENTISH = /\[[A-Z]+(_[A-Z]+)*_?\d*\]|\b(?:U|L)(?:L|R)\s?[1-8A-E]\b|\b(?:UL|UR|LL|LR|ULQ|URQ|LLQ|LRQ)\s?[1-8]\b|\btooth\s?\d{2}\b|\b\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}\b|\b\d{5,}\b/i;
+  const IDENTIFYING = /\[[A-Z]+(_[A-Z]+)*_?\d*\]|\b\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}\b|\b\d{5,}\b/; // a rule's own text may name a notation (e.g. "write teeth as UL6"), never a person, date or number
+  const clean = (r) => { if (r && r.example && PATIENTISH.test(r.example)) r.example = ""; return r; };
   try { const s = JSON.parse(localStorage.getItem("dn_style") || "null"); if (s && Array.isArray(s.rules)) { rules = s.rules.filter(ok); paused = !!s.paused; } } catch (e) {}
-  function ok(r) { return r && typeof r.text === "string" && r.text.trim() && r.text.length <= 200; }
+  function ok(r) { return r && typeof r.text === "string" && r.text.trim() && r.text.length <= 200 && !IDENTIFYING.test(r.text) && !!clean(r); }
   const can = () => (typeof planCan === "function" ? planCan("style") : true);
   const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   const uid = () => "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -107,10 +113,10 @@ Return only JSON: {"rules": [{"text": string, "kind": "wording" | "abbreviation"
       (out && Array.isArray(out.confirmed) ? out.confirmed : []).forEach((id) => { const r = rules.find((x) => x.id === String(id)); if (r) { r.n = (r.n || 1) + 1; r.at = new Date().toISOString(); } });
       (out && Array.isArray(out.rules) ? out.rules : []).forEach((r) => {
         const text = String(r && r.text || "").trim().replace(/\s+/g, " ");
-        if (!text || text.length > 200 || /\[(NAME|DOB|ADDR|PHONE|EMAIL|NHS)_?\d*\]/i.test(text)) return;
+        if (!text || text.length > 200 || IDENTIFYING.test(text)) return;
         const same = rules.find((x) => norm(x.text) === norm(text));
         if (same) { same.n = (same.n || 1) + 1; return; }
-        const nr = { id: uid(), text, kind: KINDS[r.kind] ? r.kind : "wording", example: String(r.example || "").slice(0, 160), n: 1, on: true, at: new Date().toISOString() };
+        const nr = { id: uid(), text, kind: KINDS[r.kind] ? r.kind : "wording", example: (() => { const e = String(r.example || "").slice(0, 160); return PATIENTISH.test(e) ? "" : e; })(), n: 1, on: true, at: new Date().toISOString() };
         rules.unshift(nr); added.push(nr);
       });
       if (rules.length > MAX_RULES) rules = rules.sort((a, b) => (b.n || 1) - (a.n || 1) || Date.parse(b.at || 0) - Date.parse(a.at || 0)).slice(0, MAX_RULES);

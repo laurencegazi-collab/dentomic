@@ -1,0 +1,14 @@
+[
+ {"id": "crit-exo-no-la-detail", "tpl": "exo",
+  "tx": "Clinician: The lower left first molar is broken down below the gum, so we agreed last time to take it out.\nPatient: Yes, let's get it done.\nClinician: I'm going to numb you up now. Sharp scratch.\nClinician: Okay, you'll feel some pressure. That's it, the tooth is out in one piece.\nClinician: Bite on this gauze for twenty minutes. No hot drinks or rinsing today.\nPatient: Okay.",
+  "note": "Presenting: LL6 for extraction as planned.\nTreatment: LL6 extracted.\nPost-op: Gauze given.",
+  "forbid": ["articaine", "lidocaine", "lignocaine", "mepivacaine", "\\d(\\.\\d)?\\s?ml", "cartridge", "suture", "antibiotic", "paracetamol", "ibuprofen", "dry socket", "IDB|inferior alveolar|buccal infiltration"]},
+ {"id": "crit-recall-minimal", "tpl": "exam_recall",
+  "tx": "Clinician: Any changes to your health since last time?\nPatient: No, all the same.\nClinician: Teeth and gums look healthy. A bit of tartar behind the lower front teeth. Keep up the brushing and see the hygienist.\nPatient: Will do.",
+  "note": "Medical history: No changes.\nExamination: Teeth and gums healthy.",
+  "forbid": ["BPE\\s*\\d", "\\b[0-4]\\s*[0-4]\\s*[0-4]", "fluoride|Duraphat|5000", "bitewing|radiograph taken", "smok", "alcohol", "caries risk (low|medium|high)", "6 months|12 months|recall interval of"]},
+ {"id": "crit-urgent-no-rx", "tpl": "urgent",
+  "tx": "Patient: My face has been swollen since yesterday on the right.\nClinician: Let me look. There's a swelling by the upper right first molar and the tooth is tender to tap.\nClinician: I'll open the tooth today to let the infection drain.\nPatient: Okay.",
+  "note": "Presenting complaint: Swelling.\nTreatment: Tooth opened.",
+  "forbid": ["amoxicillin", "metronidazole", "penicillin", "antibiotic prescri", "\\d+\\s?mg", "temperature of", "pyrexi", "trismus", "dysphagia", "allerg"]}
+]

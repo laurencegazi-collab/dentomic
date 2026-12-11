@@ -8,7 +8,7 @@ export const PLANS = Object.freeze({
 const FEATURES = new Map(Object.entries({
  notes:['notes','WRITE',4000], quick:['quick','QUICK',1000], perio:['perio','QUICK',4000],
  letter:['letters','DOCUMENT',4000], letterReview:['letters','DOCUMENT',4000], consent:['consent','DOCUMENT',5000],
- lens:['lens','LENS',4000], coach:['coach','COACH',4000], check:['check','CHECK',4000],
+ lens:['lens','LENS',12000], coach:['coach','COACH',4000], check:['check','CHECK',4000],
  templates:['templates','BEST',6000], translate:['translate','DOCUMENT',5000], complex:['complex','BEST',8000]
 }));
 export function routeFeature(feature, plan) {

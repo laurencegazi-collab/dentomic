@@ -87,7 +87,7 @@ test('item observations never change the v1.1 score or clear the safety gate', (
   assert.equal(first.total,100);
   assert.equal(after.total,first.total);
   assert.deepEqual(first.scores,after.scores);
-  assert.equal(after.rubric,'lens-documentation-1.3-draft');
+  assert.equal(after.rubric,'lens-documentation-1.4-draft');
   const withheld = validateLens(t,transcript,{mode:'conversation',criteria,safetyConcerns:[
     {kind:'documentation_discrepancy',quote,riskQuote:'The patient reported a serious allergy to that medicine'},
   ],criterionObservations:[{id:'H01',status:'met',quote,reason:'Recorded evidence'}]});

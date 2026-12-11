@@ -86,6 +86,7 @@ test('medical history is graded by how thoroughly it was asked, and unanswered q
     // what the patient volunteers is not what the clinician asked
     ['exam_recall', 'Any changes to your medical history? No, no new tablets and no allergies', 'partial'],
     ['exam_recall', 'Have there been any changes to your medical history?', 'not_observable'],
+    ['exam_recall', 'Do you take any tablets? No, I don\'t. And you\'re not allergic to anything? I\'m not. And you\'re happy coming to the dentist?', 'met'],
   ];
   for (const [id, quote, expected] of samples) {
     const out = result(behaviour);

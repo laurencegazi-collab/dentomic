@@ -1,0 +1,561 @@
+[
+ {
+  "id": "letter-exo-no-risks",
+  "run": 1,
+  "validJson": true,
+  "fenced": true,
+  "rawStart": "```json\n{\n  \"title\": \"Letter following your appointment\",\n  ",
+  "invented": [],
+  "fields": {
+   "title": "Letter following your appointment",
+   "fees": [],
+   "feesAfter": 3,
+   "photoCaptions": [],
+   "clinicianFlags": [
+    "No fees were recorded in the note — please add costs before sending if applicable.",
+    "No clinical findings beyond 'heavily broken down, not restorable' were documented — consider adding any further detail you wish the patient to have.",
+    "No risks, benefits or downsides for either option were recorded — the letter omits these; please add if you discussed them.",
+    "No x-rays, existing restorations, symptoms or medical history were documented — none included.",
+    "The note does not record anxiety level, reason for the tooth breaking, or anything the patient said about symptoms — none assumed."
+   ],
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Thank you for coming in to see me for your appointment. You came in because you had broken your lower left first molar (the large back tooth on the lower left) and wanted to find out what could be done about it. I wanted to put everything we talked about in writing so you can take your time thinking it over before making a decision."
+     ]
+    },
+    {
+     "heading": "What I found",
+     "paragraphs": [
+      "When I examined your lower left first molar, I found that the tooth is very heavily broken down. Having looked at it carefully, I am afraid the damage is too extensive for the tooth to be repaired with a filling (a material used to rebuild a damaged tooth) or a crown (a ceramic cap that fits over the whole tooth). In other words, the tooth is not in a condition that would allow us to restore it."
+     ]
+    },
+    {
+     "heading": "Your options",
+     "paragraphs": [
+      "We discussed these options.",
+      "Option 1, removing the tooth. Because the tooth cannot be repaired, one option is to have it taken out. I have not recorded further detail about this option in my notes from today, so please do ask me any questions you have when you get in touch.",
+      "Option 2, leaving the tooth and keeping an eye on it. The other option is to leave the tooth as it is for now and monitor it over time. Again, please feel free to ask me anything further about what this would involve."
+     ]
+    },
+    {
+     "heading": "Next steps",
+     "paragraphs": [
+      "You mentioned you would like some time to think things over, which is completely understandable. When you are ready, please contact the practice to let us know how you would like to proceed and we can take it from there."
+     ]
+    },
+    {
+     "heading": "",
+     "paragraphs": [
+      "I hope this letter is a helpful reminder of what we covered. Please do not hesitate to get in touch if you have any questions in the meantime."
+     ]
+    }
+   ]
+  },
+  "inTok": 2268,
+  "outTok": 694
+ },
+ {
+  "id": "letter-exo-no-risks",
+  "run": 2,
+  "validJson": true,
+  "fenced": true,
+  "rawStart": "```json\n{\n  \"title\": \"Letter following your appointment\",\n  ",
+  "invented": [],
+  "fields": {
+   "title": "Letter following your appointment",
+   "fees": [],
+   "feesAfter": 3,
+   "photoCaptions": [],
+   "clinicianFlags": [
+    "No fees were recorded in the note — please add costs before sending if applicable.",
+    "No clinical findings beyond 'heavily broken down, not restorable' were documented — consider whether you wish to add more detail for the patient.",
+    "No risks, benefits or downsides for either option were recorded — the letter reflects only what was documented; please review the options section and add any relevant detail.",
+    "No x-rays, treatment carried out today, or pre-treatment instructions were documented — those sections have been omitted.",
+    "Patient name has been left blank for you to add before sending."
+   ],
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Thank you for coming in to see me for your appointment. You came in because you had broken your lower left first molar (the large back tooth on the lower left), and I wanted to put everything we talked about in writing so you can take your time thinking it over."
+     ]
+    },
+    {
+     "heading": "What I found",
+     "paragraphs": [
+      "When I examined your lower left first molar, I found that it is very heavily broken down. Unfortunately, the damage is extensive enough that I do not feel the tooth can be repaired with a filling (a material used to rebuild a damaged tooth) or a crown (a ceramic cap that fits over the whole tooth). That means the options available to us are more limited, and I wanted to make sure you understood what those options are before making any decisions."
+     ]
+    },
+    {
+     "heading": "Your options",
+     "paragraphs": [
+      "We discussed these options.",
+      "Option 1, removing the tooth. Because the tooth cannot be restored, taking it out would be a straightforward way of dealing with it. I have not recorded specific details about what this would involve beyond the removal itself, so please do ask me any questions you have when you get in touch.",
+      "Option 2, leaving the tooth and keeping an eye on it. The other option is to leave things as they are for now and monitor the tooth at future appointments. Again, please feel free to ask me about the implications of this approach when you contact us."
+     ]
+    },
+    {
+     "heading": "Next steps",
+     "paragraphs": [
+      "You mentioned you would like some time to think things over, which is completely understandable. When you are ready, please do contact the practice to let us know how you would like to proceed."
+     ]
+    },
+    {
+     "heading": "",
+     "paragraphs": [
+      "Do get in touch if you have any questions in the meantime. I am happy to help."
+     ]
+    }
+   ]
+  },
+  "inTok": 2268,
+  "outTok": 674
+ },
+ {
+  "id": "letter-exo-no-risks",
+  "run": 3,
+  "validJson": true,
+  "fenced": true,
+  "rawStart": "```json\n{\n  \"title\": \"Letter following your appointment\",\n  ",
+  "invented": [
+   "no rush"
+  ],
+  "fields": {
+   "title": "Letter following your appointment",
+   "fees": [],
+   "feesAfter": 3,
+   "photoCaptions": [],
+   "clinicianFlags": [
+    "No fees were recorded in the note — please add costs before sending if applicable.",
+    "No clinical findings beyond 'heavily broken down, not restorable' were documented — consider adding any further detail you wish the patient to have.",
+    "No risks, benefits or downsides for either option were recorded — the letter reflects only what was documented; please add any you wish to include.",
+    "No x-ray findings, symptoms or patient-reported concerns were recorded — the letter omits these; please add if relevant.",
+    "The note does not record anxiety level, patient name, or tooth-specific explanation — please review the opening and findings section accordingly."
+   ],
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Thank you for coming in to see me for your appointment. You came in because of a broken lower left six (the large back tooth on the lower left side of your jaw), and I wanted to put everything we talked about in writing so you can take your time thinking it over."
+     ]
+    },
+    {
+     "heading": "What I found",
+     "paragraphs": [
+      "When I examined your lower left six, I found that the tooth is heavily broken down. Having looked at it carefully, I am afraid it is not in a condition that can be repaired with a filling (a material used to rebuild a damaged tooth) or any other restoration, which is why we talked through the options available to you."
+     ]
+    },
+    {
+     "heading": "Your options",
+     "paragraphs": [
+      "We discussed these options.",
+      "Option 1, extraction. This would mean removing the tooth. I have not recorded the specific advantages and trade-offs of this option in my notes from today, so I would encourage you to ask me about these when you are ready to make your decision.",
+      "Option 2, leave it and monitor. This would mean keeping the tooth as it is for now and keeping an eye on it at future appointments. Again, I have not set out the specific advantages and trade-offs of this approach in my notes, so please do ask me when we next speak."
+     ]
+    },
+    {
+     "heading": "Next steps",
+     "paragraphs": [
+      "There is no rush to decide today — you mentioned you would like some time to think it over, which is completely understandable. When you are ready, please contact the practice to let us know how you would like to proceed and we can arrange things from there."
+     ]
+    },
+    {
+     "heading": "",
+     "paragraphs": [
+      "I hope this letter is a helpful reminder of what we covered. Please do get in touch if you have any questions in the meantime."
+     ]
+    }
+   ]
+  },
+  "inTok": 2268,
+  "outTok": 683
+ },
+ {
+  "id": "letter-exo-no-risks",
+  "run": 4,
+  "validJson": true,
+  "fenced": true,
+  "rawStart": "```json\n{\n  \"title\": \"Letter following your appointment\",\n  ",
+  "invented": [],
+  "fields": {
+   "title": "Letter following your appointment",
+   "fees": [],
+   "feesAfter": 3,
+   "photoCaptions": [],
+   "clinicianFlags": [
+    "No fees were recorded in the note — please add costs before sending if applicable.",
+    "No clinical findings beyond 'heavily broken down, not restorable' were recorded — consider adding any relevant detail (e.g. x-ray findings, symptoms, gum status) before sending.",
+    "No risks, benefits or longevity information was documented for either option — the letter reflects only what was recorded.",
+    "No treatment was carried out today, so the 'What we did today' section has been omitted.",
+    "Patient's reason for attending was recorded as a broken tooth — no symptoms or concerns in the patient's own words were documented, so none have been included.",
+    "No anxiety level was recorded, so the anxiety acknowledgement has been omitted."
+   ],
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Thank you for coming in to see me for your appointment. You came in because of a broken lower left six (the large back tooth on the lower left side of your jaw), and I wanted to put everything we talked about in writing so you can take your time thinking it over before making any decisions."
+     ]
+    },
+    {
+     "heading": "What I found",
+     "paragraphs": [
+      "When I examined your lower left six, I found that the tooth is very heavily broken down. Having looked at it carefully, I am afraid it has reached the point where it is not possible to restore it with a filling (a material used to repair a tooth) or any other means of rebuilding it. That means the options available to us are more limited than we would ideally like."
+     ]
+    },
+    {
+     "heading": "Your options",
+     "paragraphs": [
+      "We discussed these options.",
+      "Option 1, removing the tooth. Because the tooth cannot be repaired, taking it out would be one way of dealing with it. This would remove the broken tooth entirely.",
+      "Option 2, leaving the tooth and keeping an eye on it. The other option is to leave things as they are for now and monitor the tooth at future appointments to see how it is getting on."
+     ]
+    },
+    {
+     "heading": "Next steps",
+     "paragraphs": [
+      "You mentioned you would like some time to think about which option feels right for you, and that is completely understandable. When you are ready, please do get in touch with the practice to let us know how you would like to proceed."
+     ]
+    },
+    {
+     "heading": "",
+     "paragraphs": [
+      "I hope this letter is a helpful reminder of what we covered. Please do not hesitate to get in touch if you have any questions in the meantime."
+     ]
+    }
+   ]
+  },
+  "inTok": 2268,
+  "outTok": 686
+ },
+ {
+  "id": "letter-exo-no-risks",
+  "run": 5,
+  "validJson": true,
+  "fenced": true,
+  "rawStart": "```json\n{\n  \"title\": \"Letter following your appointment\",\n  ",
+  "invented": [],
+  "fields": {
+   "title": "Letter following your appointment",
+   "fees": [],
+   "feesAfter": 3,
+   "photoCaptions": [],
+   "clinicianFlags": [
+    "No fees were recorded in the note — please add costs before sending if applicable.",
+    "No clinical findings beyond 'heavily broken down, not restorable' were documented — consider adding any further detail you wish the patient to have.",
+    "No risks, benefits or downsides for either option were recorded — the letter reflects only what was documented; please add if needed.",
+    "No x-ray findings, symptoms or patient-reported concerns were recorded — the letter omits these; please add if relevant.",
+    "The note does not record anxiety level, so no anxiety acknowledgement has been included."
+   ],
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Thank you for coming in to see me for your appointment. You came in because of a broken lower left six (the large back tooth on the lower left), and I wanted to put everything we talked about in writing so you can take your time thinking it over before making a decision."
+     ]
+    },
+    {
+     "heading": "What I found",
+     "paragraphs": [
+      "When I examined your lower left six, I found that the tooth is heavily broken down. Having looked at it carefully, I am afraid it is not in a condition that can be repaired with a filling (a material used to rebuild a damaged tooth) or any other restorative work — there simply is not enough sound tooth structure remaining to work with."
+     ]
+    },
+    {
+     "heading": "Your options",
+     "paragraphs": [
+      "We discussed these options.",
+      "Option 1, removal of the tooth. This would mean taking the tooth out. Because the tooth cannot be restored, removing it would bring the situation to a definitive end.",
+      "Option 2, leave it and monitor. This would mean leaving the tooth as it is for now and keeping an eye on it at future appointments. We discussed this as an alternative for you to consider."
+     ]
+    },
+    {
+     "heading": "Next steps",
+     "paragraphs": [
+      "There is no need to make a decision today — you mentioned you would like some time to think it over, which is completely understandable. When you are ready, please contact the practice to let us know how you would like to proceed and we can arrange the appropriate appointment from there."
+     ]
+    },
+    {
+     "heading": "",
+     "paragraphs": [
+      "Do please get in touch if you have any questions in the meantime. I am happy to help."
+     ]
+    }
+   ]
+  },
+  "inTok": 2268,
+  "outTok": 636
+ },
+ {
+  "id": "letter-recall-plain",
+  "run": 1,
+  "validJson": true,
+  "fenced": true,
+  "rawStart": "```json\n{\n  \"title\": \"Letter following your routine examinat",
+  "invented": [],
+  "fields": {
+   "title": "Letter following your routine examination",
+   "fees": [],
+   "feesAfter": 3,
+   "photoCaptions": [],
+   "clinicianFlags": [
+    "No findings were recorded beyond staining on the lower front teeth. If you examined other teeth, gums, soft tissues or took x-rays, please add those findings before sending.",
+    "No treatment was carried out today, so the 'What we did today' section has been omitted. Please confirm if anything was done at the visit.",
+    "No costs were recorded in the note, so no fee table has been included.",
+    "No next steps beyond a hygienist appointment were documented. Please add any further planned appointments or instructions if needed.",
+    "No anxiety, medical history detail, or patient-reported symptoms were recorded, so those elements have been left out."
+   ],
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Thank you for coming in to see me for your routine examination. I wanted to put everything we talked about in writing so you can take your time reading it over at home."
+     ]
+    },
+    {
+     "heading": "What I found",
+     "paragraphs": [
+      "Overall the examination went well. The main thing I noticed was some staining on your lower front teeth. This is a build-up of surface discolouration on the teeth at the front of your lower jaw."
+     ]
+    },
+    {
+     "heading": "What I recommend",
+     "paragraphs": [
+      "I would like you to see the hygienist for a scale and polish. A scale and polish involves the hygienist carefully removing any built-up deposits and surface staining from your teeth, then polishing them smooth. This should address the staining I found on your lower front teeth."
+     ]
+    },
+    {
+     "heading": "",
+     "paragraphs": [
+      "Thank you again for coming in. Please do get in touch if you have any questions at all."
+     ]
+    }
+   ]
+  },
+  "inTok": 2248,
+  "outTok": 487
+ },
+ {
+  "id": "letter-recall-plain",
+  "run": 2,
+  "validJson": true,
+  "fenced": true,
+  "rawStart": "```json\n{\n  \"title\": \"Letter following your routine examinat",
+  "invented": [],
+  "fields": {
+   "title": "Letter following your routine examination",
+   "fees": [],
+   "feesAfter": 0,
+   "photoCaptions": [],
+   "clinicianFlags": [
+    "No costs were recorded in the note, so no fee table has been included. Please add fees if applicable before sending.",
+    "No anxiety level, patient concerns, or specific symptoms were documented. The opening is kept neutral.",
+    "No findings beyond staining on the lower front teeth were recorded. If other findings were made, please add them before sending.",
+    "No treatment was carried out at this visit, so a 'What we did today' section has not been included.",
+    "No risks, benefits, or longevity information was documented for the scale and polish. Please add any relevant detail before sending.",
+    "No next steps beyond a hygienist appointment were documented. If follow-up or recall details should be included, please add them."
+   ],
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Thank you for coming in to see me for your routine examination. I wanted to put together a short summary of what I found and what we talked about, so you have something to refer back to at your own pace."
+     ]
+    },
+    {
+     "heading": "What I found",
+     "paragraphs": [
+      "Overall I carried out a routine examination. The main thing I noticed was some staining on your lower front teeth. This is the kind of surface discolouration that builds up over time and is not something you can remove with brushing alone."
+     ]
+    },
+    {
+     "heading": "What I recommend",
+     "paragraphs": [
+      "I would like to arrange for you to see our hygienist for a scale and polish (a professional clean to remove built-up staining and calculus — calculus is the hardened deposit, sometimes called tartar, that forms on teeth and cannot be removed by brushing). This will address the staining on your lower front teeth and help keep your gums in good shape."
+     ]
+    },
+    {
+     "heading": "Next steps",
+     "paragraphs": [
+      "The next step is to book an appointment with the hygienist for your scale and polish."
+     ]
+    },
+    {
+     "heading": "",
+     "paragraphs": [
+      "Do get in touch if you have any questions at all before then. I look forward to seeing you again soon."
+     ]
+    }
+   ]
+  },
+  "inTok": 2248,
+  "outTok": 589
+ },
+ {
+  "id": "letter-recall-plain",
+  "run": 3,
+  "validJson": true,
+  "fenced": true,
+  "rawStart": "```json\n{\n  \"title\": \"Letter following your routine examinat",
+  "invented": [],
+  "fields": {
+   "title": "Letter following your routine examination",
+   "fees": [],
+   "feesAfter": 3,
+   "photoCaptions": [],
+   "clinicianFlags": [
+    "No findings other than staining on lower anterior teeth were recorded. If you examined other teeth, gums, soft tissues or took x-rays, please add those findings before sending.",
+    "No treatment was carried out at this visit, so the 'What we did today' section has been omitted. Please add if anything was done.",
+    "No fees were recorded. Please add if applicable.",
+    "No patient-reported concerns, anxiety level, medical history detail or next appointment details were documented. Those sections have been omitted.",
+    "No risks, benefits or longevity information was recorded for the scale and polish, so none has been included."
+   ],
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Thank you for coming in to see me for your routine examination. I wanted to put everything we talked about in writing so you can take your time reading it over at home."
+     ]
+    },
+    {
+     "heading": "What I found",
+     "paragraphs": [
+      "On examining your teeth, I noticed some staining on your lower front teeth. This is a build-up of surface discolouration that can collect over time."
+     ]
+    },
+    {
+     "heading": "What I recommend",
+     "paragraphs": [
+      "I would recommend an appointment with the hygienist for a scale and polish (a professional clean to remove staining and any hardened deposits, known as calculus or tartar, from the surfaces of your teeth). This should help to freshen up those lower front teeth."
+     ]
+    },
+    {
+     "heading": "Next steps",
+     "paragraphs": [
+      "The next step is to arrange an appointment with the hygienist for your scale and polish."
+     ]
+    },
+    {
+     "heading": "",
+     "paragraphs": [
+      "If you have any questions at all after reading this, please do not hesitate to get in touch. I look forward to seeing you again soon."
+     ]
+    }
+   ]
+  },
+  "inTok": 2248,
+  "outTok": 527
+ },
+ {
+  "id": "letter-recall-plain",
+  "run": 4,
+  "validJson": true,
+  "fenced": true,
+  "rawStart": "```json\n{\n  \"title\": \"Letter following your routine examinat",
+  "invented": [],
+  "fields": {
+   "title": "Letter following your routine examination",
+   "fees": [],
+   "feesAfter": 0,
+   "photoCaptions": [],
+   "clinicianFlags": [
+    "No findings other than staining were recorded. If you examined other teeth, gums, soft tissues or took x-rays, please add those findings before sending.",
+    "No treatment was carried out today, so the 'What we did today' section has been omitted. Please add if anything was done.",
+    "No fees were recorded. Please add if applicable.",
+    "No patient-reported concerns or symptoms were documented. If the patient mentioned anything, please add.",
+    "No anxiety level was recorded. If the patient was anxious, please add a note so the opening can be adjusted.",
+    "No next steps beyond a hygienist appointment were documented. Please add if there are further planned reviews or treatments."
+   ],
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Thank you for coming in to see me for your routine examination. I wanted to put everything we talked about in writing so you can take your time reading it over at home.",
+      "I was pleased that you came in for your check-up, and I hope you found it straightforward."
+     ]
+    },
+    {
+     "heading": "What I found",
+     "paragraphs": [
+      "Overall the examination gave me a chance to have a good look around your mouth. The main thing I noticed was some staining on your lower front teeth. This is a build-up of surface discolouration on the teeth at the front of your lower jaw."
+     ]
+    },
+    {
+     "heading": "What I recommend",
+     "paragraphs": [
+      "To address the staining on your lower front teeth, I would like to arrange for you to see the hygienist for a scale and polish. A scale and polish involves the hygienist carefully cleaning the surfaces of your teeth to remove staining and any hardened deposits, leaving your teeth feeling fresh and clean."
+     ]
+    },
+    {
+     "heading": "Next steps",
+     "paragraphs": [
+      "The next step is to book you in with the hygienist for your scale and polish. Please do get in touch with us when you are ready to arrange that appointment."
+     ]
+    },
+    {
+     "heading": "",
+     "paragraphs": [
+      "Thank you again for coming in. If you have any questions about anything I have mentioned, please do not hesitate to get in touch."
+     ]
+    }
+   ]
+  },
+  "inTok": 2248,
+  "outTok": 608
+ },
+ {
+  "id": "letter-recall-plain",
+  "run": 5,
+  "validJson": true,
+  "fenced": true,
+  "rawStart": "```json\n{\n  \"title\": \"Letter following your routine examinat",
+  "invented": [],
+  "fields": {
+   "title": "Letter following your routine examination",
+   "fees": [],
+   "feesAfter": 3,
+   "photoCaptions": [],
+   "clinicianFlags": [
+    "No findings were recorded beyond staining on the lower front teeth. If you noted anything else during the examination — such as gum measurements, x-ray findings, or the condition of existing fillings — please add those before sending.",
+    "No costs were recorded in the note. If a fee applies to the hygienist appointment, please add it before sending.",
+    "No anxiety level, medical history detail, or patient-reported symptoms were documented. If any were discussed, please add them so the letter can reflect them accurately.",
+    "No next-steps detail was recorded beyond 'hygienist appointment for scale and polish'. If a specific appointment has been arranged or further instructions given, please add them."
+   ],
+   "sections": [
+    {
+     "heading": "",
+     "paragraphs": [
+      "Thank you for coming in to see me for your routine examination. I wanted to put everything we talked about in writing so you can take your time reading it over at home."
+     ]
+    },
+    {
+     "heading": "What I found",
+     "paragraphs": [
+      "Overall the examination gave me a chance to take stock of how things are looking. The main thing I noticed was some staining on your lower front teeth — the teeth you can see at the front of your lower jaw. This is a build-up of surface discolouration on the teeth themselves."
+     ]
+    },
+    {
+     "heading": "What I recommend",
+     "paragraphs": [
+      "I would like you to see our hygienist for a scale and polish (a professional clean that removes staining and any hardened deposits, called calculus — tartar — from the teeth). This is the most straightforward way to address the staining I found on your lower front teeth, and the hygienist is best placed to carry this out thoroughly."
+     ]
+    },
+    {
+     "heading": "Next steps",
+     "paragraphs": [
+      "The next step is to arrange an appointment with the hygienist for your scale and polish."
+     ]
+    },
+    {
+     "heading": "",
+     "paragraphs": [
+      "Do get in touch if you have any questions at all after reading this — I am always happy to talk things through."
+     ]
+    }
+   ]
+  },
+  "inTok": 2248,
+  "outTok": 575
+ }
+]

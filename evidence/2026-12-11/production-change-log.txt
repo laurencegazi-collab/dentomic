@@ -34,3 +34,12 @@ arn:aws:events:eu-west-2:797205944334:rule/dentomic-guardduty-high
 2026-12-11T15:53:01Z Amplify duqmtbktdiyx7 frontend deploy commit 5bc8883: self-hosted fonts, CSP without Google Fonts, in-app wording; legal pages unchanged (published 21 Nov versions)
 2026-12-11T16:07:38Z ClaudeOperatorProduction: NoReadingLogContents deny added by founder (4-block-log-reading.sh)
 2026-12-11T16:08:10Z Amplify duqmtbktdiyx7: published 11 Dec legal pages at founder's request before lawyer/DPO sign-off, commit 78692f9
+2026-12-11T16:08:54Z Amplify duqmtbktdiyx7: sub-processors page without Speechmatics standby entry, commit fa11dd1
+2026-12-11T19:45:04Z publish-version DentomicApp-Ai3EB8BFD6-FZWbfcJIWHBV -> 2 (rollback point before all features)
+2026-12-11T19:45:05Z publish-version DentomicApp-Transcribe1417A260-qBdMuPZRoXM9 -> 2 (rollback point before all features)
+2026-12-11T19:45:07Z publish-version DentomicApp-PurgeA5E825D9-sbPZ3ieQT020 -> 2 (rollback point before all features)
+2026-12-11T19:45:08Z publish-version DentomicApp-Recording2AAEC332-v8dFShbvizUM -> 1 (rollback point before all features)
+2026-12-11T19:45:09Z publish-version DentomicApp-Data666C94C7-yMqmdjlSFvl3 -> 2 (rollback point before all features)
+2026-12-11T19:45:39Z cdk deploy production: all features on (PILOT_FEATURES empty), commit 4253244
+2026-12-11T19:46:21Z Amplify duqmtbktdiyx7 frontend: all features visible, Soniox live words to perio, commit 4253244
+2026-12-11T19:49:33Z Amplify duqmtbktdiyx7: legal pages updated for all features, commit a42a307

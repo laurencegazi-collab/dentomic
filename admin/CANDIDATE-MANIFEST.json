@@ -1,0 +1,26 @@
+{
+  "state": "local governance review, fictional services",
+  "clinical_pair": "Dentomic-Combined-2026-12-05-integration-02.zip",
+  "clinical_pair_sha256": "e47db7be1e55cd82d8ae1e411e724ad062c08b1d1b153e0cbd00cf8e20c547e4",
+  "files": {
+    "fixtures.mjs": "79a917cd901a7e237f7e75251f65eb4b38899e4841a6b38c72eddf82bd187dff",
+    "gateway.mjs": "b7aefd311ae2f36eb2ec0d5cb86d709ee2893f98b8ef5ea4eb7e4ae975343ff1",
+    "local-repository.mjs": "f28312eb2f0c2fb55c1a55e299669759ed420ec0c8ad46f1c9ec8251a3f430f8",
+    "operations.mjs": "a3a5e71f7d21bec671d61d63d55667b824d5a8d74dae830d69fabeb605d853f3",
+    "preview.mjs": "8f21bc3b370113fbfcb47b24ba2b97b0607e570ebdf35398c441d688ba6b1249",
+    "README.md": "fdeae0380f964205379d5eb5654fc4ddaecc3c698c674e2861c9ec7cf4064987",
+    "service.mjs": "cc8e2c9502732612c68f2620c959c49b2fc8c8fb0fc98f625d58fcae09d9972b",
+    "public/app.js": "19e4313ec14860aa6da17fd6bf1bc4b1f87fb68e4bf34901553ece5a3509c06b",
+    "public/brand.css": "d3b96f66dc03bce90edaf00dbc16cc5c95fce733d8038788995823ae0f320750",
+    "public/index.html": "6342361718845d2a064e9ac09cfa28c838c3a1f6cb25fc5d31c87fee0d1f0b4b",
+    "public/style.css": "2e1c1387011cb493cd518ede330d9e20d1bffa779ddc93283c16bf69e0e727e2"
+  },
+  "tests": {
+    "workspace_python": 83,
+    "workspace_node": 74,
+    "admin_browser_widths": [
+      1280,
+      390
+    ]
+  }
+}

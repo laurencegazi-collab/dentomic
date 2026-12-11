@@ -1,0 +1,24 @@
+{
+  "app": "node bin/app.js",
+  "context": {
+    "domainName": "dentomic.co.uk",
+    "fromEmail": "no-reply@dentomic.co.uk",
+    "authDomainPrefix": "dentomic-auth",
+    "appOrigins": [
+      "https://app.dentomic.co.uk",
+      "https://www.dentomic.co.uk",
+      "http://localhost:5173"
+    ],
+    "modelWrite": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+    "modelCheck": "eu.anthropic.claude-sonnet-4-6",
+    "modelBest": "eu.anthropic.claude-sonnet-4-6",
+    "speechmaticsModel": "melia-1",
+    "speechmaticsLanguage": "multi",
+    "allowSignUp": false,
+    "ownerEmail": "redacted-contact@example.invalid",
+    "modelQuick": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+    "modelDocument": "eu.anthropic.claude-sonnet-4-6",
+    "modelLens": "eu.anthropic.claude-sonnet-4-6",
+    "modelCoach": "eu.anthropic.claude-sonnet-4-6"
+  }
+}

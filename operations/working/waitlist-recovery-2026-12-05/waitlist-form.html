@@ -1,0 +1,16 @@
+<form id="waitlist" class="signup" data-dentomic-waitlist>
+  <label for="dentomic-waitlist-email">Email address</label>
+  <input id="dentomic-waitlist-email" name="email" type="email" inputmode="email"
+         autocomplete="email" maxlength="254" required
+         aria-describedby="dentomic-waitlist-privacy dentomic-waitlist-status">
+  <button class="btn btn-primary" type="submit" disabled>Join the waiting list</button>
+  <p id="dentomic-waitlist-privacy">
+    We use your email address to manage the waiting list and contact you about Dentomic’s launch.
+    Please do not include patient information. Read our
+    <a href="https://app.dentomic.co.uk/privacy.html">privacy notice</a>.
+    To leave the list, contact <a href="mailto:hello@dentomic.co.uk">hello@dentomic.co.uk</a>.
+  </p>
+  <p id="dentomic-waitlist-status" class="signup-note" role="status" aria-live="polite" data-waitlist-status></p>
+  <noscript><p>To join the waiting list, contact <a href="mailto:hello@dentomic.co.uk">hello@dentomic.co.uk</a>.</p></noscript>
+</form>
+<script type="module" src="js/waitlist.mjs"></script>

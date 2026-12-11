@@ -1,0 +1,34 @@
+/* Source: Integration 02 clinical frontend :root tokens. Fonts resolve locally in the preview. */
+:root {
+  /* Layout: left = what happened in the surgery; right = outputs (record, letter, criteria). Summary chips before detail. */
+  /* Dentomic light metallic: a single light theme, by choice, for long clinic days. Pale brushed-steel blues frame the page;
+     the notes area is plain white; chrome-blue is kept for the main actions. Teal carries "if done"/info. */
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --ink: #092032;
+  --muted: #5b6b7a;
+  --line: #d3dde9;
+  --accent: #2391d1;
+  --accent-soft: #e6f1f9;
+  --brand-deep: #092032;
+  --warn: #8f5300;
+  --warn-soft: #fff3dc;
+  --ok: #1a6340;
+  --ok-soft: #e3f3ea;
+  --info: #0a6578;
+  --info-soft: #e0f2f6;
+  --field: #fdfaf7;
+  --page: linear-gradient(170deg, #f1f5fa 0%, #e6edf6 45%, #f3f6fa 70%, #e9eff7 100%);
+  --brush: repeating-linear-gradient(90deg, rgba(255,255,255,.35) 0 1px, rgba(255,255,255,0) 1px 4px);
+  --panel: linear-gradient(180deg, #ffffff 0%, #faf6f1 100%);
+  --panel-edge: 0 1px 0 #ffffff inset, 0 6px 20px -12px rgba(9,32,50,.22), 0 1px 3px rgba(9,32,50,.08);
+  --chrome: linear-gradient(180deg, #ffffff 0%, #f1f5fa 50%, #e6edf6 51%, #eff3f9 100%);
+  --chrome-blue: linear-gradient(180deg, #6aa7f2 0%, #3a80e0 48%, #2068cf 52%, #2b72d6 100%);
+  --chrome-blue-hover: linear-gradient(180deg, #7db3f5 0%, #4a8ce6 48%, #2a73d8 52%, #3479db 100%);
+  --band: linear-gradient(115deg, #e7f0fb 0%, #cfe0f5 28%, #fbf7f2 50%, #c7dbf3 72%, #e4edf9 100%);
+  --sheen: linear-gradient(180deg, rgba(255,255,255,.75) 0%, rgba(255,255,255,0) 55%);
+  --font-display: "Manrope", "IBM Plex Sans", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}

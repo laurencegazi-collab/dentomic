@@ -1,0 +1,15 @@
+/* Font trial: Atkinson Hyperlegible Next (Braille Institute), one family for headings and text.
+   Replaces the Newsreader serif headings and Instrument Sans body. The wordmark and "your dental PA" keep their own lettering. */
+html:root, html[data-theme="dark"], html[data-theme="light"] {
+  --font-serif: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+body { font-family: var(--font-body); }
+
+/* Headings were set light for a serif; a sans needs a little more weight and tighter spacing */
+.lp-h { font-weight: 600 !important; letter-spacing: -0.025em !important; }
+.lp h3 { font-weight: 600 !important; letter-spacing: -0.02em !important; }
+.lp-feat b, .lp-steps b { font-weight: 600; }
+.home-welcome, .pp-title h2, .note-head h2, .panel h2, .tw-head h2, .cp-head h2, .trhead h3, .cp-plan h4, .cp-dh h3 { font-weight: 600; letter-spacing: -0.015em; }
+.lp-band, .cp-kpi .v, .rp-stats b { font-weight: 600; letter-spacing: -0.01em; }

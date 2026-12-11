@@ -1,0 +1,8 @@
+node_modules/
+cdk.out/
+outputs.json
+.env
+.env.*
+*.pem
+__pycache__/
+.DS_Store

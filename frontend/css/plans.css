@@ -1,0 +1,93 @@
+/* ===== Plans (js/plans.js) ===== */
+.plan-locked { position: relative; opacity: .62; }
+.plan-locked:hover { opacity: .8; }
+.plan-locked::after {
+  content: attr(data-plan-need); display: inline-block; margin-left: 6px; vertical-align: 1px;
+  font: 600 9.5px/1 var(--font-body); letter-spacing: .05em; text-transform: uppercase;
+  padding: 3px 6px; border-radius: 999px; background: var(--lilac); color: var(--lilac-ink); border: 1px solid #d9cff3;
+}
+label.drop.plan-locked { cursor: not-allowed; }
+label.drop.plan-locked::after { position: absolute; top: 8px; right: 8px; margin: 0; }
+.plan-dim { opacity: .55; }
+
+.pl-dlg { width: min(440px, 100%); }
+.pl-dlg h3 { font: 600 19px/1.3 var(--font-display); color: var(--brand-deep); margin: 0; }
+
+.acplans { display: grid; gap: 12px; }
+.ap-usage { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; font-size: 14px; padding: 10px 14px; border-radius: 12px; background: var(--sage); color: var(--ink); }
+.ap-usage .hint { flex-basis: 100%; }
+.ap-test { font-size: 13px; padding: 10px 14px; border-radius: 12px; background: var(--peach); color: var(--peach-ink); border: 1px solid var(--peach-line); }
+.ap-test .btn.link { margin-left: 4px; }
+.ap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.ap-card { display: grid; align-content: start; gap: 6px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.ap-card.pop { border-color: #cfd0f2; }
+.ap-card.on { border: 2px solid var(--accent); padding: 13px; background: var(--accent-soft); }
+.ap-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.ap-name { font: 700 15px/1.2 var(--font-brand); color: var(--brand-deep); }
+.ap-cur, .ap-tag { white-space: nowrap; font: 600 10px/1 var(--font-body); letter-spacing: .05em; text-transform: uppercase; padding: 4px 7px; border-radius: 999px; }
+.ap-cur { background: var(--accent); color: #fff; }
+.ap-tag { background: var(--powder); color: var(--powder-ink); }
+.ap-price { font: 600 22px/1.1 var(--font-display); color: var(--brand-deep); }
+.ap-price span { font: 400 12px var(--font-body); color: var(--muted); margin-left: 3px; }
+.ap-blurb { font-size: 13px; color: var(--muted); }
+.ap-card ul { margin: 2px 0 4px; padding-left: 17px; font-size: 13px; display: grid; gap: 3px; }
+.ap-card .btn { justify-self: start; }
+#accountOverlay, #planOverlay, #signupOverlay { z-index: 65; }
+#accountOverlay .dlg { width: min(940px, 100%) !important; }
+@media (min-width: 900px) { .ap-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } .ap-card { padding: 12px; } .ap-card.on { padding: 11px; } .ap-card ul { font-size: 12.5px; } }
+
+/* ===== Registration (js/signup.js) ===== */
+.su-dlg { width: min(640px, 100%); }
+.su-head { display: grid; gap: 4px; }
+.su-head h3 { font: 600 21px/1.3 var(--font-display); color: var(--brand-deep); margin: 0; }
+.su-steps { display: flex; gap: 6px; margin: 2px 0 0; padding: 0; list-style: none; }
+.su-steps li { flex: 1; height: 4px; border-radius: 4px; background: var(--line); }
+.su-steps li.done { background: var(--accent); }
+.su-body { display: grid; gap: 12px; }
+.su-body label { display: grid; gap: 4px; font-size: 14px; color: var(--ink); }
+.su-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 560px) { .su-two { grid-template-columns: 1fr; } }
+.su-code { font: 600 24px/1 var(--font-brand); letter-spacing: .4em; text-align: center; padding: 12px; }
+.su-note { font-size: 13px; padding: 10px 14px; border-radius: 12px; background: var(--powder); color: var(--powder-ink); border: 1px solid var(--powder-line); }
+.su-note b { letter-spacing: .12em; }
+.su-ok { font-size: 13px; color: var(--sage-ink); }
+.su-plans { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.su-plan { display: grid; gap: 3px; align-content: start; text-align: left; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; cursor: pointer; font: inherit; color: var(--ink); }
+.su-plan[aria-pressed="true"] { border: 2px solid var(--accent); padding: 11px; background: var(--accent-soft); }
+.su-plan b { font: 700 14px var(--font-brand); color: var(--brand-deep); }
+.su-plan .p { font: 600 17px var(--font-display); }
+.su-plan .d { font-size: 12px; color: var(--muted); }
+.su-lh { font-size: 12.5px; color: var(--muted); padding: 10px 12px; border: 1px dashed var(--line-strong); border-radius: 10px; white-space: pre-line; }
+.pr-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* Plan sections, billing switch and group pricing */
+.ap-sec { display: grid; gap: 8px; }
+.ap-sec h4 { margin: 4px 0 0; font: 600 13px var(--font-body); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.ap-bill { justify-self: start; }
+.ap-bill button[aria-pressed="true"] { background: #fff; color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(9,32,50,.08); }
+.ap-save { display: block; font: 600 11px var(--font-body); color: #1d6b3a; font-style: normal; margin-top: 2px; }
+.ap-card.pop { border: 2px solid #9ec5f4; padding: 13px; }
+.ap-card.pop.on { border-color: var(--accent); }
+.ap-group .ap-gbody { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: #fdfaf7; font-size: 13.5px; line-height: 1.5; }
+.ap-group ul { margin: 6px 0 0; padding-left: 18px; }
+.su-plan .y { display: block; font-size: 11.5px; color: #1d6b3a; }
+.su-plan.pop { border-color: #9ec5f4; }
+.su-pop { font: 600 10px/1 var(--font-body); text-transform: uppercase; letter-spacing: .05em; background: var(--powder, #e3eefb); color: var(--powder-ink, #1c5cab); border-radius: 999px; padding: 3px 6px; vertical-align: 2px; }
+.ap-card { min-width: 0; overflow: visible; }
+.ap-top { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; justify-content: space-between; }
+.ap-card ul, .ap-blurb { overflow-wrap: anywhere; }
+@media (min-width: 900px) { .ap-sec .ap-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Free plan: the recording-hours meter and the Premium tastes (25 Nov 2026) */
+.ap-bar { flex-basis: 100%; height: 6px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 12%, transparent); overflow: hidden; }
+.ap-bar span { display: block; height: 100%; border-radius: 999px; background: var(--brand, #6f9fd8); transition: width .3s ease; }
+.ap-taste { flex-basis: 100%; font-size: 13px; line-height: 1.5; padding: 10px 12px; margin-top: 2px; border-radius: 12px; background: var(--powder, #e3eefb); color: var(--powder-ink, #1c5cab); display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.ap-taste b { font-weight: 600; }
+.ap-taste .btn { margin-left: auto; }
+/* Three dentist plans now that Essential has gone */
+@media (min-width: 900px) { .ap-sec .ap-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Accepting the terms and the fair use policy, on the last step of sign-up */
+.su-agree { display: flex; gap: 9px; align-items: flex-start; margin-top: 14px; font-size: 13.5px; line-height: 1.5; }
+.su-agree input { margin-top: 2px; flex: none; }
+.su-agree a { color: inherit; text-decoration: underline; }

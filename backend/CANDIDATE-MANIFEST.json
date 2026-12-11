@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-05",
+  "revision": "integration-01",
+  "baseline": "2026-12-05 matched review inputs",
+  "state": "Local review only",
+  "deployed_correspondence": "Unverified",
+  "source_ids": [
+    "INTAKE-2026-12-04-02",
+    "LOCAL-EXEC-06",
+    "LOCAL-C05-STAGING-01"
+  ],
+  "frontend_missing_local_refs": [],
+  "backend_missing_entrypoints": [],
+  "limitations": [
+    "Integrated browser/provider tests and clinical approvals outstanding",
+    "Use isolated fictional data only; no release or deploy flags approved",
+    "Do not send files externally or invoke historical npm deploy commands"
+  ],
+  "verification": {
+    "scope": "Offline synthetic; candidate browser assets plus current overlay",
+    "python_passed": 81,
+    "frontend_passed": 64,
+    "backend_passed": 60,
+    "browser_widths": [
+      1280,
+      390
+    ]
+  },
+  "changes": [
+    "Context-weighted Lens with safety evidence and clinician review",
+    "Session-linked proactive consent and referrals, stale-draft guards and branded PDF workflows",
+    "Public marketing waiting-list integration using the original backend",
+    "Multiple practice profiles and optional registration details"
+  ],
+  "deployment": "Use the existing release gate and deployment correspondence procedure. Validate the exact candidate and separate staging approval first.",
+  "rollback": "Retain the last verified matching frontend and backend receipts. Restore the approved pair only under the existing operator rollback gate.",
+  "compatibility": "Restore dependencies from the pinned lockfile after review; pair frontend and backend using this receipt",
+  "files": {
+    "bin/app.js": "d7a30f1b7e16accf6d822e2958161924a1ed2ad5fd9c1ed75b5f73200ffd098b",
+    "cdk.json": "9878571a25065f83c8697bbb526dd48dffc4da38925de3b97c5f9f0f7d2dcfc6",
+    "lambda/ai/index.mjs": "37562e79413f8bc22ae6784c2a964ba9185905cd36bb07644e8dfacc10158955",
+    "lambda/data/index.mjs": "90f2e8bc8c2dede5f975784bdcaf5cd81cf75af187ada9d7d5dcda380546de80",
+    "lambda/purge/index.mjs": "768eeb063e9cb4d69caa38226bf96a28e75d4f945bdb9d1a5a46477f6e38c3ce",
+    "lambda/purge/ownership-candidate.mjs": "62afd0ea1bb0c3b2ebddd5ff414a0150304db21242180a716f4ddccdbf4180c8",
+    "lambda/shared/ai-policy.mjs": "62e7cfd0cd91b5a54a44f66c97ac3a37c4c21ee7cb7e37004c55347ff18bda6d",
+    "lambda/shared/ai-stream.mjs": "39fa86013209b5e7c69fb21c2f9d32ac61be263e5c8ee78c28b3926541dddf3f",
+    "lambda/shared/audio.mjs": "e97e51c514ef7bd17f916e311869f5eb8169d0c7a35e385f476620f6e47b61fe",
+    "lambda/shared/dental-vocabulary.mjs": "2ad38d2a376a88bbb5238ebfbdbbc1091f961036b655123c51a9d93730c43394",
+    "lambda/shared/retention.mjs": "1c30673e67a84612b9ac135055ecd3513baf2beea24ec186c00a8c2fc5ed81e4",
+    "lambda/shared/speechmatics.mjs": "2a61d1855e16650062bf43572350a98b796acd7d87e76fb5795dae7bb5a85f89",
+    "lambda/shared/tier.mjs": "8c15c956fe91a25fa59c91921a883f00210c46d07dd9a56c69160b69b36804cb",
+    "lambda/shared/transcript.mjs": "5c2d444f0b2e8e0cf397758744db3b81c7138d2d76bf8e90407fdf17772b9393",
+    "lambda/transcribe/index.mjs": "7eac282a0d6f74cf546ddd443c7abda755c5378f268783c8012be966ed02b159",
+    "lib/app-stack.js": "7bc79abf1b441593aac64333b74066c7d1310ba1c91e4a6dff15804ce4837256",
+    "lib/email-stack.js": "0cb40325826dab5d7d922798999da53fb823e86dfbab302b083beb791d981e78",
+    "package-lock.json": "9ac090d49b6bafac714ab5f2c7a1ee8375f1e511c7b9623327ac470ac1faa717",
+    "package.json": "d6c498b5e715b259c17fc6d5b626a7224389b3eec7bd46910e1d6a2779f266f7",
+    "scripts/make-config.js": "54fb4d6d5bad0659acc3b087ca580e709b93a3f06650569673f39d62569f0d51",
+    "tests/ai-policy.test.mjs": "f06ee43d0fc40476809b1ea7169578dc34e4401ae63595cb662b6b01a20cfa44",
+    "tests/ai-stream.test.mjs": "c3d484792c7c82b0bea672ea1736a2f824db9dc5669478ea6e0a1e4bf66ac478",
+    "tests/audio.test.mjs": "47379b13d9cab19567d5597d94e389b00f647b74ad68c1f98b75a2e178a5cecb",
+    "tests/delete-paths.test.mjs": "732a42db6993ae6d32c321ab13a154146f60ca41f001d664ebabea00b285e852",
+    "tests/diagnostic-privacy.test.mjs": "78155fc07026f1f1e9e2f8ce06aa60678b24b7d51e1ac29a9067d040d518d570",
+    "tests/final-hardening.test.mjs": "b7ce5e48718ffa70677249edd294e5469b854fd68b1923797ded42e91d36c477",
+    "tests/helpers.mjs": "87101cb8b711fbc92cc482bd25f3fdf0dfcdc9ed17cd5e2963af3a554203340f",
+    "tests/offline-network-guard.mjs": "c7eb75e165eb68df81aa2748199bdb9ea72fc20b7bc7c5e16427d74992db188c",
+    "tests/purge-ownership.test.mjs": "844911320fc70350f1815598bac9af399ca82a00d380abc8a6f8160c262468f3",
+    "tests/purge.test.mjs": "5cfda1cfff5f6a9cdd3dd189360effd63ef148bfcc50b79d3f25394341623fc1",
+    "tests/retention.test.mjs": "0e25e7cedbd9d41bf971f81cad658642a1757707dde6cbd70541cb59e8bbecd6",
+    "tests/transcript.test.mjs": "8ae4b667b52f341bd0eac49aa009607e169c494bead615dc25ffd7befa6c51a3"
+  }
+}

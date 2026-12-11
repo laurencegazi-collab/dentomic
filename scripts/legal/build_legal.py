@@ -33,12 +33,13 @@ privacy = page("privacy.html", "Privacy policy", "Privacy policy for dentomic, b
     ["Plan and billing", "Plan, billing period, invoices, VAT details. Card details are held by our payment provider, never by us", "You and our payment provider"],
     ["Your settings and content", "Letterhead, logo, example letters you upload, style preferences, your own templates, note retention setting", "You"],
     ["Usage", "Number of notes, letters and recording sessions, so plan limits can be applied", "Generated as you use dentomic"],
+    ["Consultation feedback", "Scores and short themes from Rate my consultation, so you can see how you are doing over time. Private to you; no transcript is kept with them", "Generated when you ask for feedback"],
     ["Messages", "Emails and support requests", "You"],
 ])}
 <p>During the private pilot, accounts are set up by us; there is no public sign-up. If you only visit our website, we don't run analytics or advertising trackers. Our servers keep short technical logs (such as IP address and pages requested) to keep the site secure and working.</p>
 
 <h2 id="patients">4. Patient information we process for you</h2>
-<p>When you record or dictate a consultation, dentomic turns speech into a transcript and drafts a clinical note and, if you ask, a patient letter. During the pilot, other features (such as consent forms, periodontal charting and consultation feedback) are switched off. This information usually includes health information, which is special category data.</p>
+<p>When you record or dictate a consultation, dentomic turns speech into a transcript and drafts a clinical note. If you ask, it also drafts patient letters and consent forms, charts periodontal readings by voice, checks the note against record-keeping guidance and gives you feedback on the consultation. This information usually includes health information, which is special category data.</p>
 <ul>
   <li><b>No patient details fields.</b> dentomic doesn't ask for patient names, dates of birth or contact details. Please avoid adding identifiers that aren't needed.</li>
   <li><b>Audio:</b> your browser streams the consultation audio directly to our transcription supplier's EU service, which returns the words as you speak and keeps no audio or transcript. dentomic does not store the audio. Only the text transcript is saved, with your note.</li>
@@ -81,6 +82,7 @@ privacy = page("privacy.html", "Privacy policy", "Privacy policy for dentomic, b
     ["AI drafting requests", "Not kept: Amazon Bedrock is set to zero data retention and request logging is off"],
     ["Photos", "Not saved"],
     ["Account, profile, templates and settings", "While your account is open, then deleted within 90 days of it closing"],
+    ["Consultation feedback scores and themes", "While your account is open, or until you delete them, then deleted within 90 days of it closing"],
     ["Operational logs (no patient content)", "30 days"],
     ["Security and audit logs, such as sign-in, access and deletion records (no patient content)", "12 months"],
     ["Waiting list emails", "Until we invite you or you ask us to remove you"],
@@ -169,7 +171,7 @@ patient = page("patient-notice.html", "Patient recording notice", "Information f
     "For practices: wording to display or adapt, and a short script to use before recording.",
 ], f"""
 <h2 id="patients">1. For patients</h2>
-<p>Your dental practice uses dentomic, a digital tool, to help prepare its records of your appointment. With your agreement, your dentist may record the conversation so the words can be turned into text and used to prepare a draft note or letter.</p>
+<p>Your dental practice uses dentomic, a digital tool, to help prepare its records of your appointment. With your agreement, your dentist may record the conversation so the words can be turned into text and used to prepare a draft note, letter or consent form.</p>
 <ul>
   <li><b>Your dentist checks everything.</b> The tool prepares a draft. A member of your dental team checks and corrects it before it goes into your records or is sent to you.</li>
   <li><b>The recording is not kept.</b> The sound is turned into text as you speak, within the EU, and is not stored. The written draft is deleted from dentomic within 30 days at most (backup copies are overwritten within a further week), after your dentist has copied what they need into your records.</li>
@@ -248,7 +250,7 @@ dpa = page("dpa.html", "Data processing agreement", "Data processing agreement b
 {table(["Item", "Details"], [
     ["Subject matter", "Providing dentomic: transcribing dental consultations and drafting clinical documents from them"],
     ["Duration", "For each session, the retention period chosen by the clinician (1 to 30 days; default 7), plus up to 7 days in encrypted backups; in any case no longer than the subscription plus 30 days (plus backups)"],
-    ["Nature and purpose", "Live transcription of consultations and dictation; drafting clinical notes and patient letters; applying the clinician's templates and style; temporary storage so the clinician can review, edit and copy the documents. Other features (consent forms, treatment plans, periodontal charting, note analysis, consultation feedback) are switched off during the pilot and would be added to this schedule before use"],
+    ["Nature and purpose", "Live transcription of consultations and dictation; drafting clinical notes, patient letters and consent forms; voice-controlled periodontal charting; checking notes against record-keeping guidance; feedback on the consultation for the clinician; applying the clinician's templates and style; temporary storage so the clinician can review, edit and copy the documents"],
     ["Types of personal data", "Transcripts of consultations; health information including dental and medical history, symptoms, findings, diagnoses and treatment plans; anything said during the consultation (which may include names or other details if spoken); clinical photos the clinician chooses to include in a letter (metadata removed, checked by the clinician for faces, not stored). Consultation audio is streamed for transcription and not stored"],
     ["Special category data", "Yes: health data"],
     ["Data subjects", "Patients; people accompanying them; practice team members mentioned or heard in consultations"],
@@ -288,7 +290,7 @@ def sub(old, new):
 sub('<p class="lg-meta">Last updated 21 November 2026</p>', f'<p class="lg-meta">Last updated {UPDATED}</p>' + ('' if FINAL else '\n' + DRAFT.format(date=UPDATED)))
 sub('<p class="lg-key">dentomic is a documentation tool. It is not a medical device and does not diagnose, recommend treatment, or give clinical advice.</p>',
     '<p class="lg-key">dentomic is a documentation tool. It is not a medical device and does not diagnose, recommend treatment, or give clinical advice. It is designed to record only what was said, and never to add findings, treatments or advice that weren\'t.</p>')
-sub('<li><b>Note analysis</b>', '<li><b>Pilot:</b> during the private pilot, dentomic is available by invitation, and only clinical notes, patient letters and templates are switched on. The features below apply when they are switched on. Any charges for the pilot are agreed with you in writing.</li>\n  <li><b>Note analysis</b>')
+sub('<li><b>Note analysis</b>', '<li><b>Pilot:</b> during the private pilot, dentomic is available by invitation. Any charges for the pilot are agreed with you in writing.</li>\n  <li><b>Note analysis</b>')
 sub('Your practice, or you, is the controller of patient information; we process it on your behalf under our <a href="dpa.html">data processing agreement</a>.</p>',
     'Your practice, or you, is the controller of patient information; we process it on your behalf under our <a href="dpa.html">data processing agreement</a>. Our <a href="patient-notice.html">patient recording notice</a> has wording you can use.</p>')
 sub("<li>upload photos showing a patient's face, or try to get around the face check;</li>",

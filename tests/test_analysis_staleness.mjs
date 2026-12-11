@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
-const app = readFileSync(new URL('../inputs/application/local-development/frontend/js/app.js', import.meta.url), 'utf8');
+const app = readFileSync(new URL('../frontend/js/app.js', import.meta.url), 'utf8');
 const invalidate = app.slice(app.indexOf('function markCritiqueStale('), app.indexOf('// Fluoride varnish product'));
 
 test('changing the transcript cancels pending analysis without reopening its panel', () => {

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createSonioxDictation} from '../inputs/application/local-development/frontend/js/soniox-dictation.mjs';
+import {createSonioxDictation} from '../frontend/js/soniox-dictation.mjs';
 
 function setup(){
   let send, finish, stopped=0;

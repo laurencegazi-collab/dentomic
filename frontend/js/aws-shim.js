@@ -377,7 +377,7 @@
         id = id || (crypto.randomUUID ? crypto.randomUUID() : rand(12));
         return {
           id,
-          async set(data, o) { const merge = !!(o && o.merge); await api("PUT", `/data/${name}/${encodeURIComponent(id)}`, { data, merge }); cache.set(id, merge ? { ...(cache.get(id) || {}), ...data } : data); notify(true); },
+          async set(data, o) { const merge = !!(o && o.merge); const retentionDays = typeof window.dentomicRetentionDays === "function" ? window.dentomicRetentionDays() : undefined; await api("PUT", `/data/${name}/${encodeURIComponent(id)}`, { data, merge, retentionDays }); cache.set(id, merge ? { ...(cache.get(id) || {}), ...data } : data); notify(true); },
           async update(data) { return this.set(data, { merge: true }); },
           async get() { if (!loaded) await load(); const d = cache.get(id); return { id, exists: d !== undefined, data: () => d }; },
           async delete() { await api("DELETE", `/data/${name}/${encodeURIComponent(id)}`); cache.delete(id); notify(true); },
@@ -435,6 +435,19 @@
     liveKey: async () => ({ key: (await api("POST", "/transcribe/rt-token", {})).token }),
   };
 
+  // ---------------- Soniox (EU) live transcription ----------------
+  // The browser asks the backend for a single-use EU key and streams straight to Soniox, which keeps nothing.
+  // dentomic stores no audio on this path; the transcript is saved with the note like any other text.
+  async function makeSonioxDictation() {
+    const { createSonioxDictation } = await import("./soniox-dictation.mjs");
+    const request = (op, id, body) => {
+      const payload = { purpose: body && body.purpose };
+      if (op === "finalise") payload.complete = !!(body && body.complete); // the transcript itself is never sent
+      return api("POST", `/recording/${encodeURIComponent(id)}/${op}`, payload);
+    };
+    return createSonioxDictation({ request });
+  }
+
   // ---------------- claude.use ----------------
   const ready = (async () => {
     try { await finishRedirect(); } catch (e) { console.warn("dentomic: sign-in didn't complete"); }
@@ -442,7 +455,10 @@
   })();
   const capabilities = {
     sample: () => (signedIn() ? sample : null),
-    dictation: () => (signedIn() && navigator.mediaDevices && window.AudioContext && window.AudioWorkletNode ? makeDictation() : null),
+    dictation: () => {
+      if (!(signedIn() && navigator.mediaDevices && window.AudioContext && window.AudioWorkletNode)) return null;
+      return C.transcription === "soniox" ? makeSonioxDictation() : makeDictation();
+    },
     db: () => (signedIn() ? makeDb() : null),
     user: () => (signedIn() ? user : null),
     downloads: () => downloads,

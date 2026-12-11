@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
 
-const app = readFileSync(new URL('../inputs/application/local-development/frontend/js/consent.js', import.meta.url), 'utf8');
+const app = readFileSync(new URL('../frontend/js/consent.js', import.meta.url), 'utf8');
 const start = app.indexOf('  async function personalise(quiet)');
 const end = app.indexOf('  function build(msgNone)', start);
 

@@ -10,3 +10,24 @@ if (!window.DENTOMIC_CORPORATE) document.documentElement.classList.add("no-corp"
 // address and getToken to return the signed-in clinician's Cognito ID token. Left null on the claude.ai trial
 // site, which uses the browser's dictation instead.
 window.DENTOMIC_API = window.DENTOMIC_API || null; // e.g. { transcribeUrl: "https://….lambda-url.eu-west-2.on.aws/", getToken: async () => idToken }
+
+// ================= Pilot scope (Dec 2026) =================
+// The pilot covers recording, transcript, clinical notes, patient letters and templates only. Lens / Rate my
+// consultation, Analyse note, consent forms, medicines, perio voice charting and coaching are hidden here and
+// refused by the server (PILOT_FEATURES on the AI function). Set to false to bring them back.
+window.DENTOMIC_PILOT = true;
+if (window.DENTOMIC_PILOT) {
+  document.documentElement.classList.add("pilot");
+  const css = `
+    html.pilot .dn-tool:has(#dnLensStatus), html.pilot .dn-tool:has(#dnCheckNote), html.pilot .dn-tool:has(#dnOpenConsent),
+    html.pilot label.dn-auto-check, html.pilot #tab-consent, html.pilot #panel-consent, html.pilot #tab-rx, html.pilot #panel-rx,
+    html.pilot #tab-perio, html.pilot #panel-perio, html.pilot #coachTop, html.pilot #coachBox, html.pilot #ratePanel,
+    html.pilot #rateScrim, html.pilot #rateHead, html.pilot #rateNote, html.pilot #rateInfo { display: none !important; }
+    .dn-live-transcript { margin: 8px 0 0; padding: 8px 10px; max-height: 7.5em; overflow-y: auto; border-radius: 8px;
+      background: rgba(120,150,190,.08); font-size: 13px; line-height: 1.45; white-space: pre-wrap; }
+    .dn-live-provisional { opacity: .55; }`;
+  const add = () => { const st = document.createElement("style"); st.id = "dn-pilot-style"; st.textContent = css; document.head.appendChild(st);
+    const auto = document.getElementById("anticipateAuto"); if (auto) auto.checked = false; };
+  if (document.head) add(); else document.addEventListener("DOMContentLoaded", add);
+  document.addEventListener("DOMContentLoaded", () => { const auto = document.getElementById("anticipateAuto"); if (auto) { auto.checked = false; auto.disabled = true; } });
+}

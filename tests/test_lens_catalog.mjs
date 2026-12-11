@@ -4,10 +4,10 @@ import test from 'node:test';
 import vm from 'node:vm';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
-const rate = read('../inputs/application/local-development/frontend/js/rate.js');
-const app = read('../inputs/application/local-development/frontend/js/app.js');
+const rate = read('../frontend/js/rate.js');
+const app = read('../frontend/js/app.js');
 const window = {};
-vm.runInNewContext(read('../inputs/application/local-development/frontend/js/lens-rubric.js'), {window});
+vm.runInNewContext(read('../frontend/js/lens-rubric.js'), {window});
 const catalog = window.DENTOMIC_LENS_CATALOG;
 const slice = (source, start, end) => source.slice(source.indexOf(start), source.indexOf(end, source.indexOf(start)));
 const context = {window};

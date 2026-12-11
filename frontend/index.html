@@ -1678,11 +1678,11 @@ body.corp-on.home-on .sidebar, body.corp-on.home-on .ss-scrim, body.corp-on.home
       <details class="ss-more"><summary class="btn small">Settings</summary>
         <div class="ss-menu">
           <label for="retention">Delete sessions after
-            <select id="retention"><option value="1">1 day</option><option value="2">2 days</option><option value="3">3 days</option><option value="7" selected>7 days (default)</option></select>
+            <select id="retention"><option value="1">1 day</option><option value="3">3 days</option><option value="7" selected>7 days (default)</option><option value="14">14 days</option><option value="30">30 days</option></select>
           </label>
           <button class="btn small" id="deleteAll" type="button">Delete all saved notes</button>
           <div class="hint">Private to you. Notes and letters save as you work; photos are never saved. Expired sessions are deleted whenever this page is open on any of your devices.</div>
-          <div class="hint">Audio: this trial site keeps none. On the full version, consultation audio is kept, encrypted, with its session so you can check anything misheard, and is deleted with the session, after 7 days at most even if you keep notes longer.</div>
+          <div class="hint">Audio: dentomic does not store consultation audio. It is streamed to our transcription provider in the EU, which keeps nothing once the stream ends. Notes, transcripts and letters are deleted after the period you choose here, 30 days at most.</div>
         </div>
       </details>
       <span class="sub">Prototype v3.2</span>
@@ -1803,7 +1803,7 @@ body.corp-on.home-on .sidebar, body.corp-on.home-on .ss-scrim, body.corp-on.home
         <div id="prScope" class="scope"></div>
       </div>
       <label for="prRetention">Clear my saved notes after
-        <select id="prRetention"><option value="1">1 day</option><option value="2">2 days</option><option value="3">3 days</option><option value="7">7 days</option></select></label>
+        <select id="prRetention"><option value="1">1 day</option><option value="3">3 days</option><option value="7" selected>7 days (default)</option><option value="14">14 days</option><option value="30">30 days</option></select></label>
     </div>
     <div class="actions"><button class="btn primary" id="prSaveBottom" type="button">Save profile</button><button class="btn" id="prCloseBottom" type="button">Back to main page</button></div>
     </div>
@@ -1833,6 +1833,7 @@ body.corp-on.home-on .sidebar, body.corp-on.home-on .ss-scrim, body.corp-on.home
         <div class="recbox" id="recBox">
           <div class="recbar">
             <div class="recstate" aria-live="polite"><span class="recdot" id="recDot"></span><span id="recLabel">Checking microphone…</span><span class="rectime" id="recTime">00:00</span><span class="micmeter" id="micMeter" hidden role="meter" aria-label="Microphone level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="mm-fill" id="micFill"></span></span></div>
+            <div id="sonioxLiveTranscript" class="dn-live-transcript" hidden aria-live="polite" aria-label="Live transcript"><span id="sonioxConfirmed"></span><span id="sonioxProvisional" class="dn-live-provisional"></span></div>
           </div>
           <div class="microw" id="micRow" hidden>
             <label for="micSelect">Mic</label>

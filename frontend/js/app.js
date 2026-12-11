@@ -3115,6 +3115,8 @@ function toLetter(s) {
 
 // ================= Saved notes (private, auto-deleting) =================
 let uid = null, notesCol = null, savedNotes = [], settings = { retentionDays: 7 }, settingsLoaded = false;
+// The note's retention period travels with each save, so the server enforces the clinician's choice (30 days at most).
+window.dentomicRetentionDays = () => settings.retentionDays;
 // Recording sessions belonging to the note on screen. The audio of each one sits in S3 under its session id,
 // so this list is the only link between a saved note and its recording: it is written into the note document
 // (audioSessions) and read back when the note is reopened, and every delete path clears the audio first.
@@ -3461,7 +3463,7 @@ function startSavedNotes(d, id) {
     const st = docs.find((x) => x.id === "settings");
     if (st && !settingsPending) {
       const data = st.data() || {};
-      const r = Math.min(7, +data.retentionDays); if ([1, 2, 3, 7].includes(r)) settings.retentionDays = r;
+      const r = +data.retentionDays; if ([1, 3, 7, 14, 30].includes(r)) settings.retentionDays = r;
       if (data.profile) { profile = cleanProfile(data.profile); try { localStorage.setItem("dn_profile", JSON.stringify(profile)); } catch (e) {} applyProfile(); }
       if (typeof sopApplySettings === "function") sopApplySettings(data);
       if (Array.isArray(data.myTemplates) && typeof applyMyTemplates === "function") applyMyTemplates(data.myTemplates);

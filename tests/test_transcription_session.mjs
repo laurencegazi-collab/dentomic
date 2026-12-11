@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {startTranscriptionSession} from '../inputs/application/local-development/frontend/js/transcription-session.mjs';
+import {startTranscriptionSession} from '../frontend/js/transcription-session.mjs';
 
 const sessionId='fictional-session';
 const policy={sessionId,purpose:'consultation',mode:'realtime',provider:'soniox',model:'stt-rt-v6',region:'eu',revision:'reviewed-1'};

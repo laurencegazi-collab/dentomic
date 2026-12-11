@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Dentomic clinical review</title>
+<style>
+:root{font:16px system-ui;color:#183239;background:#f3f7f6}body{margin:0}main{max-width:1380px;margin:auto;padding:28px}
+h1{margin:0 0 12px;font-size:2rem}h2{margin:0 0 12px;font-size:1.1rem}p{line-height:1.5}
+.controls,.columns{display:grid;gap:14px}.controls{grid-template-columns:repeat(3,minmax(0,1fr));margin:24px 0}
+.columns{grid-template-columns:repeat(4,minmax(0,1fr));align-items:start}select{width:100%;padding:10px;font:inherit;border:1px solid #56716f;border-radius:6px;background:white}
+label{display:block;font-weight:650}label select{margin-top:6px}section{background:white;border:1px solid #d1dedb;border-radius:10px;padding:16px;min-height:150px}
+.review{margin-top:20px;min-height:0}input,button{padding:8px;font:inherit}button{background:#235a55;color:white;border:0;border-radius:5px;cursor:pointer}
+pre{font:inherit;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.meta{color:#365752}.flag{color:#8c2419}
+@media(max-width:950px){.columns{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:570px){main{padding:16px}.controls,.columns{grid-template-columns:1fr}}
+</style>
+<main>
+  <h1>Dentomic clinical review</h1>
+  <p class="meta" id="status"></p>
+  <div class="controls">
+    <label>Feature scope<select id="track"><option value="documentation">Launch documentation</option><option value="pilot">12-case documentation pilot</option><option value="advanced">Advanced analysis</option></select></label>
+    <label>Fictional case<select id="case"></select></label>
+    <label>Observation<select id="repeat"></select></label>
+  </div>
+  <p><label><input id="flagged" type="checkbox"> Show only cases with discrepancies</label></p>
+  <p id="context" class="meta" aria-live="polite"></p>
+  <div class="columns">
+    <section><h2>Consultation</h2><pre id="script"></pre></section>
+    <section><h2>Draft reference</h2><pre id="expected"></pre></section>
+    <section><h2>Actual output</h2><pre id="actual"></pre></section>
+    <section><h2>Discrepancies</h2><pre id="differences" class="flag"></pre></section>
+  </div>
+  <section class="review">
+    <h2>Independent clinician record</h2>
+    <p>Qualified reviewers can download a draft review record for the current case or run. Clinical approval requires separate sign-off.</p>
+    <div class="controls">
+      <label>Reviewer reference<input id="reviewer" maxlength="80" autocomplete="off"></label>
+      <label>Review type<select id="review-kind"><option value="reference">Draft reference</option><option value="observation">Candidate observation</option></select></label>
+      <label>Decision<select id="decision"><option value="">Choose a decision</option></select></label>
+    </div>
+    <button id="export" type="button">Download review record</button>
+    <p id="review-message" role="status"></p>
+  </section>
+</main>
+<script type="application/json" id="clinical-data"><!--CLINICAL_DATA--></script>
+<script>
+const {reference, reference_sha, result, pilot_runs} = JSON.parse(document.getElementById('clinical-data').textContent);
+const el = id => document.getElementById(id);
+const track = el('track'), cases = el('case'), repeats = el('repeat');
+const pilot = new Set(pilot_runs);
+const pilotCases = new Set(pilot_runs.map(run => reference.slots[run]));
+const text = (id, value) => { el(id).textContent = value; };
+function options(select, items) {
+  select.replaceChildren(...items.map(([value, label]) => new Option(label, value)));
+}
+function draw() {
+  const fixture = reference.cases[cases.value];
+  if (!fixture) {
+    for (const id of ['script', 'expected', 'actual', 'differences']) text(id, '');
+    text('context', 'No cases match this filter.');
+    return;
+  }
+  const row = result?.rows[repeats.value];
+  text('context', fixture.scenario + ' · ' + fixture.category + ' · ' + fixture.evidence_kind);
+  text('script', fixture.script);
+  const findings = Object.entries(fixture.findings).map(([key, value]) => key + ' = ' + value);
+  text('expected', fixture.reference + '\n\n' + findings.join('\n'));
+  text('actual', row ? row.actual_output + '\n\nEvidence: ' + row.evidence_ref : 'No run recorded.');
+  text('differences', !row ? 'Awaiting an observation.' : row.differences.length
+    ? [...row.differences].sort((a, b) => Number(b.severity === 'potential_critical') -
+        Number(a.severity === 'potential_critical')).map(d => d.severity.replaceAll('_', ' ') + ' · ' + d.field + '\nExpected: ' +
+        (d.expected ?? 'No draft reference') + '\nObserved: ' + (d.actual ?? 'Missing')).join('\n\n')
+    : 'Structured findings match the draft. Clinical review remains pending.');
+}
+function changeCase() {
+  options(repeats, Object.entries(reference.slots).filter(([run, id]) => id === cases.value && (track.value !== 'pilot' || pilot.has(run)))
+    .map(([run]) => [run, run + (result?.rows[run] ? ' · ' + result.rows[run].status.replaceAll('_', ' ') : ' · pending')]));
+  draw();
+}
+function changeTrack() {
+  const flaggedCases = new Set(Object.entries(result?.rows ?? {})
+    .filter(([, row]) => row.status === 'flagged').map(([run]) => reference.slots[run]));
+  options(cases, Object.values(reference.cases).filter(c => (track.value === 'pilot' ? pilotCases.has(c.id) : c.track === track.value) &&
+      (!el('flagged').checked || flaggedCases.has(c.id)))
+    .map(c => [c.id, c.id + ' · ' + c.scenario]));
+  changeCase();
+}
+track.onchange = changeTrack;
+cases.onchange = changeCase;
+repeats.onchange = draw;
+el('flagged').onchange = changeTrack;
+document.addEventListener('keydown', event => {
+  if (!event.altKey || !['ArrowLeft', 'ArrowRight'].includes(event.key) || cases.options.length < 1) return;
+  event.preventDefault();
+  const step = event.key === 'ArrowRight' ? 1 : -1;
+  cases.selectedIndex = (cases.selectedIndex + step + cases.options.length) % cases.options.length;
+  changeCase();
+});
+function reviewOptions() {
+  const values = el('review-kind').value === 'reference'
+    ? [['support', 'Support proposed reference'], ['revise', 'Revision needed'], ['uncertain', 'Uncertain']]
+    : [['match', 'Clinically acceptable for this case'], ['minor', 'Non-critical discrepancy'],
+       ['critical', 'Critical discrepancy'], ['uncertain', 'Uncertain']];
+  options(el('decision'), [['', 'Choose a decision'], ...values]);
+}
+el('review-kind').onchange = reviewOptions;
+el('export').onclick = () => {
+  const reviewer = el('reviewer').value.trim();
+  const decision = el('decision').value;
+  const kind = el('review-kind').value;
+  const run = repeats.value;
+  if (!cases.value || !/^[A-Za-z0-9._-]{1,80}$/.test(reviewer) || !decision) {
+    text('review-message', 'Enter your approved reviewer reference and select a decision.');
+    return;
+  }
+  if (kind === 'observation' && (result?.origin !== 'candidate' || !result.rows[run])) {
+    text('review-message', 'An actual candidate observation is required.');
+    return;
+  }
+  const record = {reviewer_ref: reviewer, decision, review_kind: kind, case_id: cases.value,
+    reference_sha, recorded_utc: new Date().toISOString(), approval_status: 'Independent sign-off pending'};
+  if (kind === 'observation') Object.assign(record, {run_id: run, build_sha: result.build_sha,
+    prompt_sha: result.prompt_sha, model: result.model, observations_sha256: result.observations_sha256,
+    evidence_ref: result.rows[run].evidence_ref});
+  const url = URL.createObjectURL(new Blob([JSON.stringify(record, null, 2)], {type:'application/json'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'clinical-review-' + (kind === 'reference' ? cases.value : run) + '.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  text('review-message', 'Draft review downloaded for controlled sign-off.');
+};
+reviewOptions();
+if (location.hash === '#pilot') track.value = 'pilot';
+else if (result) track.value = result.track;
+text('status', result
+  ? result.origin + ' · ' + result.recorded_structured_comparisons + '/' + result.expected_observations +
+    ' scored · ' + result.flagged_observations + ' flagged · build ' + result.build_sha.slice(0, 12) + ' · clinical approval pending'
+  : '100 fictional cases · 222 planned observations · draft references awaiting independent validation');
+changeTrack();
+</script>
+</html>

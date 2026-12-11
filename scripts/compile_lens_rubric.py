@@ -1,0 +1,95 @@
+"""Compile the matching approved-for-review Lens source documents for the local candidate."""
+import hashlib
+import json
+import re
+from pathlib import Path
+from xml.etree import ElementTree
+from zipfile import ZipFile
+
+
+ROOT = Path(__file__).resolve().parents[1]
+BASELINE = ROOT / 'compliance/baseline/lens-v0.1'
+TARGET = ROOT / 'inputs/application/local-development/frontend/js/lens-rubric.js'
+JSON_NAME = 'Dentomic-Lens-Rubric-v0.1.json'
+WORD_NAME = 'Dentomic-Lens-Consultation-Assessment-v0.1.docx'
+NS = {'w': 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
+PATHWAYS = ('new_patient', 'recall', 'emergency')
+
+# Each source criterion has one primary domain. The source item weights are metadata,
+# and do not form an additional score beside the v1.1 domain marks.
+DOMAINS = {
+    'medical': 'H01 H02 H03 H04 H05 H07 H08 H09 H10 E01 E02 E03 E08',
+    'coverage': 'X01 X02 X03 X04 X05 X06 X07 X08 X09 X10 X11 X12 X13 X16',
+    'reasoning': 'X14 X15 R01 R02 R03 R04 D01 D02 D08 D10 E04 E05 E06 E07 E14 E15',
+    'planning': 'P14 P15 R12 R13 R14 R15 R16 R17 R18 R19 R20 D04 D05 D06 D09 E09 E10 E13',
+    'explaining': 'H06 D03 C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11 C12 C13 M05 M06 M13',
+    'listening': 'P01 P07 P13 M02 M03 M08 M09',
+    'questions': 'P02 P03 P04 P05 P06 P09 P10 P11 P12 P16 R05 R06 R07 R08 R09 R10 R11',
+    'rapport': 'P08 M01 M04 M07 M10 M12 M14',
+    'close': 'D07 F01 F02 F03 F04 F05 F06 F07 F08 F09 M11 E11 E12',
+}
+
+
+def word_items(path):
+    with ZipFile(path) as archive:
+        root = ElementTree.fromstring(archive.read('word/document.xml'))
+    items = {}
+    for row in root.findall('.//w:tr', NS):
+        cells = [''.join(node.text or '' for node in cell.findall('.//w:t', NS))
+                 for cell in row.findall('./w:tc', NS)]
+        match = re.fullmatch(r'([A-Z][0-9]{2})(?:\s*(\*))?', cells[0]) if cells else None
+        if match:
+            item_id, critical = match.groups()
+            if item_id in items or len(cells) != 5:
+                raise ValueError(f'Duplicate or malformed Word item {item_id}')
+            items[item_id] = (cells, bool(critical))
+    return items
+
+
+def main():
+    source = json.loads((BASELINE / JSON_NAME).read_bytes())
+    word = word_items(BASELINE / WORD_NAME)
+    assignments = [(item_id, domain) for domain, items in DOMAINS.items() for item_id in items.split()]
+    mapping = dict(assignments)
+    ids = {item['id'] for item in source['items']}
+    if len(assignments) != 123 or len(mapping) != 123 or len(source['items']) != 123 or ids != set(mapping) or ids != set(word):
+        raise ValueError('Expected the same 123 unique criteria in JSON, DOCX and the scoring-domain map')
+    reviewed_rows = [line.split('|', 1) for line in
+                     (ROOT / 'compliance/working/lens-documentation-criteria.txt').read_text(encoding='utf-8').splitlines()]
+    reviewed = dict(reviewed_rows)
+    if len(reviewed_rows) != 123 or set(reviewed) != ids or not all(reviewed.values()):
+        raise ValueError('Expected one reviewed documentation criterion per historical ID')
+    compiled = []
+    for item in source['items']:
+        cells, critical = word[item['id']]
+        weights = [item['weights'][profile] for profile in PATHWAYS]
+        if ([int(weight) for weight in cells[1].split('/')] != weights or cells[2].split('/') != item['evidence_modes']
+                or cells[3] != item['activation'] + item['criterion'] or cells[4].split(', ') != item['source_ids']
+                or critical != item['critical_review']):
+            raise ValueError(f'Source mismatch for {item["id"]}')
+        compiled.append({
+            'id': item['id'], 'domain': mapping[item['id']], 'sourceDomain': item['domain'],
+            'weights': weights, 'modes': item['evidence_modes'],
+            'activation': 'Applicable when the discussion or documented context supports it',
+            'criterion': reviewed[item['id']], 'critical': critical, 'sources': item['source_ids'],
+        })
+    profile_counts = [sum(item['weights'][index] > 0 for item in compiled) for index in range(len(PATHWAYS))]
+    if profile_counts != [source['profile_item_counts'][pathway] for pathway in PATHWAYS]:
+        raise ValueError('Pathway counts do not match the supplied rubric')
+    for overlap in source['overlap_review_sets']:
+        if not set(overlap) <= ids:
+            raise ValueError(f'Overlap set refers to an unknown criterion: {overlap}')
+    catalog = {
+        'version': '0.2.0-documentation-draft', 'profiles': PATHWAYS, 'profileCounts': profile_counts,
+        'sourceSha256': {name: hashlib.sha256((BASELINE / name).read_bytes()).hexdigest()
+                         for name in (JSON_NAME, WORD_NAME)},
+        'overlaps': source['overlap_review_sets'], 'items': compiled,
+    }
+    # Data is bundled for offline preview, avoiding a cross-origin or file:// fetch.
+    TARGET.write_text('// Generated by scripts/compile_lens_rubric.py from the supplied local rubric.\n'
+                      + 'window.DENTOMIC_LENS_CATALOG = ' + json.dumps(catalog, indent=2) + ';\n', encoding='utf-8')
+    print(f'Verified {len(compiled)} criteria and {len(catalog["overlaps"])} overlap groups across both originals.')
+
+
+if __name__ == '__main__':
+    main()

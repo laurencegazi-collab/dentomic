@@ -20,8 +20,8 @@ const {validateLens, criterionObservationPrompt} = vm.runInNewContext([
 ].join('\n'), context);
 
 test('applies 123 reviewed documentation criteria while preserving pathway and evidence metadata', () => {
-  const source = JSON.parse(read('../compliance/baseline/lens-v0.1/Dentomic-Lens-Rubric-v0.1.json'));
-  const reviewed = new Map(read('../compliance/working/lens-documentation-criteria.txt').trim().split(/\r?\n/).map(line=>line.split('|')));
+  const source = JSON.parse(read('./fixtures/Dentomic-Lens-Rubric-v0.1.json'));
+  const reviewed = new Map(read('./fixtures/lens-documentation-criteria.txt').trim().split(/\r?\n/).map(line=>line.split('|')));
   assert.equal(reviewed.size,123);
   assert.equal(catalog.items.length,123);
   assert.equal(new Set(catalog.items.map(x=>x.id)).size,123);

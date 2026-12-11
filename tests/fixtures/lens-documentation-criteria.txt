@@ -1,0 +1,123 @@
+H01|Record evidence of active medical-history confirmation, including brief confirmation of no change.
+H02|Record the allergy status and any reaction explicitly discussed, distinguishing unknown from none reported.
+H03|Record medication status, changes and any interaction information the clinician explicitly stated.
+H04|Explain the clinician's stated link between medical history and any documented change or escalation.
+H05|Capture the clinician's stated unresolved history and any clarification or advice they arranged.
+H06|Capture communication support or decision-making arrangements actually discussed.
+H07|Capture evidenced identity and appointment context without speculating about checks outside the record.
+H08|Distinguish the recorded permission or process for recording from treatment consent.
+H09|Accurately reflect a concern and response when explicitly discussed, without judging the safeguarding response.
+H10|Record any pregnancy or breastfeeding information disclosed and the clinician's stated relevance.
+P01|Capture the patient's stated reason for attending and agenda.
+P02|Capture the onset, duration, progression and prior episodes described.
+P03|Capture the reported site, quality, intensity and pattern in the patient's terms where useful.
+P04|Capture reported triggers, relief and effects on sleep or function.
+P05|Capture previous treatment, self-care or analgesia and the response reported.
+P06|Distinguish associated symptoms reported, specifically denied and unmentioned.
+P07|Capture the patient's stated expectations and priorities.
+P08|Capture concerns or preferences shared and how they were acknowledged.
+P09|Capture the reported attendance and dental treatment history or stated changes.
+P10|Capture the dental history discussed and preserve its stated scope.
+P11|Reflect reported functional, sensitivity or appearance concerns.
+P12|Reflect habits and tooth-wear symptoms that were reported.
+P13|Capture stated barriers using language free of blame.
+P14|Capture the stated scope of other providers' involvement and coordination arrangements.
+P15|Capture any previous records mentioned and the stated plan for obtaining or reviewing them.
+P16|Record the procedural experiences and accommodations discussed without duplicating anxiety or medical-history marks.
+X01|Capture extraoral observations that the clinician explicitly stated.
+X02|Capture soft-tissue findings, with scope and limitations as stated.
+X03|Capture the stated dentition and restoration findings, including chart updates.
+X04|Capture the clinician's stated caries or restoration observations.
+X05|Capture the periodontal screening or assessment described, preserving clinician-stated staging and scope.
+X06|Capture any stated further periodontal assessment and its announced timing.
+X07|Capture tooth-wear findings or monitoring evidence described.
+X08|Capture occlusion or temporomandibular observations if stated.
+X09|Capture the clinician's stated prosthesis or implant findings and explanations.
+X10|Capture the site and scope of the clinician's focused examination as described.
+X11|Capture tests mentioned and the clinician's reported results without judging test selection.
+X12|Record any imaging choice and rationale as stated by the clinician.
+X13|Capture stated imaging justification and evaluation without interpreting images.
+X14|Reflect the stated limits of examination or investigation and any announced next step.
+X15|Capture the finding, onward action and urgency only when explicitly stated by the clinician.
+X16|Capture eruption, development or orthodontic observations as stated.
+R01|Capture the clinician's stated caries-risk assessment and supporting explanation.
+R02|Capture documented periodontal-risk or status reasoning as attributed to the clinician.
+R03|Capture a clinician-stated risk assessment and the features they discussed.
+R04|Capture the clinician's stated link between tooth wear and discussed factors.
+R05|Capture the tobacco or nicotine history shared, including whether it was reported or reviewed.
+R06|Capture what was disclosed or clarified about alcohol use.
+R07|Reflect the patient's described brushing routine and any clarification.
+R08|Capture stated fluoride or preventive routines and any clinician explanation.
+R09|Capture the interdental routine, needs or preferences as discussed.
+R10|Reflect dietary exposures the patient or clinician described.
+R11|Capture acidic diet, reflux or other wear factors only as discussed.
+R12|Reflect the brushing or fluoride advice actually given and how it was explained.
+R13|Record the interdental advice or reinforcement actually discussed.
+R14|Capture preventive or dietary advice and any stated delegation.
+R15|Reflect the clinician's stated link between self-care and findings and any chosen follow-up.
+R16|Capture the advice or signposting offered and how it addressed stated readiness or choice.
+R17|Capture tooth-wear prevention or monitoring discussed by the clinician.
+R18|Record the professional prevention, maintenance or onward care the clinician discussed.
+R19|Reflect any agreed self-care goal or practical barrier, with non-judgemental phrasing.
+R20|Capture how caregiver involvement or accessibility was addressed where discussed.
+D01|Capture how the clinician explained the link between history, findings and their stated assessment.
+D02|Reflect uncertainty and any differential or next investigation explicitly stated.
+D03|Assess clarity of the explanation of clinician-stated findings or diagnosis.
+D04|Capture the clinician's stated plan and its link to the patient's recorded priorities.
+D05|Record the sequence and timing exactly as discussed.
+D06|Capture any stated referral purpose, recipient and urgency without inferring necessity.
+D07|Clarify the recorded responsibilities and next steps without inferring dispatch or agreement.
+D08|Capture the recorded progress or review of previously discussed findings and care.
+D09|Reflect the stated options, decision or refusal, including reasons explicitly discussed.
+D10|Capture the discrepancy and how the clinician explained uncertainty or follow-up.
+C01|Record whether permission was explicitly given, declined, deferred or unobservable.
+C02|Assess clarity of the explanation of the clinician's proposed treatment and purpose.
+C03|Capture only options, no treatment or deferral that were discussed.
+C04|Capture risks and limitations as stated without judging clinical completeness.
+C05|Capture benefits and expectations discussed without converting them into guarantees.
+C06|Capture costs, estimate arrangements or delegation as actually discussed.
+C07|Assess observable checks of understanding, accepting varied communication styles.
+C08|Assess whether questions were invited or addressed in the recorded exchange.
+C09|Distinguish actual agreement, refusal and deferral. Silence is unobservable.
+C10|Capture expressed refusal or withdrawal and the clinician's recorded response.
+C11|Record any decision-making support discussed and distinguish unknown arrangements.
+C12|Assess observable space to consider options and use of non-coercive language.
+C13|Capture the recorded change in circumstances and any updated discussion.
+F01|Assess clarity of the stated next steps or summary.
+F02|Capture the clinician's stated recall interval and documented rationale.
+F03|Capture review arrangements and any reasons for a different interval explicitly discussed.
+F04|Assess clarity of safety-net advice the clinician actually provided.
+F05|Capture review, treatment or handover arrangements and timing as stated.
+F06|Assess clarity of aftercare instructions the clinician actually gave.
+F07|Compare the draft with evidenced findings and decisions without treating generated notes as independent proof.
+F08|Capture stated investigation findings and ownership of follow-up without interpreting them.
+F09|Assess whether the closing exchange was respectful and left room for concerns.
+M01|Assess observable rapport and any introduction in context.
+M02|Assess how the clinician invited and listened to the patient's account.
+M03|Identify relevant observable listening, clarification or summarising behaviours.
+M04|Assess the response to demonstrated concern without inferring emotion.
+M05|Assess how clearly the clinician explained information using the words actually used.
+M06|Assess observable adjustments to communication or accessibility without accent-based inference.
+M07|Assess respectful and non-judgemental language evidenced by the transcript.
+M08|Assess conversational space and interruptions in their observable sequence and context.
+M09|Capture how the clinician acknowledged or discussed an expressed preference.
+M10|Assess observable comfort checks and responses to a pause or stop request.
+M11|Assess clarity of consultation organisation and transitions.
+M12|Assess clarity and balance of reassurance without judging clinical outcomes.
+M13|Identify instances where an observed misunderstanding was clarified or rephrased.
+M14|Assess privacy and dignity in observable speech. Physical privacy remains unobservable.
+E01|Capture any danger signs explicitly asked about, reported or denied, without drawing a triage conclusion.
+E02|Capture escalation, timing and instructions only as stated by the clinician.
+E03|Capture stated bleeding history, findings and any response described.
+E04|Capture the injury history, findings and next steps discussed.
+E05|Capture time information and the clinician's stated trauma plan.
+E06|Capture how the clinician described the findings, risks and stated response.
+E07|Capture the clinician's recorded prescribing or non-prescribing decision and stated reasoning.
+E08|Capture the stated medicines, allergies and clinician-dictated regimen without judging suitability.
+E09|Capture pain advice as stated and how it was explained.
+E10|Capture the clinician's stated immediate objective and chosen action.
+E11|Capture the explanation of temporary measures and stated follow-up.
+E12|Assess clarity of explicitly stated urgency and follow-up instructions without assigning an urgency level.
+E13|Capture the emergency scope and any assessment the clinician explicitly deferred.
+E14|Capture concerns and any escalation that the clinician explicitly explained.
+E15|Capture limitations acknowledged by the clinician and any advice or referral they said they would seek.

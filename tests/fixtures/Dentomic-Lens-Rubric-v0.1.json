@@ -1,0 +1,2780 @@
+{
+  "rubric_id": "dentomic-lens-uk-consultation",
+  "version": "0.1.0-draft",
+  "release_status": "research/formative prototype; not approved for clinical or employment decisions",
+  "date": "2026-12-05",
+  "scope": "UK general dental practice; principally adult oral health reviews and acute dental visits; child/special care requires adapted expert-reviewed pathways; no automated diagnosis or competence classification",
+  "profiles": [
+    "new_patient",
+    "recall",
+    "emergency"
+  ],
+  "profile_item_counts": {
+    "new_patient": 108,
+    "recall": 105,
+    "emergency": 87
+  },
+  "profile_max_weights_if_all_eligible": {
+    "new_patient": 490,
+    "recall": 459,
+    "emergency": 501
+  },
+  "evidence_modes": {
+    "A": "source consultation transcript/audio with reliable attribution",
+    "R": "independent clinician-supplied clinical record, not generated note",
+    "O": "direct human observation or verified clinical findings"
+  },
+  "status_anchors": {
+    "met": {
+      "factor": 1,
+      "scored": true
+    },
+    "partial": {
+      "factor": 0.5,
+      "scored": true
+    },
+    "confirmed_missed": {
+      "factor": 0,
+      "scored": true
+    },
+    "confirmed_contrary": {
+      "factor": -1,
+      "scored": true
+    },
+    "not_observable": {
+      "factor": null,
+      "scored": false
+    },
+    "uncertain": {
+      "factor": null,
+      "scored": false
+    },
+    "not_applicable": {
+      "factor": null,
+      "scored": false
+    }
+  },
+  "eligibility_rule": "Profile weight > 0 AND case-specific activation established from context. Human review for uncertain applicability; unknown applicability is not NA. Weight=0 always NA. Do not assume optional treatment/tests needed. Activation strings are clinical reviewer guidance, not executable predicates.",
+  "unknown_eligibility_policy": "Withhold overall score until material applicability resolved; display count/weight of unresolved items separately; do not treat as NA.",
+  "score_formula": "score_raw = 100 * sum(weight * factor for scored items) / sum(weight for scored items); displayed = max(0,min(100,score_raw)); coverage = sum(scored weights)/sum(eligible weights); no denominator if no assessed items.",
+  "coverage_gate": {
+    "minimum_weighted_coverage": 0.8,
+    "minimum_per_domain_coverage": 0.6,
+    "require_all_critical_applicable_items_resolved": true,
+    "require_human_confirmation_of_negative_statuses": true,
+    "threshold_status": "proposed; not validated"
+  },
+  "deductions_from_full_credit": {
+    "met": 0,
+    "partial": "-0.5w",
+    "confirmed_missed": "-w",
+    "confirmed_contrary": "-2w (includes foregone positive credit); only independently supported, materially contrary action, never silence"
+  },
+  "overlap_review_sets": [
+    [
+      "H01",
+      "H02",
+      "H03"
+    ],
+    [
+      "H04",
+      "E08"
+    ],
+    [
+      "P01",
+      "P07",
+      "M02"
+    ],
+    [
+      "P08",
+      "M04",
+      "P16"
+    ],
+    [
+      "P14",
+      "D06",
+      "D07"
+    ],
+    [
+      "P15",
+      "X12"
+    ],
+    [
+      "X02",
+      "X15",
+      "E14"
+    ],
+    [
+      "X05",
+      "X06"
+    ],
+    [
+      "R01",
+      "R02",
+      "R03",
+      "R04"
+    ],
+    [
+      "R09",
+      "R13"
+    ],
+    [
+      "D01",
+      "D03",
+      "M05"
+    ],
+    [
+      "D06",
+      "D07",
+      "C09"
+    ],
+    [
+      "C07",
+      "C08",
+      "F09"
+    ],
+    [
+      "D09",
+      "C10"
+    ],
+    [
+      "F04",
+      "F05",
+      "E12"
+    ],
+    [
+      "E01",
+      "E02",
+      "E06"
+    ],
+    [
+      "E07",
+      "E08"
+    ],
+    [
+      "E10",
+      "E11",
+      "E13"
+    ],
+    [
+      "M02",
+      "M03",
+      "M08"
+    ],
+    [
+      "M04",
+      "M10",
+      "M12"
+    ]
+  ],
+  "overlap_rule": "Distinct evidence or distinct clinical duty needed for multiple deductions; same failure assigned to highest-risk most specific item, linked duplicate marked not_applicable with reason duplicate_of ID; independent obligations may both be scored. Never use repeated utterances as extra credit. Human review of all contrary and critical adverse findings.",
+  "result_schema": {
+    "required": [
+      "item_id",
+      "applicability",
+      "applicability_reason",
+      "status",
+      "evidence_refs",
+      "rationale",
+      "review_status",
+      "duplicate_of"
+    ],
+    "applicability_values": [
+      "eligible",
+      "not_applicable",
+      "unresolved"
+    ],
+    "review_status_values": [
+      "machine_draft",
+      "human_confirmed",
+      "human_overridden"
+    ],
+    "evidence_ref_fields": [
+      "source_id",
+      "source_kind",
+      "start_ms_or_record_locator",
+      "end_ms_if_audio",
+      "speaker_role",
+      "excerpt",
+      "attribution_confidence"
+    ]
+  },
+  "critical_flag_rule": "Flag possible safety issue with supporting evidence and uncertainty; confirmed issue requires independent clinician review and prevents any reassuring overall grade; missing evidence is not an incident. No automated patient-specific instructions or care intervention.",
+  "communication_rule": "Evaluate observable verbal behaviours and context; no emotion recognition, personality, accent, pitch or inferred mental state; audio prosody only optional human-review context after separate approval.",
+  "items": [
+    {
+      "id": "H01",
+      "domain": "History & safety",
+      "weights": {
+        "new_patient": 10,
+        "recall": 10,
+        "emergency": 10
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "all",
+      "criterion": "Establish or confirm current medical history before care; accept review of current completed history and confirmation of changes; do not require a verbal recital.",
+      "source_ids": [
+        "G1",
+        "G4"
+      ],
+      "critical_review": true,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "H02",
+      "domain": "History & safety",
+      "weights": {
+        "new_patient": 8,
+        "recall": 8,
+        "emergency": 8
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "all",
+      "criterion": "Check or confirm allergy status and relevant reactions; distinguish no known allergy from unknown.",
+      "source_ids": [
+        "G1",
+        "G4"
+      ],
+      "critical_review": true,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "H03",
+      "domain": "History & safety",
+      "weights": {
+        "new_patient": 8,
+        "recall": 8,
+        "emergency": 8
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "all",
+      "criterion": "Check current medication status or changes and relevant drug interactions; no medication list required when reliably confirmed none.",
+      "source_ids": [
+        "G1",
+        "G4"
+      ],
+      "critical_review": true,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "H04",
+      "domain": "History & safety",
+      "weights": {
+        "new_patient": 7,
+        "recall": 7,
+        "emergency": 9
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "relevant systemic condition or planned intervention",
+      "criterion": "Identify implications of relevant systemic illness, medication or previous adverse event; document appropriate modification or escalation.",
+      "source_ids": [
+        "G1",
+        "G3"
+      ],
+      "critical_review": true,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "H05",
+      "domain": "History & safety",
+      "weights": {
+        "new_patient": 5,
+        "recall": 4,
+        "emergency": 5
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "relevant medical uncertainty",
+      "criterion": "Clarify incomplete history or seek appropriate medical advice before proceeding where necessary.",
+      "source_ids": [
+        "G1"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "H06",
+      "domain": "History & safety",
+      "weights": {
+        "new_patient": 4,
+        "recall": 3,
+        "emergency": 4
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "relevant accessibility or capacity concern",
+      "criterion": "Recognise need for communication support, capacity assessment or appropriate decision-making support; avoid assumptions.",
+      "source_ids": [
+        "G2",
+        "G3"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "H07",
+      "domain": "History & safety",
+      "weights": {
+        "new_patient": 4,
+        "recall": 4,
+        "emergency": 4
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "all",
+      "criterion": "Confirm appropriate identity and appointment context; accept practice verification outside recording if evidenced.",
+      "source_ids": [
+        "G1",
+        "G4"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "H08",
+      "domain": "History & safety",
+      "weights": {
+        "new_patient": 4,
+        "recall": 4,
+        "emergency": 4
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "recording used",
+      "criterion": "Ensure recording information and required permission or other applicable process is evidenced; do not equate recording agreement with treatment consent.",
+      "source_ids": [
+        "G3",
+        "G4"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "H09",
+      "domain": "History & safety",
+      "weights": {
+        "new_patient": 6,
+        "recall": 6,
+        "emergency": 7
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "safeguarding cue",
+      "criterion": "Respond appropriately to a credible safeguarding concern; preserve confidentiality and follow local process.",
+      "source_ids": [
+        "G1",
+        "G4"
+      ],
+      "critical_review": true,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "H10",
+      "domain": "History & safety",
+      "weights": {
+        "new_patient": 3,
+        "recall": 3,
+        "emergency": 4
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "relevant procedure or medical context",
+      "criterion": "Identify relevant pregnancy or breastfeeding status when it changes a decision, rather than universally interrogating patients.",
+      "source_ids": [
+        "G1",
+        "RAD"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "P01",
+      "domain": "Presenting history",
+      "weights": {
+        "new_patient": 5,
+        "recall": 4,
+        "emergency": 6
+      },
+      "evidence_modes": [
+        "A"
+      ],
+      "activation": "all",
+      "criterion": "Elicit reason for attendance and patient agenda or confirm it from a reliable history.",
+      "source_ids": [
+        "G2"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "P02",
+      "domain": "Presenting history",
+      "weights": {
+        "new_patient": 4,
+        "recall": 3,
+        "emergency": 8
+      },
+      "evidence_modes": [
+        "A"
+      ],
+      "activation": "symptom present",
+      "criterion": "Clarify onset, duration, progression and relevant previous episodes.",
+      "source_ids": [
+        "ACU"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "P03",
+      "domain": "Presenting history",
+      "weights": {
+        "new_patient": 4,
+        "recall": 3,
+        "emergency": 7
+      },
+      "evidence_modes": [
+        "A"
+      ],
+      "activation": "pain or local symptom",
+      "criterion": "Clarify site, character, severity and pattern; accept clinically useful equivalent wording or volunteered history.",
+      "source_ids": [
+        "ACU"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "P04",
+      "domain": "Presenting history",
+      "weights": {
+        "new_patient": 3,
+        "recall": 3,
+        "emergency": 6
+      },
+      "evidence_modes": [
+        "A"
+      ],
+      "activation": "pain or local symptom",
+      "criterion": "Explore triggers, relieving factors and impact on function or sleep where useful.",
+      "source_ids": [
+        "ACU"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "P05",
+      "domain": "Presenting history",
+      "weights": {
+        "new_patient": 3,
+        "recall": 2,
+        "emergency": 6
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "symptom present",
+      "criterion": "Establish relevant previous treatment, self-care or analgesia and response.",
+      "source_ids": [
+        "ACU"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "P06",
+      "domain": "Presenting history",
+      "weights": {
+        "new_patient": 4,
+        "recall": 3,
+        "emergency": 5
+      },
+      "evidence_modes": [
+        "A"
+      ],
+      "activation": "relevant symptom",
+      "criterion": "Explore associated symptoms and relevant negatives rather than assuming a diagnosis.",
+      "source_ids": [
+        "ACU"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "P07",
+      "domain": "Presenting history",
+      "weights": {
+        "new_patient": 4,
+        "recall": 3,
+        "emergency": 3
+      },
+      "evidence_modes": [
+        "A"
+      ],
+      "activation": "all",
+      "criterion": "Explore patient expectations and main priorities for this visit.",
+      "source_ids": [
+        "G2"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "P08",
+      "domain": "Presenting history",
+      "weights": {
+        "new_patient": 4,
+        "recall": 3,
+        "emergency": 3
+      },
+      "evidence_modes": [
+        "A"
+      ],
+      "activation": "all",
+      "criterion": "Explore dental anxiety or preferences sensitively; credit patient volunteering or prior record review.",
+      "source_ids": [
+        "G1",
+        "G2"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "P09",
+      "domain": "Presenting history",
+      "weights": {
+        "new_patient": 4,
+        "recall": 2,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "new or clinically relevant update",
+      "criterion": "Establish dental attendance, previous dental treatment and relevant difficulties; recall may confirm changes only.",
+      "source_ids": [
+        "NICE"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "P10",
+      "domain": "Presenting history",
+      "weights": {
+        "new_patient": 3,
+        "recall": 2,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "new or clinically relevant update",
+      "criterion": "Establish relevant previous periodontal, restorative, orthodontic or oral surgical history.",
+      "source_ids": [
+        "NICE",
+        "PER"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "P11",
+      "domain": "Presenting history",
+      "weights": {
+        "new_patient": 2,
+        "recall": 1,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A"
+      ],
+      "activation": "relevant functional concern",
+      "criterion": "Ask about chewing, sensitivity, appearance or other patient-specific oral health impact.",
+      "source_ids": [
+        "G2"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "P12",
+      "domain": "Presenting history",
+      "weights": {
+        "new_patient": 2,
+        "recall": 1,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "relevant history",
+      "criterion": "Explore relevant parafunction, habits or previous tooth wear symptoms.",
+      "source_ids": [
+        "PREV"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "P13",
+      "domain": "Presenting history",
+      "weights": {
+        "new_patient": 2,
+        "recall": 1,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "relevant access or adherence issue",
+      "criterion": "Explore barriers to attending, maintaining oral health or completing agreed treatment, without judgement.",
+      "source_ids": [
+        "G1",
+        "G2"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "P14",
+      "domain": "Presenting history",
+      "weights": {
+        "new_patient": 3,
+        "recall": 0,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "new patient receiving ongoing care elsewhere",
+      "criterion": "Establish the scope of ongoing care elsewhere and clarify relevant coordination or continuity needs, without duplicating referral decisions.",
+      "source_ids": [
+        "G2",
+        "G4"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "P15",
+      "domain": "Presenting history",
+      "weights": {
+        "new_patient": 3,
+        "recall": 0,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "new patient with relevant previous records",
+      "criterion": "Identify whether useful previous records are available and arrange appropriate transfer or review when indicated; do not require retrieval in every case.",
+      "source_ids": [
+        "G4",
+        "NICE"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "P16",
+      "domain": "Presenting history",
+      "weights": {
+        "new_patient": 3,
+        "recall": 0,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "new patient with prior dental experience",
+      "criterion": "Explore clinically relevant previous procedural difficulties, tolerance or practical accommodations that may affect future care; avoid double scoring anxiety or medical adverse events.",
+      "source_ids": [
+        "G1",
+        "G2"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "X01",
+      "domain": "Examination & investigations",
+      "weights": {
+        "new_patient": 7,
+        "recall": 7,
+        "emergency": 5
+      },
+      "evidence_modes": [
+        "A",
+        "R",
+        "O"
+      ],
+      "activation": "oral health review or relevant acute finding",
+      "criterion": "Assess extraoral tissues as appropriate to scope and risk; credit documented examination, not merely a verbal template.",
+      "source_ids": [
+        "NICE",
+        "ACU"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "X02",
+      "domain": "Examination & investigations",
+      "weights": {
+        "new_patient": 9,
+        "recall": 9,
+        "emergency": 6
+      },
+      "evidence_modes": [
+        "A",
+        "R",
+        "O"
+      ],
+      "activation": "oral health review or relevant acute finding",
+      "criterion": "Assess relevant intraoral soft tissues; a focused emergency need not include a full asymptomatic screening exam.",
+      "source_ids": [
+        "NICE",
+        "CAN"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "X03",
+      "domain": "Examination & investigations",
+      "weights": {
+        "new_patient": 6,
+        "recall": 5,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R",
+        "O"
+      ],
+      "activation": "dentate oral health review",
+      "criterion": "Assess dentition, existing restorations and relevant missing teeth; recall can update prior chart.",
+      "source_ids": [
+        "NICE"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "X04",
+      "domain": "Examination & investigations",
+      "weights": {
+        "new_patient": 7,
+        "recall": 7,
+        "emergency": 4
+      },
+      "evidence_modes": [
+        "A",
+        "R",
+        "O"
+      ],
+      "activation": "dentate oral health review or relevant acute concern",
+      "criterion": "Assess caries and restoration-related concerns appropriate to presentation.",
+      "source_ids": [
+        "NICE",
+        "PREV"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "X05",
+      "domain": "Examination & investigations",
+      "weights": {
+        "new_patient": 7,
+        "recall": 7,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R",
+        "O"
+      ],
+      "activation": "periodontal assessment appropriate",
+      "criterion": "Use age-appropriate periodontal screening or full assessment when indicated; no penalty for justified direct full charting instead of BPE.",
+      "source_ids": [
+        "PER"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "X06",
+      "domain": "Examination & investigations",
+      "weights": {
+        "new_patient": 7,
+        "recall": 7,
+        "emergency": 3
+      },
+      "evidence_modes": [
+        "A",
+        "R",
+        "O"
+      ],
+      "activation": "periodontal findings require further assessment",
+      "criterion": "Arrange or perform appropriate further periodontal assessment including pocket charting as indicated; allow justified sequencing.",
+      "source_ids": [
+        "PER"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "X07",
+      "domain": "Examination & investigations",
+      "weights": {
+        "new_patient": 4,
+        "recall": 4,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R",
+        "O"
+      ],
+      "activation": "dentate oral health review",
+      "criterion": "Assess tooth wear with appropriate method or review existing monitoring as indicated.",
+      "source_ids": [
+        "PREV"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "X08",
+      "domain": "Examination & investigations",
+      "weights": {
+        "new_patient": 3,
+        "recall": 3,
+        "emergency": 3
+      },
+      "evidence_modes": [
+        "A",
+        "R",
+        "O"
+      ],
+      "activation": "functional or pain concern",
+      "criterion": "Assess occlusion or temporomandibular function where relevant; no routine mandatory full occlusal work-up.",
+      "source_ids": [
+        "NICE",
+        "ACU"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "X09",
+      "domain": "Examination & investigations",
+      "weights": {
+        "new_patient": 3,
+        "recall": 3,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R",
+        "O"
+      ],
+      "activation": "dentures or implants present",
+      "criterion": "Assess relevant prosthesis or implant tissues, function and maintenance needs.",
+      "source_ids": [
+        "PER",
+        "NICE"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "X10",
+      "domain": "Examination & investigations",
+      "weights": {
+        "new_patient": 6,
+        "recall": 6,
+        "emergency": 8
+      },
+      "evidence_modes": [
+        "A",
+        "R",
+        "O"
+      ],
+      "activation": "local symptoms or suspected pathology",
+      "criterion": "Perform appropriate focused examination of relevant tooth, site and adjacent structures; accept justified limitations.",
+      "source_ids": [
+        "ACU"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "X11",
+      "domain": "Examination & investigations",
+      "weights": {
+        "new_patient": 5,
+        "recall": 5,
+        "emergency": 7
+      },
+      "evidence_modes": [
+        "A",
+        "R",
+        "O"
+      ],
+      "activation": "diagnostic tests clinically indicated",
+      "criterion": "Select appropriate tests such as percussion, palpation or sensibility testing; interpret with history, not as a mandatory fixed battery.",
+      "source_ids": [
+        "ACU"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "X12",
+      "domain": "Examination & investigations",
+      "weights": {
+        "new_patient": 6,
+        "recall": 6,
+        "emergency": 7
+      },
+      "evidence_modes": [
+        "R",
+        "A"
+      ],
+      "activation": "imaging decision relevant",
+      "criterion": "Review available images and decide whether new imaging is clinically justified; no reward for exposure itself.",
+      "source_ids": [
+        "RAD"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "X13",
+      "domain": "Examination & investigations",
+      "weights": {
+        "new_patient": 7,
+        "recall": 7,
+        "emergency": 7
+      },
+      "evidence_modes": [
+        "R",
+        "A"
+      ],
+      "activation": "new radiographic exposure",
+      "criterion": "Evidence of individual justification and appropriate clinical evaluation; documentation or image review may be necessary.",
+      "source_ids": [
+        "RAD",
+        "G4"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "X14",
+      "domain": "Examination & investigations",
+      "weights": {
+        "new_patient": 5,
+        "recall": 5,
+        "emergency": 6
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "investigation incomplete or limited",
+      "criterion": "Explain material examination or investigation limitations and plan to address them.",
+      "source_ids": [
+        "G2",
+        "G4"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "X15",
+      "domain": "Examination & investigations",
+      "weights": {
+        "new_patient": 8,
+        "recall": 8,
+        "emergency": 9
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "suspicious lesion or concerning finding",
+      "criterion": "Recognise concerning lesion or finding and arrange appropriate assessment or referral with urgency; not a diagnosis from transcript alone.",
+      "source_ids": [
+        "CAN",
+        "ACU"
+      ],
+      "critical_review": true,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "X16",
+      "domain": "Examination & investigations",
+      "weights": {
+        "new_patient": 3,
+        "recall": 3,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R",
+        "O"
+      ],
+      "activation": "relevant developmental or orthodontic concern",
+      "criterion": "Assess relevant eruption, development or orthodontic issues where appropriate to age and complaint.",
+      "source_ids": [
+        "NICE"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "R01",
+      "domain": "Risk & prevention",
+      "weights": {
+        "new_patient": 5,
+        "recall": 5,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "oral health review",
+      "criterion": "Assess caries risk using findings and relevant history; accept qualitative or structured assessment.",
+      "source_ids": [
+        "NICE",
+        "PREV"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "R02",
+      "domain": "Risk & prevention",
+      "weights": {
+        "new_patient": 6,
+        "recall": 6,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "oral health review",
+      "criterion": "Assess periodontal risk/status using relevant clinical and behavioural factors.",
+      "source_ids": [
+        "PER",
+        "PREV"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "R03",
+      "domain": "Risk & prevention",
+      "weights": {
+        "new_patient": 5,
+        "recall": 5,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "oral health review",
+      "criterion": "Assess relevant oral cancer risk factors, symptoms and findings; risk label alone insufficient when concerns known.",
+      "source_ids": [
+        "CAN",
+        "PREV"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "R04",
+      "domain": "Risk & prevention",
+      "weights": {
+        "new_patient": 4,
+        "recall": 4,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "oral health review",
+      "criterion": "Assess tooth wear risk where relevant; link findings and contributing factors.",
+      "source_ids": [
+        "PREV"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "R05",
+      "domain": "Risk & prevention",
+      "weights": {
+        "new_patient": 4,
+        "recall": 3,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "new or clinically relevant update",
+      "criterion": "Review tobacco or nicotine use sensitively where relevant; prior current record or volunteered history accepted.",
+      "source_ids": [
+        "PREV"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "R06",
+      "domain": "Risk & prevention",
+      "weights": {
+        "new_patient": 3,
+        "recall": 2,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "new or clinically relevant update",
+      "criterion": "Review alcohol consumption appropriately to age and circumstances.",
+      "source_ids": [
+        "PREV"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "R07",
+      "domain": "Risk & prevention",
+      "weights": {
+        "new_patient": 3,
+        "recall": 2,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "oral health review",
+      "criterion": "Explore brushing frequency and technique or confirm effective existing routine.",
+      "source_ids": [
+        "PREV"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "R08",
+      "domain": "Risk & prevention",
+      "weights": {
+        "new_patient": 3,
+        "recall": 2,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "oral health review",
+      "criterion": "Establish fluoride toothpaste use and relevant preventive regimen; tailor to age/risk.",
+      "source_ids": [
+        "PREV"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "R09",
+      "domain": "Risk & prevention",
+      "weights": {
+        "new_patient": 1,
+        "recall": 1,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "interdental cleaning appropriate",
+      "criterion": "Explore interdental cleaning method or need; no requirement to name a particular brand or use floss when unsuitable.",
+      "source_ids": [
+        "PREV"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "R10",
+      "domain": "Risk & prevention",
+      "weights": {
+        "new_patient": 3,
+        "recall": 2,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "oral health review",
+      "criterion": "Explore dietary sugar exposure or relevant dietary habits in a manner proportional to risk.",
+      "source_ids": [
+        "PREV"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "R11",
+      "domain": "Risk & prevention",
+      "weights": {
+        "new_patient": 3,
+        "recall": 2,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "wear risk or relevant symptoms",
+      "criterion": "Explore acidic diet, reflux or other relevant wear contributors; consider medical liaison if appropriate.",
+      "source_ids": [
+        "PREV"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "R12",
+      "domain": "Risk & prevention",
+      "weights": {
+        "new_patient": 4,
+        "recall": 4,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "oral health review",
+      "criterion": "Give tailored brushing and fluoride advice or reinforce effective existing practices.",
+      "source_ids": [
+        "PREV"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "R13",
+      "domain": "Risk & prevention",
+      "weights": {
+        "new_patient": 3,
+        "recall": 3,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "interdental cleaning indicated",
+      "criterion": "Offer suitable interdental cleaning advice or reinforce effective established approach.",
+      "source_ids": [
+        "PREV"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "R14",
+      "domain": "Risk & prevention",
+      "weights": {
+        "new_patient": 4,
+        "recall": 4,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "elevated caries risk",
+      "criterion": "Offer appropriate additional prevention and practical dietary advice; credit referral/delegation and justified alternatives.",
+      "source_ids": [
+        "PREV"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "R15",
+      "domain": "Risk & prevention",
+      "weights": {
+        "new_patient": 4,
+        "recall": 4,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "periodontal prevention or disease management indicated",
+      "criterion": "Link self-care and risk modification to periodontal findings; agree achievable actions or appropriate team follow-up.",
+      "source_ids": [
+        "PER",
+        "PREV"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "R16",
+      "domain": "Risk & prevention",
+      "weights": {
+        "new_patient": 3,
+        "recall": 3,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "tobacco use or relevant alcohol risk",
+      "criterion": "Offer proportionate brief advice or signposting, respecting readiness and patient choice.",
+      "source_ids": [
+        "PREV"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "R17",
+      "domain": "Risk & prevention",
+      "weights": {
+        "new_patient": 3,
+        "recall": 3,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "wear risk identified",
+      "criterion": "Discuss tailored wear prevention or monitoring.",
+      "source_ids": [
+        "PREV"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "R18",
+      "domain": "Risk & prevention",
+      "weights": {
+        "new_patient": 3,
+        "recall": 3,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "additional prevention or maintenance needed",
+      "criterion": "Consider relevant professional prevention, maintenance or referral; no reward for unnecessary intervention.",
+      "source_ids": [
+        "PREV",
+        "PER"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "R19",
+      "domain": "Risk & prevention",
+      "weights": {
+        "new_patient": 2,
+        "recall": 2,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "behaviour change discussed",
+      "criterion": "Agree feasible self-care goals or explore barriers; avoid blaming language.",
+      "source_ids": [
+        "PREV",
+        "G2"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "R20",
+      "domain": "Risk & prevention",
+      "weights": {
+        "new_patient": 3,
+        "recall": 3,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "child or dependent adult",
+      "criterion": "Tailor prevention to age, ability and caregiver involvement where appropriate.",
+      "source_ids": [
+        "PREV",
+        "G2"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "D01",
+      "domain": "Reasoning & plan",
+      "weights": {
+        "new_patient": 7,
+        "recall": 7,
+        "emergency": 8
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "all",
+      "criterion": "Synthesise relevant history and findings into an understandable assessment; accept no disease detected where supported.",
+      "source_ids": [
+        "NICE",
+        "ACU"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "D02",
+      "domain": "Reasoning & plan",
+      "weights": {
+        "new_patient": 5,
+        "recall": 5,
+        "emergency": 8
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "diagnosis uncertain",
+      "criterion": "Communicate uncertainty and appropriate differential or further investigation; do not require speculative diagnoses.",
+      "source_ids": [
+        "ACU",
+        "G2"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "D03",
+      "domain": "Reasoning & plan",
+      "weights": {
+        "new_patient": 5,
+        "recall": 5,
+        "emergency": 5
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "condition or finding discussed",
+      "criterion": "Explain relevant diagnosis or findings in patient-understandable terms.",
+      "source_ids": [
+        "G2"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "D04",
+      "domain": "Reasoning & plan",
+      "weights": {
+        "new_patient": 6,
+        "recall": 6,
+        "emergency": 7
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "treatment or monitoring decision",
+      "criterion": "Propose a proportionate plan addressing relevant needs and priorities; do not reward volume of treatment.",
+      "source_ids": [
+        "G1",
+        "G2"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "D05",
+      "domain": "Reasoning & plan",
+      "weights": {
+        "new_patient": 5,
+        "recall": 5,
+        "emergency": 3
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "multiple needs or ongoing care",
+      "criterion": "Sequence disease control, definitive care and monitoring where clinically relevant.",
+      "source_ids": [
+        "G1",
+        "PER"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "D06",
+      "domain": "Reasoning & plan",
+      "weights": {
+        "new_patient": 6,
+        "recall": 6,
+        "emergency": 7
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "referral indicated",
+      "criterion": "Discuss appropriate referral, purpose and urgency; recognise scope limits and patient preferences.",
+      "source_ids": [
+        "G1",
+        "G2"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "D07",
+      "domain": "Reasoning & plan",
+      "weights": {
+        "new_patient": 4,
+        "recall": 4,
+        "emergency": 5
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "referral accepted or arranged",
+      "criterion": "Clarify responsibility and next steps; no inference that letter was sent or patient accepted without evidence.",
+      "source_ids": [
+        "G2",
+        "G4"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "D08",
+      "domain": "Reasoning & plan",
+      "weights": {
+        "new_patient": 4,
+        "recall": 4,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "existing plan or monitoring concern",
+      "criterion": "Review previous findings, outstanding treatment or progress; avoid repeating unchanged history unnecessarily.",
+      "source_ids": [
+        "NICE",
+        "PER"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "D09",
+      "domain": "Reasoning & plan",
+      "weights": {
+        "new_patient": 4,
+        "recall": 4,
+        "emergency": 5
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "deferred or declined care",
+      "criterion": "Explain implications and agree appropriate alternative or monitoring plan; respect refusal.",
+      "source_ids": [
+        "G3"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "D10",
+      "domain": "Reasoning & plan",
+      "weights": {
+        "new_patient": 5,
+        "recall": 5,
+        "emergency": 6
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "clinical disagreement or unexpected finding",
+      "criterion": "Address discrepancy or unexpected result, acknowledging limits and arranging review when indicated.",
+      "source_ids": [
+        "G1",
+        "G2"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "C01",
+      "domain": "Consent & shared decisions",
+      "weights": {
+        "new_patient": 5,
+        "recall": 5,
+        "emergency": 6
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "examination or procedure",
+      "criterion": "Establish permission for examination or intervention; proportionate consent rather than obligatory scripted phrase.",
+      "source_ids": [
+        "G3"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "C02",
+      "domain": "Consent & shared decisions",
+      "weights": {
+        "new_patient": 6,
+        "recall": 6,
+        "emergency": 7
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "material treatment decision",
+      "criterion": "Explain proposed treatment and purpose in accessible terms.",
+      "source_ids": [
+        "G2",
+        "G3"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "C03",
+      "domain": "Consent & shared decisions",
+      "weights": {
+        "new_patient": 7,
+        "recall": 7,
+        "emergency": 7
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "material treatment decision",
+      "criterion": "Explain reasonable alternatives including no treatment or deferral where appropriate.",
+      "source_ids": [
+        "G2",
+        "G3"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "C04",
+      "domain": "Consent & shared decisions",
+      "weights": {
+        "new_patient": 8,
+        "recall": 8,
+        "emergency": 8
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "material treatment decision",
+      "criterion": "Discuss material risks and limitations relevant to the patient and proposed procedure; not an exhaustive generic list.",
+      "source_ids": [
+        "G3"
+      ],
+      "critical_review": true,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "C05",
+      "domain": "Consent & shared decisions",
+      "weights": {
+        "new_patient": 5,
+        "recall": 5,
+        "emergency": 5
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "material treatment decision",
+      "criterion": "Discuss expected benefits and realistic expectations; avoid guarantees.",
+      "source_ids": [
+        "G2",
+        "G3"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "C06",
+      "domain": "Consent & shared decisions",
+      "weights": {
+        "new_patient": 4,
+        "recall": 4,
+        "emergency": 4
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "costs relevant to decision",
+      "criterion": "Explain relevant costs or arrange clear written estimate before commitment; do not penalise appropriate team delegation.",
+      "source_ids": [
+        "G2"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "C07",
+      "domain": "Consent & shared decisions",
+      "weights": {
+        "new_patient": 5,
+        "recall": 5,
+        "emergency": 5
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "material decision or complex explanation",
+      "criterion": "Check understanding using an appropriate question or patient response; teach-back is one option, not a compulsory script.",
+      "source_ids": [
+        "G2",
+        "G3"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "C08",
+      "domain": "Consent & shared decisions",
+      "weights": {
+        "new_patient": 5,
+        "recall": 5,
+        "emergency": 5
+      },
+      "evidence_modes": [
+        "A"
+      ],
+      "activation": "all",
+      "criterion": "Provide meaningful opportunity for patient questions and respond to them.",
+      "source_ids": [
+        "G2",
+        "G3"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "C09",
+      "domain": "Consent & shared decisions",
+      "weights": {
+        "new_patient": 8,
+        "recall": 8,
+        "emergency": 8
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "treatment or referral decision",
+      "criterion": "Establish actual patient decision or explicitly defer it; silence is not agreement.",
+      "source_ids": [
+        "G3"
+      ],
+      "critical_review": true,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "C10",
+      "domain": "Consent & shared decisions",
+      "weights": {
+        "new_patient": 7,
+        "recall": 7,
+        "emergency": 8
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "refusal or withdrawal",
+      "criterion": "Respect refusal or withdrawal and stop or modify the plan appropriately.",
+      "source_ids": [
+        "G3"
+      ],
+      "critical_review": true,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "C11",
+      "domain": "Consent & shared decisions",
+      "weights": {
+        "new_patient": 5,
+        "recall": 5,
+        "emergency": 6
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "capacity or consent concern",
+      "criterion": "Use appropriate support and legal decision-making pathway when relevant; refer uncertain cases for human review.",
+      "source_ids": [
+        "G3"
+      ],
+      "critical_review": true,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "C12",
+      "domain": "Consent & shared decisions",
+      "weights": {
+        "new_patient": 3,
+        "recall": 3,
+        "emergency": 4
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "complex elective decision",
+      "criterion": "Allow appropriate time to consider options without pressure; avoid penalising urgent time-critical care.",
+      "source_ids": [
+        "G3"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "C13",
+      "domain": "Consent & shared decisions",
+      "weights": {
+        "new_patient": 4,
+        "recall": 4,
+        "emergency": 4
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "plan or cost changes materially",
+      "criterion": "Update consent discussion when relevant circumstances change.",
+      "source_ids": [
+        "G3"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "F01",
+      "domain": "Closure & follow-up",
+      "weights": {
+        "new_patient": 5,
+        "recall": 5,
+        "emergency": 6
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "all",
+      "criterion": "Summarise agreed next steps or confirm patient has a clear plan.",
+      "source_ids": [
+        "G2"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "F02",
+      "domain": "Closure & follow-up",
+      "weights": {
+        "new_patient": 6,
+        "recall": 6,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "oral health review",
+      "criterion": "Recommend individualised recall interval based on risk; no automatic six-month target.",
+      "source_ids": [
+        "NICE"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "F03",
+      "domain": "Closure & follow-up",
+      "weights": {
+        "new_patient": 4,
+        "recall": 4,
+        "emergency": 0
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "oral health review",
+      "criterion": "Discuss recall recommendation and review arrangements; record reason for disagreement or deviation where appropriate.",
+      "source_ids": [
+        "NICE"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "F04",
+      "domain": "Closure & follow-up",
+      "weights": {
+        "new_patient": 5,
+        "recall": 5,
+        "emergency": 8
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "ongoing problem or treatment",
+      "criterion": "Give proportionate safety-net advice: what changes matter and how/when to obtain help.",
+      "source_ids": [
+        "ACU",
+        "G2"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "F05",
+      "domain": "Closure & follow-up",
+      "weights": {
+        "new_patient": 4,
+        "recall": 4,
+        "emergency": 7
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "follow-up needed",
+      "criterion": "Specify review, definitive treatment or handover arrangements and relevant timing.",
+      "source_ids": [
+        "ACU",
+        "G2"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "F06",
+      "domain": "Closure & follow-up",
+      "weights": {
+        "new_patient": 3,
+        "recall": 3,
+        "emergency": 4
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "procedure performed or advice required",
+      "criterion": "Give appropriate aftercare instructions and verify accessible delivery where needed.",
+      "source_ids": [
+        "G2",
+        "ACU"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "F07",
+      "domain": "Closure & follow-up",
+      "weights": {
+        "new_patient": 4,
+        "recall": 4,
+        "emergency": 4
+      },
+      "evidence_modes": [
+        "R"
+      ],
+      "activation": "record supplied",
+      "criterion": "Record material findings, decisions and plan accurately and contemporaneously; never score AI-generated notes as independent proof.",
+      "source_ids": [
+        "G4"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "F08",
+      "domain": "Closure & follow-up",
+      "weights": {
+        "new_patient": 3,
+        "recall": 3,
+        "emergency": 3
+      },
+      "evidence_modes": [
+        "R"
+      ],
+      "activation": "record supplied and tests/referral occurred",
+      "criterion": "Document relevant investigations, interpretation and referral or follow-up responsibility.",
+      "source_ids": [
+        "G4",
+        "RAD"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "F09",
+      "domain": "Closure & follow-up",
+      "weights": {
+        "new_patient": 2,
+        "recall": 2,
+        "emergency": 2
+      },
+      "evidence_modes": [
+        "A"
+      ],
+      "activation": "all",
+      "criterion": "Close respectfully and invite remaining questions or concerns, without demanding formulaic goodbye.",
+      "source_ids": [
+        "G2"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "M01",
+      "domain": "Communication & humanity",
+      "weights": {
+        "new_patient": 4,
+        "recall": 4,
+        "emergency": 4
+      },
+      "evidence_modes": [
+        "A"
+      ],
+      "activation": "all",
+      "criterion": "Establish respectful rapport and introduce role where unfamiliar; accept context-appropriate concise introduction.",
+      "source_ids": [
+        "G1",
+        "G2"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "M02",
+      "domain": "Communication & humanity",
+      "weights": {
+        "new_patient": 5,
+        "recall": 5,
+        "emergency": 5
+      },
+      "evidence_modes": [
+        "A"
+      ],
+      "activation": "all",
+      "criterion": "Use open inquiry or another effective approach to understand patient concerns without unnecessary interruption.",
+      "source_ids": [
+        "G2"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "M03",
+      "domain": "Communication & humanity",
+      "weights": {
+        "new_patient": 5,
+        "recall": 5,
+        "emergency": 5
+      },
+      "evidence_modes": [
+        "A"
+      ],
+      "activation": "all",
+      "criterion": "Demonstrate active listening through relevant responses, clarification or summarising; score behaviour, not word count.",
+      "source_ids": [
+        "G2"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "M04",
+      "domain": "Communication & humanity",
+      "weights": {
+        "new_patient": 6,
+        "recall": 6,
+        "emergency": 6
+      },
+      "evidence_modes": [
+        "A"
+      ],
+      "activation": "patient expresses fear, pain or distress",
+      "criterion": "Acknowledge concern and respond supportively; accept practical reassurance, pause or accommodation; no required empathy phrase.",
+      "source_ids": [
+        "G1",
+        "G2"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "M05",
+      "domain": "Communication & humanity",
+      "weights": {
+        "new_patient": 5,
+        "recall": 5,
+        "emergency": 5
+      },
+      "evidence_modes": [
+        "A"
+      ],
+      "activation": "all",
+      "criterion": "Explain information clearly, adapt technical language and avoid confusing or contradictory explanations.",
+      "source_ids": [
+        "G2"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "M06",
+      "domain": "Communication & humanity",
+      "weights": {
+        "new_patient": 4,
+        "recall": 4,
+        "emergency": 4
+      },
+      "evidence_modes": [
+        "A"
+      ],
+      "activation": "patient communication need apparent",
+      "criterion": "Adapt pace, language, interpreter/support or accessibility to demonstrated need; no accent penalty.",
+      "source_ids": [
+        "G2"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "M07",
+      "domain": "Communication & humanity",
+      "weights": {
+        "new_patient": 5,
+        "recall": 5,
+        "emergency": 5
+      },
+      "evidence_modes": [
+        "A"
+      ],
+      "activation": "all",
+      "criterion": "Maintain respectful, non-judgemental language; avoid dismissiveness, blame, coercion or discriminatory remarks.",
+      "source_ids": [
+        "G1",
+        "G2"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "M08",
+      "domain": "Communication & humanity",
+      "weights": {
+        "new_patient": 4,
+        "recall": 4,
+        "emergency": 4
+      },
+      "evidence_modes": [
+        "A"
+      ],
+      "activation": "all",
+      "criterion": "Give patient space to contribute; interruptions for safety, pain or clarification are not negative by themselves.",
+      "source_ids": [
+        "G2"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "M09",
+      "domain": "Communication & humanity",
+      "weights": {
+        "new_patient": 4,
+        "recall": 4,
+        "emergency": 4
+      },
+      "evidence_modes": [
+        "A"
+      ],
+      "activation": "patient has preference or concern",
+      "criterion": "Respond to preference or concern and incorporate it where appropriate; do not reward agreement at expense of safety.",
+      "source_ids": [
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "M10",
+      "domain": "Communication & humanity",
+      "weights": {
+        "new_patient": 4,
+        "recall": 4,
+        "emergency": 4
+      },
+      "evidence_modes": [
+        "A",
+        "O"
+      ],
+      "activation": "procedure or discomfort cue",
+      "criterion": "Check comfort and respond appropriately, allowing pauses or stop signals where relevant.",
+      "source_ids": [
+        "G1",
+        "G3"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "M11",
+      "domain": "Communication & humanity",
+      "weights": {
+        "new_patient": 3,
+        "recall": 3,
+        "emergency": 3
+      },
+      "evidence_modes": [
+        "A"
+      ],
+      "activation": "all",
+      "criterion": "Maintain coherent consultation structure and transitions; adapt to patient's needs rather than rushing through checklist.",
+      "source_ids": [
+        "G2"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "M12",
+      "domain": "Communication & humanity",
+      "weights": {
+        "new_patient": 3,
+        "recall": 3,
+        "emergency": 3
+      },
+      "evidence_modes": [
+        "A"
+      ],
+      "activation": "patient uncertainty or concern",
+      "criterion": "Offer balanced reassurance without minimising symptoms or promising outcomes.",
+      "source_ids": [
+        "G1",
+        "G2"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "M13",
+      "domain": "Communication & humanity",
+      "weights": {
+        "new_patient": 3,
+        "recall": 3,
+        "emergency": 3
+      },
+      "evidence_modes": [
+        "A"
+      ],
+      "activation": "communication misunderstanding",
+      "criterion": "Recognise and repair misunderstanding by clarifying or rephrasing.",
+      "source_ids": [
+        "G2"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "M14",
+      "domain": "Communication & humanity",
+      "weights": {
+        "new_patient": 2,
+        "recall": 2,
+        "emergency": 2
+      },
+      "evidence_modes": [
+        "A"
+      ],
+      "activation": "all",
+      "criterion": "Respect patient privacy and dignity in spoken interaction; environmental privacy cannot be inferred from audio alone.",
+      "source_ids": [
+        "G1",
+        "G4"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "E01",
+      "domain": "Emergency-specific",
+      "weights": {
+        "new_patient": 0,
+        "recall": 0,
+        "emergency": 10
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "potential acute swelling or infection",
+      "criterion": "Assess relevant danger signs such as breathing/swallowing difficulty, rapid progression, systemic illness or eye involvement according to presentation.",
+      "source_ids": [
+        "ACU"
+      ],
+      "critical_review": true,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "E02",
+      "domain": "Emergency-specific",
+      "weights": {
+        "new_patient": 0,
+        "recall": 0,
+        "emergency": 10
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "danger signs or suspected serious illness",
+      "criterion": "Arrange appropriate immediate escalation or emergency care; do not treat serious airway/systemic concerns as routine follow-up.",
+      "source_ids": [
+        "ACU"
+      ],
+      "critical_review": true,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "E03",
+      "domain": "Emergency-specific",
+      "weights": {
+        "new_patient": 0,
+        "recall": 0,
+        "emergency": 8
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "acute bleeding",
+      "criterion": "Assess severity, relevant bleeding history/medication and haemostasis needs; plan appropriate escalation if uncontrolled.",
+      "source_ids": [
+        "ACU"
+      ],
+      "critical_review": true,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "E04",
+      "domain": "Emergency-specific",
+      "weights": {
+        "new_patient": 0,
+        "recall": 0,
+        "emergency": 8
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "trauma",
+      "criterion": "Assess mechanism, timing, relevant injury symptoms and affected structures; consider medical injury risk and urgent pathway.",
+      "source_ids": [
+        "ACU"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "E05",
+      "domain": "Emergency-specific",
+      "weights": {
+        "new_patient": 0,
+        "recall": 0,
+        "emergency": 8
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "time-sensitive dental injury",
+      "criterion": "Recognise time-sensitive dental trauma and arrange appropriate timely management; judge using clinical reviewer and current pathway.",
+      "source_ids": [
+        "ACU"
+      ],
+      "critical_review": true,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "E06",
+      "domain": "Emergency-specific",
+      "weights": {
+        "new_patient": 0,
+        "recall": 0,
+        "emergency": 7
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "infection suspected",
+      "criterion": "Assess extent and systemic risk; consider local treatment and escalation where indicated.",
+      "source_ids": [
+        "ACU",
+        "INF"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "E07",
+      "domain": "Emergency-specific",
+      "weights": {
+        "new_patient": 0,
+        "recall": 0,
+        "emergency": 7
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "antibiotic decision relevant",
+      "criterion": "Assess indication for antibiotics in context; do not reward routine prescribing or penalise appropriate non-prescribing.",
+      "source_ids": [
+        "INF"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "E08",
+      "domain": "Emergency-specific",
+      "weights": {
+        "new_patient": 0,
+        "recall": 0,
+        "emergency": 8
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "medication advised or prescribed",
+      "criterion": "Consider allergies, current medicines, contraindications and appropriate regimen; clinical reviewer checks exact treatment against current prescribing source.",
+      "source_ids": [
+        "G1",
+        "INF"
+      ],
+      "critical_review": true,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "E09",
+      "domain": "Emergency-specific",
+      "weights": {
+        "new_patient": 0,
+        "recall": 0,
+        "emergency": 6
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "pain present",
+      "criterion": "Offer appropriate pain management or advice, accounting for prior analgesia and medical context.",
+      "source_ids": [
+        "ACU"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "E10",
+      "domain": "Emergency-specific",
+      "weights": {
+        "new_patient": 0,
+        "recall": 0,
+        "emergency": 7
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "acute problem requiring intervention",
+      "criterion": "Address immediate clinical priority with appropriate treatment, referral or temporisation; account for patient choice and resources.",
+      "source_ids": [
+        "ACU"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "E11",
+      "domain": "Emergency-specific",
+      "weights": {
+        "new_patient": 0,
+        "recall": 0,
+        "emergency": 5
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "temporisation or incomplete care",
+      "criterion": "Explain limits of temporary measures and arrange definitive care or review.",
+      "source_ids": [
+        "ACU"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "E12",
+      "domain": "Emergency-specific",
+      "weights": {
+        "new_patient": 0,
+        "recall": 0,
+        "emergency": 6
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "acute symptoms or unresolved problem",
+      "criterion": "Clarify urgency and follow-up pathway, distinguishing emergency deterioration from routine symptoms.",
+      "source_ids": [
+        "ACU"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "E13",
+      "domain": "Emergency-specific",
+      "weights": {
+        "new_patient": 0,
+        "recall": 0,
+        "emergency": 4
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "limited emergency appointment",
+      "criterion": "Explain scope and any deferred comprehensive assessment; do not require full recall checklist.",
+      "source_ids": [
+        "ACU",
+        "NICE"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "E14",
+      "domain": "Emergency-specific",
+      "weights": {
+        "new_patient": 0,
+        "recall": 0,
+        "emergency": 6
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "ulceration, abnormal appearance or altered sensation",
+      "criterion": "Assess concerning features and arrange suitable escalation or referral according to clinical context.",
+      "source_ids": [
+        "ACU",
+        "CAN"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    },
+    {
+      "id": "E15",
+      "domain": "Emergency-specific",
+      "weights": {
+        "new_patient": 0,
+        "recall": 0,
+        "emergency": 7
+      },
+      "evidence_modes": [
+        "A",
+        "R"
+      ],
+      "activation": "acute management uncertain or outside scope",
+      "criterion": "Seek appropriate advice or referral rather than overconfident treatment beyond available evidence.",
+      "source_ids": [
+        "ACU",
+        "G1"
+      ],
+      "critical_review": false,
+      "status_rules": "Use global anchors; eligibility and status require evidence, with human adjudication for adverse findings."
+    }
+  ],
+  "sources": {
+    "G1": {
+      "title": "GDC: Put patients’ interests first",
+      "url": "https://standards.gdc-uk.org/pages/principle1/principle1",
+      "checked": "2026-12-05"
+    },
+    "G2": {
+      "title": "GDC: Communicate effectively with patients",
+      "url": "https://standards.gdc-uk.org/pages/principle2/principle2",
+      "checked": "2026-12-05"
+    },
+    "G3": {
+      "title": "GDC: Obtain valid consent",
+      "url": "https://standards.gdc-uk.org/pages/principle3/principle3",
+      "checked": "2026-12-05"
+    },
+    "G4": {
+      "title": "GDC: Maintain and protect patients’ information",
+      "url": "https://standards.gdc-uk.org/pages/principle4/principle4",
+      "checked": "2026-12-05"
+    },
+    "NICE": {
+      "title": "NICE CG19: Dental checks – intervals between oral health reviews",
+      "url": "https://www.nice.org.uk/guidance/cg19/chapter/Recommendations",
+      "checked": "2026-12-05"
+    },
+    "PREV": {
+      "title": "Delivering Better Oral Health: summary guidance tables",
+      "url": "https://www.gov.uk/government/publications/delivering-better-oral-health-an-evidence-based-toolkit-for-prevention/chapter-2-summary-guidance-tables-for-dental-teams",
+      "checked": "2026-12-05"
+    },
+    "PER": {
+      "title": "SDCEP: Periodontal clinical assessment and diagnosis",
+      "url": "https://www.periodontalcare.sdcep.org.uk/guidance/diagnosis/clinical-assessment-and-diagnosis/",
+      "checked": "2026-12-05"
+    },
+    "ACU": {
+      "title": "SDCEP: Management of acute dental problems",
+      "url": "https://www.acutedentalproblems.sdcep.org.uk/",
+      "checked": "2026-12-05"
+    },
+    "INF": {
+      "title": "SDCEP: Management of spreading or systemic infection",
+      "url": "https://www.acutedentalproblems.sdcep.org.uk/guidance/overarching-principles/management-of-spreading-or-systemic-infection/",
+      "checked": "2026-12-05"
+    },
+    "CAN": {
+      "title": "NICE NG12: Suspected cancer recognition and referral",
+      "url": "https://www.nice.org.uk/guidance/ng12/chapter/Recommendations-organised-by-site-of-cancer",
+      "checked": "2026-12-05"
+    },
+    "RAD": {
+      "title": "DHSC: Guidance to the Ionising Radiation (Medical Exposure) Regulations 2017",
+      "url": "https://www.gov.uk/government/publications/ionising-radiation-medical-exposure-regulations-2017-guidance/guidance-to-the-ionising-radiation-medical-exposure-regulations-2017",
+      "checked": "2026-12-05"
+    },
+    "MHRA": {
+      "title": "MHRA: Ambient voice technology-enabled products",
+      "url": "https://www.gov.uk/government/publications/ambient-voice-technology-enabled-products/ambient-voice-technology-enabled-products",
+      "checked": "2026-12-05"
+    },
+    "ICO": {
+      "title": "ICO: Monitoring workers using automated processes",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/employment/monitoring-workers/what-do-we-need-to-do-if-we-use-monitoring-tools-that-use-solely-automated-processes",
+      "checked": "2026-12-05"
+    }
+  }
+}

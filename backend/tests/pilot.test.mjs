@@ -145,10 +145,12 @@ test("clinician isolation: B cannot list, overwrite or delete A's notes", async 
   assert.ok(db.get("A#user", "n1"), "A's note survives B's delete");
 });
 
-test("pilot feature list: only core drafting features are routed", () => {
-  const pilot = "notes,quick,letter,letterReview,templates".split(",");
-  for (const f of ["lens", "check", "consent", "coach", "perio", "translate", "complex"]) assert.ok(!pilot.includes(f));
-  for (const f of pilot) assert.ok(routeFeature(f, "elite"), `${f} exists in the policy`);
+test("all features are on for the pilot (11 Dec founder decision) and each is routed for the elite plan", async () => {
+  const { readFileSync } = await import("node:fs");
+  const stages = JSON.parse(readFileSync(new URL("../cdk.json", import.meta.url), "utf8")).context.stages;
+  for (const st of Object.values(stages)) assert.equal(st.pilotFeatures, "", "empty list = every feature the plan includes");
+  for (const f of ["notes", "quick", "letter", "letterReview", "templates", "lens", "check", "consent", "coach", "perio", "translate", "complex"])
+    assert.ok(routeFeature(f, "elite"), `${f} exists in the policy`);
 });
 
 test("the Soniox key is read whether stored as plain text or JSON", async () => {

@@ -32,7 +32,7 @@
         "transcriptionProvider": "soniox",
         "sonioxSecretId": "dentomic/production/soniox",
         "speechmaticsSecretId": "dentomic/speechmatics",
-        "pilotFeatures": "notes,quick,letter,letterReview,templates"
+        "pilotFeatures": ""
       },
       "staging": {
         "modelWrite": "anthropic.claude-sonnet-4-6",
@@ -50,7 +50,7 @@
         "transcriptionProvider": "soniox",
         "sonioxSecretId": "dentomic/staging/soniox-api-key",
         "speechmaticsSecretId": "dentomic/staging/speechmatics",
-        "pilotFeatures": "notes,quick,letter,letterReview,templates"
+        "pilotFeatures": ""
       }
     }
   }

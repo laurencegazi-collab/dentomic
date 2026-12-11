@@ -15,7 +15,8 @@ window.DENTOMIC_API = window.DENTOMIC_API || null; // e.g. { transcribeUrl: "htt
 // The pilot covers recording, transcript, clinical notes, patient letters and templates only. Lens / Rate my
 // consultation, Analyse note, consent forms, medicines, perio voice charting and coaching are hidden here and
 // refused by the server (PILOT_FEATURES on the AI function). Set to false to bring them back.
-window.DENTOMIC_PILOT = true;
+// 11 Dec 2026: the founder switched every feature on for the pilot. Set to true to hide everything except notes, letters and templates.
+window.DENTOMIC_PILOT = false;
 if (window.DENTOMIC_PILOT) {
   document.documentElement.classList.add("pilot");
   const css = `

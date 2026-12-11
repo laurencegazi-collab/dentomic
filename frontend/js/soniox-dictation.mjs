@@ -3,7 +3,7 @@ import {startTranscriptionSession} from './transcription-session.mjs';
 // Existing Dentomic dictation contract. The normal recording controls own this
 // adapter, and a disconnected stream never opens a second paid connection.
 export function createSonioxDictation({request,start=startTranscriptionSession,uuid=()=>crypto.randomUUID(),constraints,purpose=()=> 'consultation',onResult=()=>{}}){
-  const callbacks={state:()=>{},partial:()=>{},final:()=>{},issue:()=>{},level:()=>{},progress:()=>{}};
+  const callbacks={state:()=>{},partial:()=>{},final:()=>{},liveFinal:()=>{},issue:()=>{},level:()=>{},progress:()=>{}};
   let active,opening,controller,identifier,ending,paused=false,outcome;
   const signalCall=(operation,id,body)=>request(operation,id,body);
   async function begin(){
@@ -26,7 +26,10 @@ export function createSonioxDictation({request,start=startTranscriptionSession,u
       issueGrant:()=>signalCall('grant',id,{purpose:selected}),
       emit:event=>{
         if(identifier!==id||abort.signal.aborted)return;
-        if(event.type==='final')confirmed+=event.text;
+        if(event.type==='final'){confirmed+=event.text;
+          // Confirmed words as they arrive, for perio voice charting (it needs them live, not at the end).
+          const conf=(event.tokens||[]).map(t=>t?.confidence).filter(Number.isFinite);
+          if(event.text&&event.text.trim())callbacks.liveFinal({text:event.text,confidence:conf.length?Math.min(...conf):undefined});}
         if(event.type==='partial'){
           provisional=event.text;
           renderProgress();
@@ -62,7 +65,7 @@ export function createSonioxDictation({request,start=startTranscriptionSession,u
     get sessionId(){return identifier;},
     get interrupted(){return outcome?.complete===false;},
     onState:fn=>{callbacks.state=fn;},onPartial:fn=>{callbacks.partial=fn;},
-    onFinal:fn=>{callbacks.final=fn;},onIssue:fn=>{callbacks.issue=fn;},onLevel:fn=>{callbacks.level=fn;},
+    onFinal:fn=>{callbacks.final=fn;},onLiveFinal:fn=>{callbacks.liveFinal=fn;},onIssue:fn=>{callbacks.issue=fn;},onLevel:fn=>{callbacks.level=fn;},
     onProgress:fn=>{callbacks.progress=fn;},
     start:begin,
     pause(){if(active&&!paused)paused=active.pause()===true;},

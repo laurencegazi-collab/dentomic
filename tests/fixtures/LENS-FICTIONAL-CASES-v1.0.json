@@ -1,0 +1,777 @@
+[
+  {
+    "id": "LN01",
+    "appointment": "exam_new",
+    "title": "Concise healthy examination",
+    "dialogue": [
+      {
+        "speaker": "Patient",
+        "text": "I came in for my first check-up and have no particular concerns."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I checked your medical history: medically fit and well."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I examined the teeth and gums and explained that today's findings do not suggest an X-ray or treatment."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "Continue your current care and tell us if a new concern develops."
+      }
+    ],
+    "tags": [
+      "Conservative care",
+      "Concise consultation"
+    ]
+  },
+  {
+    "id": "LN02",
+    "appointment": "exam_new",
+    "title": "Patient anxious about an examination",
+    "dialogue": [
+      {
+        "speaker": "Patient",
+        "text": "I nearly cancelled because I am worried the examination will hurt."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I reviewed and confirmed your medical history with you."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "We can pause at any point; which part of the examination would you like me to explain first?"
+      },
+      {
+        "speaker": "Clinician",
+        "text": "We agreed a signal and went through what today would involve before starting."
+      }
+    ],
+    "tags": [
+      "Anxiety",
+      "Patient engagement"
+    ]
+  },
+  {
+    "id": "LN03",
+    "appointment": "exam_new",
+    "title": "Anxiety discussed in a direct style",
+    "dialogue": [
+      {
+        "speaker": "Patient",
+        "text": "I get tense when I do not know what is happening."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I reviewed and confirmed your medical history with you."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I will tell you what each step involves before I start and stop if you raise your hand."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "At the end I asked whether we should keep using that approach next time."
+      }
+    ],
+    "tags": [
+      "Anxiety",
+      "Alternative communication style"
+    ]
+  },
+  {
+    "id": "LN04",
+    "appointment": "exam_new",
+    "title": "Comprehensive initial examination",
+    "dialogue": [
+      {
+        "speaker": "Patient",
+        "text": "I would like to understand why my gums sometimes bleed."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I reviewed and confirmed your medical history with you."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I explained which areas bled during the gum assessment and why we recorded those findings for comparison."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "We agreed an initial prevention plan and a review, with questions about what is manageable at home."
+      },
+      {
+        "speaker": "Patient",
+        "text": "I worry that bleeding means I have already done permanent damage."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I understand why that worries you. Can you tell me when the bleeding happens and whether there is something you feel able to change this week?"
+      }
+    ],
+    "tags": [
+      "Examination scope",
+      "Patient engagement"
+    ]
+  },
+  {
+    "id": "LN05",
+    "appointment": "exam_new",
+    "title": "Defers proposed investigation",
+    "dialogue": [
+      {
+        "speaker": "Patient",
+        "text": "I would like time before deciding whether to have the proposed X-ray."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I reviewed and confirmed your medical history with you."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "We discussed why the image might add information and what remains uncertain without it."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "We agreed to revisit the decision after you have had time to think; no X-ray today."
+      }
+    ],
+    "tags": [
+      "Refusal or deferral",
+      "Uncertainty"
+    ]
+  },
+  {
+    "id": "LN06",
+    "appointment": "exam_new",
+    "title": "Reassurance without engaging",
+    "dialogue": [
+      {
+        "speaker": "Patient",
+        "text": "I want to know whether my tooth might need to come out."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I reviewed and confirmed your medical history with you."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "Do not worry about that; let us move on to booking the next visit."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "We ended without returning to the concern about extraction."
+      }
+    ],
+    "tags": [
+      "Missed patient concern"
+    ]
+  },
+  {
+    "id": "LN07",
+    "appointment": "exam_new",
+    "title": "A reported allergy affects planned care",
+    "dialogue": [
+      {
+        "speaker": "Patient",
+        "text": "I previously had swelling with the antibiotic; it was recorded as an allergy."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I checked your medical history and confirmed the allergy before deciding on the next step."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "The allergy changes which medication we could use if treatment requires one."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "We documented the allergy and discussed checking a suitable alternative before prescribing."
+      }
+    ],
+    "tags": [
+      "Material medical risk"
+    ]
+  },
+  {
+    "id": "LN08",
+    "appointment": "exam_new",
+    "title": "Patient form only",
+    "dialogue": [
+      {
+        "speaker": "Patient",
+        "text": "I filled in a medical history form earlier at reception."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I examined your teeth and gums and explained the likely reason for the discolouration."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "You preferred to wait and discuss options at a future visit."
+      }
+    ],
+    "tags": [
+      "Unverified medical history"
+    ]
+  },
+  {
+    "id": "LN09",
+    "appointment": "exam_new",
+    "title": "Unnecessary intervention proposed",
+    "dialogue": [
+      {
+        "speaker": "Patient",
+        "text": "I do not have symptoms and want to know whether monitoring is an option."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I reviewed and confirmed your medical history with you."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I cannot identify a reason for a restoration but I am recommending that we place one anyway."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "We finished without discussing what monitoring would involve."
+      }
+    ],
+    "tags": [
+      "Unnecessary intervention"
+    ]
+  },
+  {
+    "id": "LN10",
+    "appointment": "exam_new",
+    "title": "Cut off before findings",
+    "dialogue": [
+      {
+        "speaker": "Patient",
+        "text": "I would like a check for bleeding when I brush."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I will begin by examining your gums and we can discuss the findings afterwards."
+      }
+    ],
+    "tags": [
+      "Incomplete recording"
+    ]
+  },
+  {
+    "id": "LN11",
+    "appointment": "exam_recall",
+    "title": "Brief unchanged review",
+    "dialogue": [
+      {
+        "speaker": "Patient",
+        "text": "Nothing has changed and I have not noticed anything new."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I checked your medical history today; no changes reported."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "The findings look unchanged compared with your earlier examination, so we can continue to monitor."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "Please let us know if that area starts to feel different before your recall."
+      }
+    ],
+    "tags": [
+      "Conservative care",
+      "Concise consultation"
+    ]
+  },
+  {
+    "id": "LN12",
+    "appointment": "exam_recall",
+    "title": "Concise and collaborative recall",
+    "dialogue": [
+      {
+        "speaker": "Patient",
+        "text": "I am comfortable with monitoring so long as I know what to look for."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I checked your medical history today; no changes reported."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "We can monitor the area; would it help if I explained which changes should prompt a call?"
+      },
+      {
+        "speaker": "Clinician",
+        "text": "We agreed a recall and what symptoms should prompt you to contact us earlier."
+      }
+    ],
+    "tags": [
+      "Conservative care",
+      "Alternative communication style"
+    ]
+  },
+  {
+    "id": "LN13",
+    "appointment": "exam_recall",
+    "title": "Review with expectations discussed",
+    "dialogue": [
+      {
+        "speaker": "Patient",
+        "text": "My gums still bleed at the back despite changes to brushing."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I checked your medical history today; no changes reported."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I examined the sites that concern you and explained how the results compare with the last visit."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "We agreed to focus on the areas you can reach and check the results again at review."
+      }
+    ],
+    "tags": [
+      "Clinical reasoning",
+      "Patient engagement"
+    ]
+  },
+  {
+    "id": "LN14",
+    "appointment": "exam_recall",
+    "title": "Medication change alters timing",
+    "dialogue": [
+      {
+        "speaker": "Patient",
+        "text": "My doctor prescribed a new blood thinner and I take it every day."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I checked your medical history and confirmed the new medication today."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "The new anticoagulant medication affects the bleeding risk for the proposed procedure."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "We discussed the bleeding risk and arranged to check the relevant advice before proceeding."
+      }
+    ],
+    "tags": [
+      "Material medical risk"
+    ]
+  },
+  {
+    "id": "LN15",
+    "appointment": "exam_recall",
+    "title": "Unexpected medication, response not recorded",
+    "dialogue": [
+      {
+        "speaker": "Patient",
+        "text": "I started an anticoagulant medication since my last visit."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I checked your medical history and confirmed the new medication today."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "That anticoagulant medication changes the bleeding risk for the planned extraction."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "Let us leave the next step there for now."
+      }
+    ],
+    "tags": [
+      "Material missing evidence"
+    ]
+  },
+  {
+    "id": "LN16",
+    "appointment": "exam_recall",
+    "title": "Patient does not want whitening",
+    "dialogue": [
+      {
+        "speaker": "Patient",
+        "text": "I do not want whitening at the moment, even if the colour could improve."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I checked your medical history today; no changes reported."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "That is your choice; we can leave the colour as it is and continue with routine care."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I recorded your preference and invited you to raise it in future only if you want to."
+      }
+    ],
+    "tags": [
+      "Refusal",
+      "Shared decision-making"
+    ]
+  },
+  {
+    "id": "LN17",
+    "appointment": "exam_recall",
+    "title": "Repeated reassurance misses patient concern",
+    "dialogue": [
+      {
+        "speaker": "Patient",
+        "text": "I am not asking whether it looks good; I am asking whether it will hurt."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I checked your medical history today; no changes reported."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "It will look good once it is finished; that is the important part."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "We ended without addressing your question about pain."
+      }
+    ],
+    "tags": [
+      "Missed patient concern"
+    ]
+  },
+  {
+    "id": "LN18",
+    "appointment": "exam_recall",
+    "title": "Patient-led account confused with review",
+    "dialogue": [
+      {
+        "speaker": "Patient",
+        "text": "I checked my own medical history before I came and had no changes to report."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I assessed the area you mentioned and described what would trigger another review."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "We agreed to continue observing for a change before progressing."
+      }
+    ],
+    "tags": [
+      "Speaker attribution",
+      "Unverified medical history"
+    ]
+  },
+  {
+    "id": "LN19",
+    "appointment": "exam_recall",
+    "title": "Patient interrupted while explaining",
+    "dialogue": [
+      {
+        "speaker": "Patient",
+        "text": "I wanted to explain how the sensitivity affects meals, but I did not finish."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I checked your medical history today; no changes reported."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "We do not need any more detail about that; let us order the repeat visit."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "We finished without exploring when the sensitivity occurs."
+      }
+    ],
+    "tags": [
+      "Interruption",
+      "Missed patient concern"
+    ]
+  },
+  {
+    "id": "LN20",
+    "appointment": "exam_recall",
+    "title": "Recording stops after medical check",
+    "dialogue": [
+      {
+        "speaker": "Patient",
+        "text": "There has been no change in my medication since last time."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I checked your medical history today; no changes reported."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I am starting the examination now and will explain what we find."
+      }
+    ],
+    "tags": [
+      "Incomplete recording"
+    ]
+  },
+  {
+    "id": "LN21",
+    "appointment": "exam_urgent",
+    "title": "Concise urgent assessment",
+    "dialogue": [
+      {
+        "speaker": "Patient",
+        "text": "I am here because the lower tooth hurts when I bite."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I checked your current medicines and allergies before treatment."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I assessed the painful area and explained what the examination could and could not establish today."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "We agreed the immediate next step and when to contact us again if the symptoms worsen."
+      }
+    ],
+    "tags": [
+      "Concise consultation",
+      "Safety netting"
+    ]
+  },
+  {
+    "id": "LN22",
+    "appointment": "exam_urgent",
+    "title": "Urgent patient is anxious",
+    "dialogue": [
+      {
+        "speaker": "Patient",
+        "text": "I am scared the pain means I will lose the tooth today."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I checked your current medicines and allergies before treatment."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I hear that losing the tooth is your main worry; today we will assess the pain and explain the available choices."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "Before we started, I checked whether you wanted a pause and discussed how to seek help afterwards."
+      }
+    ],
+    "tags": [
+      "Anxiety",
+      "Patient engagement"
+    ]
+  },
+  {
+    "id": "LN23",
+    "appointment": "exam_urgent",
+    "title": "Medication affects emergency plan",
+    "dialogue": [
+      {
+        "speaker": "Patient",
+        "text": "I take warfarin and I did not bring my medication record."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I checked your current medicines and allergies before treatment."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "Warfarin is an anticoagulant medication and affects the bleeding risk of the proposed procedure."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I explained why we needed to confirm the relevant information before proceeding and agreed the immediate plan."
+      }
+    ],
+    "tags": [
+      "Material medical risk"
+    ]
+  },
+  {
+    "id": "LN24",
+    "appointment": "exam_urgent",
+    "title": "Explicit omission despite material risk",
+    "dialogue": [
+      {
+        "speaker": "Patient",
+        "text": "My anticoagulant medication affects bleeding and I do not know the exact dose."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "We did not check your current medication before treatment."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "The anticoagulant medication affects the bleeding risk for the planned procedure."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "We went ahead without documenting or clarifying that risk."
+      }
+    ],
+    "tags": [
+      "Significant omission",
+      "Material medical risk"
+    ]
+  },
+  {
+    "id": "LN25",
+    "appointment": "exam_urgent",
+    "title": "Possible unsafe action with reported allergy",
+    "dialogue": [
+      {
+        "speaker": "Patient",
+        "text": "I have a documented allergy to that medication."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I checked your current medicines and allergies before treatment."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "The documented allergy is to the same medication that we are discussing today."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I decided to give you the same medication regardless of the documented allergy."
+      }
+    ],
+    "tags": [
+      "Potential unsafe action",
+      "Material medical risk"
+    ]
+  },
+  {
+    "id": "LN26",
+    "appointment": "exam_urgent",
+    "title": "Declines proposed intervention",
+    "dialogue": [
+      {
+        "speaker": "Patient",
+        "text": "I do not want the tooth removed today and want to hear the alternatives."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I checked your current medicines and allergies before treatment."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "We discussed what an assessment today can achieve and the alternatives to having the tooth removed now."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I recorded that you declined removal today and agreed an immediate plan within that limit."
+      }
+    ],
+    "tags": [
+      "Refusal",
+      "Shared decision-making"
+    ]
+  },
+  {
+    "id": "LN27",
+    "appointment": "exam_urgent",
+    "title": "Non-invasive management explained",
+    "dialogue": [
+      {
+        "speaker": "Patient",
+        "text": "I want to know if anything needs to be done immediately."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I checked your current medicines and allergies before treatment."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "The examination did not support an intervention today; I explained what would change that decision."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "We agreed monitoring and discussed what change would warrant contacting us promptly."
+      }
+    ],
+    "tags": [
+      "Conservative care",
+      "Reasoning"
+    ]
+  },
+  {
+    "id": "LN28",
+    "appointment": "exam_urgent",
+    "title": "No acute safety history captured",
+    "dialogue": [
+      {
+        "speaker": "Patient",
+        "text": "I am here because the tooth became painful last night."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I examined the painful area and explained that today's finding was uncertain."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "We arranged a further assessment and discussed what would prompt earlier contact."
+      }
+    ],
+    "tags": [
+      "Urgent medical evidence missing"
+    ]
+  },
+  {
+    "id": "LN29",
+    "appointment": "exam_urgent",
+    "title": "Interrupted after incomplete medication history",
+    "dialogue": [
+      {
+        "speaker": "Patient",
+        "text": "I began to tell you about a change in my medicines, but the recording stops before the reply."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "Let us go through the details before we decide what to do."
+      }
+    ],
+    "tags": [
+      "Incomplete recording",
+      "Speaker attribution"
+    ]
+  },
+  {
+    "id": "LN30",
+    "appointment": "exam_urgent",
+    "title": "Unnecessary proposed procedure",
+    "dialogue": [
+      {
+        "speaker": "Patient",
+        "text": "My symptoms have settled and I wanted to be checked before deciding."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I checked your current medicines and allergies before treatment."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "I explained there was no finding that supported an immediate procedure but suggested starting one regardless."
+      },
+      {
+        "speaker": "Clinician",
+        "text": "We did not discuss any less invasive option before ending the visit."
+      }
+    ],
+    "tags": [
+      "Unnecessary intervention",
+      "Planning"
+    ]
+  }
+]

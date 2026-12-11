@@ -5,12 +5,12 @@ import {fileURLToPath} from 'node:url';
 import vm from 'node:vm';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
-const caseSource = read('../compliance/working/LENS-FICTIONAL-CASES-v1.0.json');
-const catalog = read('../inputs/application/local-development/frontend/js/lens-rubric.js');
+const caseSource = read('../tests/fixtures/LENS-FICTIONAL-CASES-v1.0.json');
+const catalog = read('../frontend/js/lens-rubric.js');
 const window = {};
 vm.runInNewContext(catalog, {window});
-const rate = read('../inputs/application/local-development/frontend/js/rate.js');
-const app = read('../inputs/application/local-development/frontend/js/app.js');
+const rate = read('../frontend/js/rate.js');
+const app = read('../frontend/js/app.js');
 const section = (code, start, end) => {
   const i = code.indexOf(start), j = code.indexOf(end, i);
   assert.ok(i >= 0 && j > i, 'Lens source anchors must match the candidate');

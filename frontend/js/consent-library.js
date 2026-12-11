@@ -134,7 +134,7 @@ window.CONSENT_LIBRARY = [
       "Damage to neighbouring teeth, fillings or crowns.",
       "[upper back] [key] An opening between the socket and the maxillary sinus (an oroantral communication), which may need further treatment.",
       "[upper molar] Part of the bone behind the tooth (the tuberosity) may break away with it. This is rare and is usually repaired at the time.",
-      "[lower back] [key] Inferior dental nerve or lingual nerve damage, causing temporary, or very rarely permanent, numbness or tingling of the lip, chin or tongue.",
+      "[lower molar] [key] Inferior dental nerve or lingual nerve damage, causing temporary, or very rarely permanent, numbness or tingling of the lip, chin or tongue.",
       "[lower back] A fracture of the jaw, which is very rare.",
       "Slow bone healing (osteonecrosis) in people taking certain bone or cancer medicines, such as bisphosphonates or denosumab. This is rare.",
     ],

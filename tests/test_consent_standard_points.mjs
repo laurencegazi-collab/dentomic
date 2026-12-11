@@ -27,6 +27,12 @@ test("an extraction form lists every standard risk that applies to a lower back 
   assert.ok(!texts(P).some((t) => /maxillary sinus/.test(t)), "an upper-tooth risk is left out for a lower tooth");
 });
 
+test("the nerve risk on a simple extraction applies to lower molars and wisdom teeth, not premolars, canines or incisors", () => {
+  const nerve = (plan) => texts(pointsOf(item({ plan }))).some((t) => /Inferior dental nerve or lingual nerve damage/.test(t));
+  for (const plan of ["Extraction LL6", "Extraction LR7", "Extraction LL8"]) assert.ok(nerve(plan), plan);
+  for (const plan of ["Extraction LL5", "Extraction LR4", "Extraction LL3", "Extraction LR1", "Extraction UL6"]) assert.ok(!nerve(plan), plan);
+});
+
 test("the AI cannot drop a standard risk or add its own", () => {
   const plain = texts(pointsOf(item()));
   const P = pointsOf(item({ drop: [{ id: "r0", r: "not relevant" }, { id: "c0", r: "not discussed" }], ex: [{ t: "Invented risk of turning green.", sec: "rare", on: true }] }));

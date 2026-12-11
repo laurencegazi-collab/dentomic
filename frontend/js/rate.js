@@ -176,9 +176,21 @@ Optional highlight has criterion, text and quote. Optional patientPerspective ha
   function validateLens(t, tr, out) {
     if (!out || out.__repaired || !["conversation", "dictation"].includes(out.mode)) throw new Error("lens_invalid_output");
     const said = normQ(tr);
+    // A quote may join several excerpts with "..." (the model often does). Every part must be at least four words,
+    // said verbatim, in the order said; otherwise the evidence is not shown and the criterion is not scored.
     const Q = q => {
-      const excerpt = S(q, 300), words = normQ(excerpt);
-      return words.split(" ").length >= 4 && (" " + said + " ").includes(" " + words + " ") ? excerpt : "";
+      const excerpt = S(q, 900);
+      const parts = excerpt.split(/\s*(?:\.{3}|\u2026)\s*/).map(p => normQ(p)).filter(Boolean);
+      if (!parts.length || parts.length > 4) return "";
+      let from = 0;
+      const padded = " " + said + " ";
+      for (const words of parts) {
+        if (words.split(" ").length < 4) return "";
+        const at = padded.indexOf(" " + words + " ", from);
+        if (at < 0) return "";
+        from = at + words.length + 1;
+      }
+      return excerpt;
     };
     const dictation = out.mode === "dictation";
     const statuses = ["met", "partial", "confirmed_omission", "not_observable", "not_applicable"];
@@ -203,10 +215,10 @@ Optional highlight has criterion, text and quote. Optional patientPerspective ha
       if (dictation || (!quote && status !== "not_observable")) status = "not_observable";
       if (cat.id === "medical") {
         const active = /\b(?:medical history|medicines?|medication|allerg(?:y|ies)|medical conditions?)\b/i.test(quote);
-        const review = /\b(?:reviewed|checked|confirmed)\b/i.test(quote) && !quote.trim().endsWith("?");
+        const review = /\b(?:reviewed|checked|confirmed|confirming)\b/i.test(quote) && !quote.trim().endsWith("?");
         const routineConfirmation = /\b(?:medical history|medical conditions?|medication|medicines?|allerg(?:y|ies))\b/i.test(quote) &&
           /\b(?:no changes?|unchanged|medically fit and well|none reported|no known allergies|no medication)\b/i.test(quote) &&
-          (/\b(?:confirmed|checked|reviewed)\b/i.test(quote) || /\b(?:clinician|dentist|dcp)\s*:/i.test(quote)) &&
+          (/\b(?:confirmed|confirming|checked|reviewed)\b/i.test(quote) || /\b(?:clinician|dentist|dcp)\s*:/i.test(quote)) &&
           !quote.trim().endsWith("?");
         const update = /\b(?:unchanged|no changes?|no new|still taking|new medication|medication changes?)\b/i.test(quote);
         const urgent = /\b(?:current|today|urgent|emergency|now|before (?:we|starting|treatment)|relevant)\b/i.test(quote);

@@ -11,8 +11,8 @@ const connect = [
 const csp = [
   "default-src 'self'",
   "script-src 'self'",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self'",
   "img-src 'self' data: blob: https://*.s3.eu-west-2.amazonaws.com",
   "media-src 'self' blob:",
   `connect-src ${connect.join(" ")}`,

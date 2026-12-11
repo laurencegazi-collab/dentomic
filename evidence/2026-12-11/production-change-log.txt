@@ -56,3 +56,4 @@ arn:aws:events:eu-west-2:797205944334:rule/dentomic-guardduty-high
 2026-12-11T23:30:31Z cdk deploy production: API access log, termination protection, Bedrock adaptive retries, commit 12ef295 (rollback: Ai Lambda version 4)
 2026-12-11T23:30:57Z production: dentomic-waitlist table deletion protection on (backups denied by permission set; for Laurence)
 2026-12-11T23:34:28Z amplify production: R004 year from interval, commit b992c86 (rollback: redeploy job 43)
+2026-12-11T23:37:00Z cdk deploy production: Lambda and Bedrock throttle alarms to the alerts topic, commit a2075ba

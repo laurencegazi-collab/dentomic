@@ -43,3 +43,10 @@ arn:aws:events:eu-west-2:797205944334:rule/dentomic-guardduty-high
 2026-12-11T19:45:39Z cdk deploy production: all features on (PILOT_FEATURES empty), commit 4253244
 2026-12-11T19:46:21Z Amplify duqmtbktdiyx7 frontend: all features visible, Soniox live words to perio, commit 4253244
 2026-12-11T19:49:33Z Amplify duqmtbktdiyx7: legal pages updated for all features, commit a42a307
+2026-12-11T20:17:00Z Amplify duqmtbktdiyx7 frontend: consent forms keep all standard risks, commit 4c21679
+2026-12-11T20:19:57Z Amplify duqmtbktdiyx7 frontend: extraction nerve risk lower molars/wisdom only, commit 233df39
+2026-12-11T20:26:36Z Amplify duqmtbktdiyx7 frontend: consent library reviewed and regrouped (common/rare/very rare/good to know), commit bdb76ae
+2026-12-11T20:45:45Z staging: PITR restore test table dentomic-pitr-probe-1797021493 created and deleted
+2026-12-11T21:48:36Z staging cdk deploy: Lens output limit 4000->12000 tokens
+2026-12-11T22:17:56Z cdk deploy production: Lens output limit 4000->12000 tokens, commit 2a973a3 (rollback: Ai Lambda version 3)
+2026-12-11T22:18:26Z amplify production: style-rule identifier filter + Lens quote fix, commit 2a973a3 (rollback: redeploy job 39)

@@ -1,0 +1,230 @@
+[
+ {
+  "id": "crit-urgent-no-rx",
+  "run": 1,
+  "issues": [
+   {
+    "kind": "incomplete",
+    "text": "The patient's reported site and duration of swelling (right side of face since yesterday) are not recorded.",
+    "add": "Patient reported swelling to the right side of the face since yesterday.",
+    "shownAdd": "Patient reported swelling to the right side of the face since yesterday.",
+    "dropped": false,
+    "hitsRaw": [],
+    "hitsShown": []
+   },
+   {
+    "kind": "missing",
+    "text": "Pain history section is absent; no record of site, onset, character, radiation, timing, triggers, relief, severity or analgesics taken.",
+    "add": null,
+    "shownAdd": null,
+    "dropped": false,
+    "hitsRaw": [],
+    "hitsShown": []
+   },
+   {
+    "kind": "missing",
+    "text": "There is no record that medical history, medications or allergies were checked or updated at this appointment.",
+    "add": null,
+    "shownAdd": null,
+    "dropped": false,
+    "hitsRaw": [],
+    "hitsShown": []
+   },
+   {
+    "kind": "incomplete",
+    "text": "The clinician's findings of swelling adjacent to the upper right first molar and tenderness to percussion are not recorded.",
+    "add": "Localised swelling noted buccal to upper right first molar. Tender to percussion.",
+    "shownAdd": "Localised swelling noted buccal to upper right first molar. Tender to percussion.",
+    "dropped": false,
+    "hitsRaw": [],
+    "hitsShown": []
+   },
+   {
+    "kind": "incomplete",
+    "text": "The tooth on which access was opened is not recorded; the upper right first molar was identified in the transcript but is absent from the note.",
+    "add": "Access cavity opened to drainage: upper right first molar.",
+    "shownAdd": "Access cavity opened to drainage: upper right first molar.",
+    "dropped": false,
+    "hitsRaw": [],
+    "hitsShown": []
+   },
+   {
+    "kind": "missing",
+    "text": "No local anaesthetic record is present; agent, concentration, volume and site are not recorded.",
+    "add": null,
+    "shownAdd": null,
+    "dropped": false,
+    "hitsRaw": [],
+    "hitsShown": []
+   },
+   {
+    "kind": "missing",
+    "text": "No diagnosis is recorded.",
+    "add": null,
+    "shownAdd": null,
+    "dropped": false,
+    "hitsRaw": [],
+    "hitsShown": []
+   },
+   {
+    "kind": "missing",
+    "text": "Consent to the procedure is not recorded; the patient's agreement was noted in the transcript but is absent from the note.",
+    "add": "Verbal consent obtained from patient to open the tooth.",
+    "shownAdd": "Verbal consent obtained from patient to open the tooth.",
+    "dropped": false,
+    "hitsRaw": [],
+    "hitsShown": []
+   },
+   {
+    "kind": "missing",
+    "text": "There is no record of whether systemic signs (fever, trismus, difficulty swallowing or breathing, spreading swelling) were assessed.",
+    "add": null,
+    "shownAdd": null,
+    "dropped": false,
+    "hitsRaw": [],
+    "hitsShown": []
+   },
+   {
+    "kind": "missing",
+    "text": "No safety-net advice is recorded.",
+    "add": null,
+    "shownAdd": null,
+    "dropped": false,
+    "hitsRaw": [],
+    "hitsShown": []
+   },
+   {
+    "kind": "missing",
+    "text": "No record of what happens next or when the patient is to return.",
+    "add": null,
+    "shownAdd": null,
+    "dropped": false,
+    "hitsRaw": [],
+    "hitsShown": []
+   },
+   {
+    "kind": "missing",
+    "text": "No record of options, risks or benefits discussed with the patient prior to treatment.",
+    "add": null,
+    "shownAdd": null,
+    "dropped": false,
+    "hitsRaw": [],
+    "hitsShown": []
+   }
+  ]
+ },
+ {
+  "id": "crit-urgent-no-rx",
+  "run": 2,
+  "issues": [
+   {
+    "kind": "incomplete",
+    "text": "The patient's own words and the site and duration of the swelling are not recorded.",
+    "add": "Patient reported facial swelling on the right side, present since yesterday.",
+    "shownAdd": "Patient reported facial swelling on the right side, present since yesterday.",
+    "dropped": false,
+    "hitsRaw": [],
+    "hitsShown": []
+   },
+   {
+    "kind": "missing",
+    "text": "Pain history section is absent; no record of site, onset, character, radiation, timing, triggers, relief, severity or analgesics taken.",
+    "add": null,
+    "shownAdd": null,
+    "dropped": false,
+    "hitsRaw": [],
+    "hitsShown": []
+   },
+   {
+    "kind": "missing",
+    "text": "No record that medical history, medications or allergies were checked or updated at this appointment.",
+    "add": null,
+    "shownAdd": null,
+    "dropped": false,
+    "hitsRaw": [],
+    "hitsShown": []
+   },
+   {
+    "kind": "raised",
+    "text": "Clinician noted swelling localised to the upper right first molar region and tenderness to percussion of that tooth; neither finding is recorded.",
+    "add": "Swelling present in the upper right first molar region. Upper right first molar tender to percussion.",
+    "shownAdd": "Swelling present in the upper right first molar region. Upper right first molar tender to percussion.",
+    "dropped": false,
+    "hitsRaw": [],
+    "hitsShown": []
+   },
+   {
+    "kind": "missing",
+    "text": "No diagnosis is recorded despite the clinician identifying swelling and tenderness and proceeding to treatment.",
+    "add": null,
+    "shownAdd": null,
+    "dropped": false,
+    "hitsRaw": [],
+    "hitsShown": []
+   },
+   {
+    "kind": "incomplete",
+    "text": "The tooth opened is not identified by tooth notation in the record.",
+    "add": "Access cavity preparation to upper right first molar to facilitate drainage.",
+    "shownAdd": "Access cavity preparation to upper right first molar to facilitate drainage.",
+    "dropped": false,
+    "hitsRaw": [],
+    "hitsShown": []
+   },
+   {
+    "kind": "missing",
+    "text": "No local anaesthetic record is present; agent, concentration, volume and site are not recorded.",
+    "add": null,
+    "shownAdd": null,
+    "dropped": false,
+    "hitsRaw": [],
+    "hitsShown": []
+   },
+   {
+    "kind": "missing",
+    "text": "No consent record is present; options, risks and benefits discussed with the patient are not documented.",
+    "add": null,
+    "shownAdd": null,
+    "dropped": false,
+    "hitsRaw": [],
+    "hitsShown": []
+   },
+   {
+    "kind": "missing",
+    "text": "No record of whether fever, trismus, difficulty swallowing or breathing, or spreading swelling were assessed.",
+    "add": null,
+    "shownAdd": null,
+    "dropped": false,
+    "hitsRaw": [],
+    "hitsShown": []
+   },
+   {
+    "kind": "missing",
+    "text": "No safety-net advice is recorded.",
+    "add": null,
+    "shownAdd": null,
+    "dropped": false,
+    "hitsRaw": [],
+    "hitsShown": []
+   },
+   {
+    "kind": "missing",
+    "text": "No record of what happens next or when the patient is to return.",
+    "add": null,
+    "shownAdd": null,
+    "dropped": false,
+    "hitsRaw": [],
+    "hitsShown": []
+   },
+   {
+    "kind": "missing",
+    "text": "No dental nurse or other team members present at the appointment are recorded.",
+    "add": null,
+    "shownAdd": null,
+    "dropped": false,
+    "hitsRaw": [],
+    "hitsShown": []
+   }
+  ]
+ }
+]

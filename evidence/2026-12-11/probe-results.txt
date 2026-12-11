@@ -1,0 +1,40 @@
+none | GET | API/data/user | 401 | {"message":"Unauthorized"}
+none | PUT | API/data/user/probe | 401 | {"message":"Unauthorized"}
+none | DELETE | API/data/user/probe | 401 | {"message":"Unauthorized"}
+none | POST | API/recording/probe12345678/grant | 401 | {"message":"Unauthorized"}
+none | POST | API/transcribe/rt-token | 401 | {"message":"Unauthorized"}
+none | POST | API/transcribe/upload | 401 | {"message":"Unauthorized"}
+none | POST | AI function URL | ERR | <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or 
+garbage | GET | API/data/user | 401 | {"message":"Unauthorized"}
+garbage | PUT | API/data/user/probe | 401 | {"message":"Unauthorized"}
+garbage | DELETE | API/data/user/probe | 401 | {"message":"Unauthorized"}
+garbage | POST | API/recording/probe12345678/grant | 401 | {"message":"Unauthorized"}
+garbage | POST | API/transcribe/rt-token | 401 | {"message":"Unauthorized"}
+garbage | POST | API/transcribe/upload | 401 | {"message":"Unauthorized"}
+garbage | POST | AI function URL | ERR | <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or 
+alg-none | GET | API/data/user | 401 | {"message":"Unauthorized"}
+alg-none | PUT | API/data/user/probe | 401 | {"message":"Unauthorized"}
+alg-none | DELETE | API/data/user/probe | 401 | {"message":"Unauthorized"}
+alg-none | POST | API/recording/probe12345678/grant | 401 | {"message":"Unauthorized"}
+alg-none | POST | API/transcribe/rt-token | 401 | {"message":"Unauthorized"}
+alg-none | POST | API/transcribe/upload | 401 | {"message":"Unauthorized"}
+alg-none | POST | AI function URL | ERR | <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or 
+forged-hs256 | GET | API/data/user | 401 | {"message":"Unauthorized"}
+forged-hs256 | PUT | API/data/user/probe | 401 | {"message":"Unauthorized"}
+forged-hs256 | DELETE | API/data/user/probe | 401 | {"message":"Unauthorized"}
+forged-hs256 | POST | API/recording/probe12345678/grant | 401 | {"message":"Unauthorized"}
+forged-hs256 | POST | API/transcribe/rt-token | 401 | {"message":"Unauthorized"}
+forged-hs256 | POST | API/transcribe/upload | 401 | {"message":"Unauthorized"}
+forged-hs256 | POST | AI function URL | ERR | <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or 
+expired-forged | GET | API/data/user | 401 | {"message":"Unauthorized"}
+expired-forged | PUT | API/data/user/probe | 401 | {"message":"Unauthorized"}
+expired-forged | DELETE | API/data/user/probe | 401 | {"message":"Unauthorized"}
+expired-forged | POST | API/recording/probe12345678/grant | 401 | {"message":"Unauthorized"}
+expired-forged | POST | API/transcribe/rt-token | 401 | {"message":"Unauthorized"}
+expired-forged | POST | API/transcribe/upload | 401 | {"message":"Unauthorized"}
+expired-forged | POST | AI function URL | ERR | <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or 
+cors-preflight https://evil.example | OPTIONS | API /data/user | 204 | ACAO=None
+cors-preflight https://evil.example | OPTIONS | AI URL | ERR | ACAO=None
+cors-preflight https://app.dentomic.co.uk | OPTIONS | API /data/user | 204 | ACAO=https://app.dentomic.co.uk
+cors-preflight https://app.dentomic.co.uk | OPTIONS | AI URL | ERR | ACAO=None
+hosted-ui | GET | /signup | 200 | <!DOCTYPE html><html lang="en"><head><title>Sign-in</title><meta name="descripti

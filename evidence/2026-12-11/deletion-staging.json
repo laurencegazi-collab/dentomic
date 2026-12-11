@@ -1,0 +1,34 @@
+[
+ {
+  "check": "Four fictional sessions saved with 1-day retention",
+  "pass": true
+ },
+ {
+  "check": "Deleting one session removes it at once",
+  "pass": true
+ },
+ {
+  "check": "Expired sessions are hidden from the clinician straight away",
+  "pass": true
+ },
+ {
+  "check": "Nightly deletion run removes expired sessions",
+  "pass": true
+ },
+ {
+  "check": "The unexpired session is untouched",
+  "pass": true
+ },
+ {
+  "check": "The run reports what it deleted",
+  "pass": true
+ },
+ {
+  "check": "A run that cannot prove clean-up raises the retention alert",
+  "pass": true
+ },
+ {
+  "check": "Clean-up removed the last fictional session",
+  "pass": true
+ }
+]

@@ -232,13 +232,14 @@
       managedEmail = verifiedAccountEmail();
       if (!managedEmail || (opts?.verifiedEmail && opts.verifiedEmail.toLowerCase() !== managedEmail)) {
         setStatus("status", "Sign in with a verified email address to complete registration.", true);
-        return;
+        return false;
       }
       Object.assign(data, { email: managedEmail, verified: true });
     }
     step = managedEmail ? 3 : 1; code = null; render();
     ["welcomeOverlay", "accountOverlay"].forEach((id) => { if ($(id)) $(id).hidden = true; });
     ov.hidden = false;
+    return true;
   }
   window.openSignup = open;
 

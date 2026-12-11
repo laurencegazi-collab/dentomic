@@ -371,21 +371,14 @@ Return JSON only:
 {"forms":[{"uid":"...","why":["..."],"treatment":"...","what":"...","specific":[{"text":"...","quote":"..."}],"standard":[{"text":"...","sec":"benefit|common|rare"}],"alternatives":[{"text":"...","quote":"..."}],"drop":[{"id":"r4","point":"first words of that point","reason":"...","quote":"..."}],"check":[{"text":"...","add":"...","quote":"..."}]}]}
 
 Rules:
-1. Use only what was said in the transcript or written in the note. Never invent findings, risk factors, medical history, teeth, materials, fees, numbers of visits, percentages or advice. The exceptions are the accepted risks that follow from a recorded finding (rule 5) and "standard" (rule 5b).
+1. Use only what was said in the transcript or written in the note. Never invent findings, risk factors, medical history, teeth, materials, fees, numbers of visits, percentages or advice.
 2. Write for the patient: plain UK English, second person ("you", "your tooth"), short sentences, calm and factual. Name teeth in words ("your upper right first molar", "your lower wisdom tooth"), never with notation such as UR6, 16 or LL8. No abbreviations such as XLA, RCT, LA, IDB, IPR, OHI or BPE.
 3. "treatment": one or two sentences saying exactly what is planned for this patient, e.g. "Removal of your upper right first molar under local anaesthetic." Include the material, the number of teeth, sedation or anaesthetic, and staging only if said. No fee.
 4. "what": rewrite "What it involves" only when the appointment adds detail about how this patient's treatment will be done (e.g. the tooth may need dividing; a scan first; whitening before bonding; an estimated number of aligners). Keep the useful standard detail. Otherwise "".
-5. "specific": only points that change the risks, benefits, difficulty or likely outcome of THIS treatment on THIS tooth or area, for this patient. Leave out anything that doesn't bear on the form being signed: general discussion, other treatments in the plan, oral hygiene or diet advice, history or findings for other teeth. It is fine to return none. Include:
-   - clinical findings on the tooth or area being treated that change the accepted risks, with the common accepted risks that finding brings, explained plainly. For example a broken-down, root-filled tooth for extraction: "Your tooth is root filled and broken down, so it may be more difficult to remove, the root tips are more likely to break, and a surgical approach may be needed." Use the list above where it fits, and also spot findings like these that aren't listed (e.g. a heavily restored tooth for a crown, a lone-standing tooth, deep decay under an existing filling), as long as the risk you add is a widely accepted consequence of that finding for this procedure;
-   - each risk factor stated for this patient and what it means for this treatment (use the suggested wording above where it fits, adapted to the patient);
-   - anything said about how difficult, likely to succeed or long-lasting this treatment is for them, or about extra visits, refinements or referral for it;
-   - advice that is part of this treatment (a night guard, retainers, stopping smoking before an implant, the aftercare agreed);
-   - the patient's own concerns or questions about this treatment's risks, outcome or alternatives, and the answers given.
-   Each needs "quote": the exact words from the transcript or note it rests on (for a finding, the words recording the finding), copied word for word (5 to 25 words). Don't repeat a standard point unless the patient's situation changes it: then write the personalised version here and drop the standard one.
-5b. "standard": accepted risks and benefits of this exact treatment on this exact tooth or area that belong on the form even though they weren't discussed (the patient reads the whole form), when the standard points above don't already cover them. Name anatomy precisely, with a plain explanation: "inferior dental nerve damage, causing numbness of the lower lip and chin" and "lingual nerve damage" for lower back teeth, "an opening into the maxillary sinus (an oroantral communication)" for upper back teeth, never just "nerve damage" or "the sinus". Only for the tooth and treatment planned (an inferior dental nerve point never goes on an upper tooth). Usually 0 to 3; no quote needed. Give "sec": "benefit", "common" or "rare". These are shown to the patient as general points to be aware of, never as discussed, so don't word them as if they were discussed ("we discussed", "as I explained"). Don't repeat a standard point already listed.
-6. "alternatives": alternatives actually discussed for this patient, with what was said about them, e.g. "We discussed a bridge. You preferred not to have the neighbouring teeth prepared." Each with "quote". If a discussed alternative covers a standard one, drop the standard one (rule 7).
-7. "drop": standard points that clearly don't apply to this patient, each with its id, "point" (the first eight words of that point, copied), a short reason and the quote that shows it, e.g. a point about bone or cancer medicines when the patient said they take no medicines; a benefit about orthodontic extraction when the extraction is for pain; a point about whitening first when the patient has had whitening. Never drop a point marked [keep], or one just because it is rare or unlikely. When in doubt, keep it.
-8. "check": for the clinician, not the patient: a possible risk factor that was hinted at but not stated (e.g. the patient wakes with a sore jaw but grinding isn't recorded), or a stated factor you are unsure applies. "text" is the question to the clinician (clinical wording is fine), "add" is the patient-facing point to add if they agree, and "quote" the words it rests on.
+5. "specific": extract the documented patient-specific risks, benefits or advice the treating clinician explicitly stated. Return the exact clinician words as quote, with clear speaker attribution. A finding alone does not authorise adding a consequence or risk.
+6. "alternatives": extract only alternatives actually discussed by the treating clinician, with their exact words as quote. Do not infer agreement.
+7. Return empty standard, drop and check arrays. Standard bank content is selected and reviewed by the clinician. Do not add risks or decide which apply.
+8. If nothing relevant is explicitly recorded, return empty specific and alternatives arrays.
 9. Never include names, dates of birth, contact details or placeholders such as [NAME_1].
 10. Return every form uid given, even when nothing changes.
 11. "why": for the clinician, 2 to 5 short phrases (at most 10 words each, clinical wording is fine) naming what about this patient makes the form personal: their risk factors, findings on the tooth or area, preferences, alternatives considered, and standard points left out. For example "Root filled and broken down: harder extraction", "On apixaban: extra haemostasis advised", "Declined IPR at start of aligners", "Whitening first so bonding is shade-matched". Only what is on this form. An empty list if nothing about the patient changes it.`;
@@ -420,23 +413,21 @@ Rules:
       if (!out || out.__repaired || !Array.isArray(out.forms)) throw new Error("consent_invalid_output");
       const assertsAgreement = /\b(?:consented|agreed|accepted|consent (?:was|has been) (?:given|obtained)|wishes? to proceed)\b/i;
       const got = new Map((Array.isArray(out && out.forms) ? out.forms : []).filter((x) => x && typeof x.uid === "string").map((x) => [x.uid, x]));
-      let added = 0, left = 0, toCheck = 0, general = 0;
+      let added = 0;
       items = items.map((it) => {
         const r = got.get(it.uid); if (!r) return it;
-        const P = pointsOf(it), keyIds = new Set(Object.values(P ? P.out : {}).flat().filter((p) => p.key).map((p) => p.id)), shown = new Set(Object.values(P ? P.out : {}).flat().map((p) => p.id));
-        const ok = (q) => { const s = str(q, 300); const words = normQ(s); return words.split(" ").length >= 4 && (" " + said + " ").includes(" " + words + " ") ? s : ""; };
-        const sp = [], alt = [], chk = [];
-        (Array.isArray(r.specific) ? r.specific : []).forEach((p) => { const t = tidy(p && p.text); if (!t) return; const q = ok(p.quote); if (q && !assertsAgreement.test(t)) sp.push({ t, q, on: true, src: "ai" }); else chk.push({ t: "Not found word for word in the appointment. Add it only if it was discussed.", a: t, q: "", st: "open" }); });
-        const ex = [];
-        (Array.isArray(r.standard) ? r.standard : []).slice(0, 4).forEach((p) => { const t = tidy(p && p.text); if (t && !sp.some((x) => x.t === t)) chk.push({ t: "General information suggested by AI. Verify before adding.", a: t, q: "", st: "open" }); });
-        (Array.isArray(r.alternatives) ? r.alternatives : []).forEach((p) => { const t = tidy(p && p.text); if (!t) return; const q = ok(p.quote); if (q && !assertsAgreement.test(t)) alt.push({ t, q, on: true, src: "ai" }); else chk.push({ t: "Alternative needs confirmation against the consultation.", a: t, q: "", st: "open" }); });
-        const textOf = new Map(Object.values(P ? P.out : {}).flat().map((p) => [p.id, p.text]));
-        const sameP = (id, words) => { const a = normQ(textOf.get(id) || "").split(" ").filter((w) => w.length > 3), b = new Set(normQ(words || "").split(" ").filter((w) => w.length > 3)); return a.length && b.size && a.slice(0, 12).filter((w) => b.has(w)).length >= Math.min(3, b.size); };
-        const drop = (Array.isArray(r.drop) ? r.drop : []).filter((d) => d && shown.has(d.id) && !keyIds.has(d.id) && sameP(d.id, d.point)).map((d) => ({ id: d.id, r: tidy(d.reason, 300) || "Doesn't apply to this patient", q: ok(d.quote) })).filter((d) => d.q);
-        (Array.isArray(r.check) ? r.check : []).forEach((c) => { const t = tidy(c && c.text, 400), a = tidy(c && c.add); if (t || a) chk.push({ t: t || "Check this point", a, q: ok(c && c.quote), st: "open" }); });
-        added += sp.length + alt.length; left += drop.length; toCheck += chk.length; general += ex.length;
+        const extractPoints = (rows) => (Array.isArray(rows) ? rows : []).slice(0, 20).flatMap((point) => {
+          const quote = str(point?.quote, 300);
+          const words = normQ(quote);
+          const excerpt = tidy(quote);
+          if (words.split(" ").length < 4 || !(" " + said + " ").includes(" " + words + " ") ||
+              !excerpt || assertsAgreement.test(excerpt)) return [];
+          return [{ t: excerpt, q: quote, on: true, src: "ai" }];
+        });
+        const sp = extractPoints(r.specific), alt = extractPoints(r.alternatives);
+        added += sp.length + alt.length;
         const yours = it.sp.filter((p) => p.src === "you" && p.t);
-        return cleanItem({ ...it, why: [], sp: [...sp, ...yours], alt, ex, drop, back: [], chk, pers: new Date().toISOString() });
+        return cleanItem({ ...it, why: [], sp: [...sp, ...yours], alt, pers: new Date().toISOString() });
       });
       if (!items.some(item => got.has(item.uid))) {
         setStatus("cfStatus", "More information or manual review is needed. Standard drafts remain available.", true);
@@ -444,8 +435,7 @@ Rules:
       }
       saveItems(); renderAll();
       if (window.planUsed) planUsed("consents"); // counts against the plan's monthly personalised-form allowance
-      const bits = [added && `${added} ${added === 1 ? "point" : "points"} added from the discussion`, general && `${general} standard ${general === 1 ? "point" : "points"} added as not discussed`, left && `${left} standard ${left === 1 ? "point" : "points"} left out`, toCheck && `${toCheck} to check`].filter(Boolean);
-      setStatus("cfStatus", bits.length ? `Personalised: ${bits.join(", ")}. Check each form, then mark it ready to sign.` : "Personalised. Nothing in the appointment changes the standard wording. Check each form, then mark it ready to sign.");
+      setStatus("cfStatus", added ? "Extracts added from the record. Confirm who said them and review each form before marking it ready." : "No matching extract was found. Check each form before marking it ready.");
       return true;
     } catch (e) {
       if (ctrl.signal.aborted) return false;

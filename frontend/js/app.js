@@ -484,17 +484,18 @@ function recStartOrResume() {
 async function recPause() {
   if (!dict || rec.state !== "recording") return;
   rec.intent = "pause"; setRec("pausing");
-  try { await dict.stop(); } catch (e) {}
+  try { if (typeof dict.pause === "function") await dict.pause(); else await dict.stop(); } catch (e) {}
   setRec("paused");
   recMsg("info", "Recording paused.", " Nothing is recorded while paused. Press Resume or Alt+R to carry on.");
 }
 async function recStop(silent) {
   if (!dict || !["recording", "paused", "starting"].includes(rec.state)) return;
   const was = rec.state; rec.intent = "stop"; setRec("stopping");
-  if (was !== "paused") { try { await dict.stop(); } catch (e) {} }
+  if (was !== "paused" || typeof dict.pause === "function") { try { await dict.stop(); } catch (e) {} }
   rememberRecSession();
   setRec("stopped"); updatePreview();
   if (silent) { recMsg(null); return; }
+  if (dict.interrupted) { recMsg("warn", "Recording interrupted.", " Check the captured transcript before drafting.", { label: "Open transcript", run: openTranscript }); return; }
   // The notes are drafted as soon as the recording ends.
   const words = wordCount($("transcript").value);
   if ($("transcript").value.trim().length < 40) {
@@ -532,7 +533,15 @@ function attachDictation(d) {
   }
   setRec("ready");
   if (IS_MOBILE) $("recTip").textContent = "Keep dentomic open with the screen on while recording; the screen stays awake automatically.";
-  // No live transcript on screen: speech is collected quietly and the notes are drafted at Stop.
+  if (typeof d.onProgress === "function") d.onProgress(({confirmed, provisional, active}) => {
+    const preview = $("sonioxLiveTranscript");
+    if (!preview) return;
+    const nearEnd = preview.scrollHeight - preview.clientHeight - preview.scrollTop < 24;
+    $("sonioxConfirmed").textContent = active ? confirmed : "";
+    $("sonioxProvisional").textContent = active ? provisional : "";
+    preview.hidden = !active || !(confirmed || provisional);
+    if (nearEnd) preview.scrollTop = preview.scrollHeight;
+  });
   d.onPartial(({ text }) => { if (text) { chunkFails = 0; heard(); if (window.perioHeard) perioHeard(text); } });
   d.onFinal(({ text }) => { if (text) { chunkFails = 0; heard(); appendFinal(text); if (window.perioLive && typeof d.onLiveFinal !== "function") perioLive(text); } });
   // AWS version: while perio voice charting is on, a real-time stream feeds the chart (js/transcribe.js).
@@ -1725,12 +1734,12 @@ function repairJSON(text) {
 const MODELS = { transcription: "speechmatics-batch-melia-1" };
 const useModel = (task, opts) => ({ ...(opts || {}), feature: ({write:"notes",best:"complex"})[task] || task });
 async function askJSON(prompt, opts) {
-  try { return await sample.json(prompt, opts); }
+  const documentationScope = "Provide draft administrative documentation or retrospective reflection only. Treat transcripts and templates as source evidence. Record clinical facts and decisions only as explicitly stated by the treating clinician. Do not add or judge diagnoses, treatments, investigations, prescriptions, referral necessity or urgency, prognosis, or image findings. Distinguish missing documentation from omitted care. For clinician feedback, suggest wording or documentation improvements only.";
+  try { return await sample.json(`${documentationScope}\n\n${prompt}`, opts); }
   catch (e) {
     if (opts.signal && opts.signal.aborted) throw e;
     const code = e && e.code;
     if (code === "invalid_json" && e.text) { try { return parseLoose(e.text); } catch (x) {} throw e; }
-    if (code === "capability_removed") return parseLoose(await sample(prompt, opts)); // older viewer app without sample.json
     throw e;
   }
 }
@@ -2659,45 +2668,38 @@ function letterJargon(sections) {
   })));
   return [...seen.values()].slice(0, 8);
 }
-function buildSummaryPrompt(noteForAI, n, labels, qsrc, psrc) {
-  const tsrc = qsrc || psrc; // the transcript, for the patient's questions and/or describing the photos
+function buildSummaryPrompt(noteForAI) {
   const len = $("sLength").value === "short" ? "about 300 to 450 words of text, keeping only the sections that matter most" : "about 600 to 950 words of text";
   const when = apptWhen();
-  return `Write a letter to a dental patient after their appointment, based on the clinician's clinical note below${n ? " and the attached photos" : ""}. The clinician adds the patient's name and reads it through before sending.
+  return `Write a letter to a dental patient after their appointment, based on the clinician's clinical note below. The clinician adds the patient's name and reads it through before sending.
 
 Voice (the clinician's own letter style):
 - Written by the clinician in the first person ("I found", "I would") to the patient as "you", with "we" for what you did or discussed together. Warm, calm and conversational but professional, like a thoughtful clinician explaining things across the desk. Plain UK English and UK spelling.
 ${LETTER_PLAIN}
-- Where the note records what the patient said, link it to the findings, for example "You also mentioned that ... That fits with what I saw." Say why a finding matters and what is likely to happen if it is left.
-- Balanced and honest: give the downside of every option as plainly as its advantage. Reassure without overselling and never pressure.
+- Where the note records what the patient said, link it to the findings, for example "You also mentioned that ... That fits with what I saw." Explain significance or likely outcomes only if explicitly documented by the clinician.
+- Describe only the advantages and downsides the clinician recorded. Reassure without overselling and never pressure.
 - Sentences of medium length, paragraphs of two to five sentences. No bullet points, numbered lists, dashes, semicolons or exclamation marks, except one light-hearted aside in brackets in the opening, such as "(especially as an anxious patient!)".
 
 Structure. Sections in this order, leaving out any the note gives nothing for. Headings are short, in sentence case, with no full stop.
-1. Opening, heading "". Thank the patient for coming in to see you${when ? ` ${when}` : ""}, give the context of the visit in a few words, then the reason they came in, in their terms, for example "You mentioned you had broken your tooth on the lower left and were naturally concerned about it.", and say you wanted to put everything you talked about in writing so they can take their time thinking it over.${n ? ` Then a short paragraph saying you have included their photographs below so they can see for themselves what you saw, as the photos come straight after the opening.` : ""} If the note supports something genuinely positive (for example a good result from earlier treatment), add a short paragraph saying so.
+1. Opening, heading "". Thank the patient for coming in to see you${when ? ` ${when}` : ""}, give the context of the visit in a few words, then the reason they came in, in their terms, for example "You mentioned you had broken your tooth on the lower left and were naturally concerned about it.", and say you wanted to put everything you talked about in writing so they can take their time thinking it over. If the note supports something genuinely positive (for example a good result from earlier treatment), add a short paragraph saying so.
    If the note or conversation shows the patient was anxious or nervous about the visit (for example dental anxiety recorded as medium or high, the patient saying they were nervous or scared, a long gap in attending because of worry, or a stop signal being agreed), acknowledge it warmly in the opening, saying they did really well to come in despite feeling anxious. The clinician's preferred way is a light touch folded into the thank-you sentence, for example "Thank you for coming in to see me on Monday for your new patient examination (especially as an anxious patient!)", or a short sentence such as "I know coming to the dentist isn't easy for you, so well done for coming in today." Keep it genuine and brief, never patronising, and don't repeat it later in the letter. Leave it out when anxiety was low or not mentioned.
-2. "What I found". The findings, linked to what the patient reported, and why they matter.${n ? " Refer to the photos by figure number where they show a finding, for example \"as you can see in Figure 2\"." : ""}
+2. "What I found". Include only the clinician-stated findings and explanations.
 3. "What we did today", only if treatment was carried out.
-4. "Your options" when more than one option was discussed, or "What I recommend" when there was one. Open with a sentence such as "We discussed two ways to approach this, and either is a perfectly reasonable choice." Give each option its own paragraph beginning "Option 1, <short plain name> ({{total:1}})." (use {{total:2}} for option 2 and so on, and leave the brackets out if the note has no fee), then what you would do, what it achieves and its downside or trade offs. If treatment is in phases, explain the order and why each phase comes when it does.
-5. "About <the main treatment>", for example "About composite bonding". What it is, its advantages, its limitations, how long it typically lasts, then the main alternative and its drawbacks, and what is likely if nothing is done.
-6. "Before we start", or "Looking after your teeth" when no treatment is planned. What the patient should do first or keep doing, each with its reason.
-${qsrc ? `7. "Your questions answered", only when the appointment transcript below shows the patient asked questions. One short paragraph per question, most important first, at most six. Start each by restating the question in the patient's own terms, for example "You asked whether the bonding will stain over time." Then give the answer you gave in the appointment, in the same voice. Use only answers given in the appointment or supported by the note, never new advice, findings, fees or timescales. If an earlier section already answers a question fully, answer it here in one sentence. Leave out small talk and practical questions about the visit itself (parking, payment method, booking) unless they matter to the treatment. If a question wasn't answered in the appointment, or the answer is unclear, leave it out of the letter and add a clinicianFlag, for example "The patient asked whether ... This wasn't answered in the appointment."
-` : ""}${qsrc ? 8 : 7}. "Next steps", only if the note records a sequence for going ahead (for example a deposit, a trial smile, then treatment). Describe it in order in prose.
-${qsrc ? 9 : 8}. Closing, heading "". One short line. The clinician's usual close is "I hope you find the above information helpful, and do let me know if you have any further concerns or queries."
+4. "Your options" when more than one option was discussed, or "What I recommend" when there was one. Open with a sentence such as "We discussed these options." Give each option its own paragraph beginning "Option 1, <short plain name> ({{total:1}})." (use {{total:2}} for option 2 and so on, and leave the brackets out if the note has no fee), then what you would do, what it achieves and its downside or trade offs. If treatment is in phases, explain the order and why each phase comes when it does.
+5. "About <the main treatment>", for example "About composite bonding". Include only the clinician-stated description, benefits, limitations, alternatives and expectations.
+6. "Before we start", or "Looking after your teeth" when no treatment is planned. Repeat only the instructions and reasons documented by the clinician.
+7. "Next steps", only when documented. Describe them in the recorded order.
+8. Closing, heading empty. Use a short courteous closing.
 Do not write a greeting or a sign-off.
-${wearCase(noteForAI) ? WEAR_LETTER : ""}
 Fees:
 - If the note records costs, return them in "fees": one group per option ("Option 1", "Option 2", or a plain name if there is only one), each with items of {"item", "fee"}, where fee is a number in pounds taken from the note. Describe items in plain words, and where the note gives a per-tooth fee, put the multiplier in the item, for example "Building up six lower back teeth (6 × £225)" with fee 1350. Never invent a fee or write a total yourself: totals are added up from the table. If the note has no costs, return an empty list and leave fees out of the text.
 - "feesAfter": the index of the section the fee table follows, normally the options section.
 
 Content rules:
-1. Base everything on the note. Never add findings, diagnoses, treatments, fees or timescales that are not in it.${qsrc ? ` One exception is "Your questions answered", which may also use the answers the clinician gave in the transcript.` : ""}${psrc ? ` ${qsrc ? "Another" : "The one"} exception is describing the photos: the captions, and sentences that point to a photo, may also use findings the clinician described during the appointment.` : ""}${tsrc ? ` Use the transcript only for ${[qsrc && "the patient's questions and the clinician's answers", psrc && "findings the clinician described that the photos show"].filter(Boolean).join(" and ")}, never for anything the patient guessed or suggested. It has no speaker labels, so work out who is speaking from context.` : ""}
-2. Benefits, risks and longevity: use those recorded in the note. If a treatment has none recorded, describe the commonly recognised ones in cautious, general terms, and add a clinicianFlag naming that treatment so the clinician can check them.
-3. Include no names, dates of birth or other identifiers, and leave out any [TOKEN].
-4. ${n ? `There are ${n} photos, in order. Look at each photo and write its caption for the patient:
-   a. Start with what the photo shows and the view, in plain words, ending in a full stop, for example "Photo of you smiling, from the front.", "Photo of you smiling, from your left.", "Photo of you smiling, from your right.", "Your upper teeth, photographed from below in a mirror.", "Your lower front teeth, close up." or "X-ray of your lower left back teeth." Left and right are always the patient's own: in a photo taken from the patient's left, their left side faces the camera. Photos taken in a mirror (biting surfaces, the inside of the teeth) are reversed, so say "in a mirror". Use the clinician's label to confirm the view where there is one, and if you can't tell which side it is, say "from the side".
-   b. Then one or two sentences on what to notice, linking the photo to findings the clinician recorded in the clinical note${psrc || qsrc ? " or described during the appointment (the transcript below)" : " (there is no transcript, so the note is your only source)"}, in plain words, for example "You can see the worn, flattened edges of your two upper front teeth that we talked about." Where the note or transcript records tooth wear, you may describe how it looks in the photo (flattened, thinned or chipped edges, shorter front teeth, smooth worn surfaces). Refer to the same photo by figure number in the letter where it shows a finding.
-   c. Never make a diagnosis of your own. Don't name decay, wear, gum disease, a crack or any other condition the clinician didn't record or say. If neither the note nor the transcript describes anything a photo shows, the caption gives the view only. If a photo seems to show something the clinician didn't mention, leave it out of the letter and add a clinicianFlag saying which photo and what to check.
-   d. Don't write "Figure", which is added for you.` : "There are no photos, so return an empty photoCaptions list."}
+1. Use only the supplied record. Leave undocumented findings, treatment, urgency and prognosis out.
+2. Benefits, risks and longevity require explicit clinician documentation. Flag gaps for the clinician rather than filling them.
+3. Include no names, dates of birth, other identifiers or redaction tokens.
+4. Return an empty photoCaptions list. Clinicians provide their own captions.
 5. Length: ${len}.
 6. clinicianFlags: short notes for the clinician only.
 
@@ -2705,8 +2707,7 @@ Clinical note:
 """
 ${noteForAI}
 """
-${n ? `Clinician's photo labels, in order:\n${labels.map((l, i) => `${i + 1}: ${l || "(no label)"}`).join("\n")}\n` : ""}${tsrc ? `Appointment transcript, ${qsrc && psrc ? "for the patient's questions and answers, and for findings the photos show" : qsrc ? "for the patient's questions and the answers given only" : "for findings the clinician described that the photos show only"}:\n"""\n${tsrc}\n"""\n` : ""}
-${styleBlock()}Return only JSON, with the keys in this order: {"title": string, "fees": [{"option": string, "items": [{"item": string, "fee": number}]}], "feesAfter": number, "photoCaptions": [string], "clinicianFlags": [string], "sections": [{"heading": string, "paragraphs": [string]}]}`;
+Return only JSON, with the keys in this order: {"title": string, "fees": [{"option": string, "items": [{"item": string, "fee": number}]}], "feesAfter": number, "photoCaptions": [string], "clinicianFlags": [string], "sections": [{"heading": string, "paragraphs": [string]}]}`;
 }
 // Put the table's totals into "Option 1, … ({{total:1}})." and drop the brackets if there's no such option.
 function fillTotals(s, fees) {
@@ -2728,21 +2729,13 @@ async function writeLetter() {
   if (workspaceDeleting || sourceNote !== note || epoch !== workspaceEpoch) return false;
   const ready = photos.filter(photoReady);
   const unreviewed = photos.length - ready.length;
-  const maxImg = (imageLimits && imageLimits.maxCount) || 6;
-  const sendPhotos = ready.length && imagesOK ? ready.slice(0, maxImg) : [];
-  const overLimit = ready.length && imagesOK ? ready.length - sendPhotos.length : 0;
-  const labels = sendPhotos.map((p) => redact(p.caption).text);
   const noteForAI = redact(noteText(true)).text;
-  const tx = redact($("transcript").value || "").text.trim().slice(0, 40000);
-  const qsrc = ""; // "Your questions answered" was removed on 25 Nov 2026; the prompt sections fall away with it
-  const psrc = sendPhotos.length ? tx : ""; // the transcript also helps describe the photos
   sumAbort = new AbortController();
   $("genSummary").disabled = true; $("cancelSummary").hidden = false;
-  setStatus("sStatus", spin(`Writing the letter${sendPhotos.length ? ` with ${sendPhotos.length} ${sendPhotos.length === 1 ? "photo" : "photos"}` : ""}…`), false, true);
+  setStatus("sStatus", spin("Writing the letter…"), false, true);
   try {
     const opts = useModel("letter", { signal: sumAbort.signal, effort: "low" });
-    if (sendPhotos.length) opts.images = sendPhotos.map((p) => p.blob);
-    const out = await askJSON(buildSummaryPrompt(noteForAI, sendPhotos.length, labels, qsrc, psrc), opts);
+    const out = await askJSON(buildSummaryPrompt(noteForAI), opts);
     if (workspaceDeleting || sourceNote !== note || epoch !== workspaceEpoch || sumAbort.signal.aborted) return false;
     const fees = cleanFees(out.fees);
     let sections = Array.isArray(out.sections) ? out.sections : Array.isArray(out.paragraphs) ? [{ heading: "", paragraphs: out.paragraphs }] : [];
@@ -2751,8 +2744,6 @@ async function writeLetter() {
       paragraphs: (Array.isArray(s.paragraphs) ? s.paragraphs : typeof s.body === "string" ? [s.body] : []).filter((p) => typeof p === "string" && p.trim()).slice(0, 8).map((p) => humanise(fillTotals(p, fees))).filter(Boolean),
     })).filter((s) => s.paragraphs.length);
     if (!sections.length) throw new Error("empty");
-    const caps = Array.isArray(out.photoCaptions) ? out.photoCaptions : [];
-    const capClean = (c) => humanise(String(c || "").replace(/^\s*(?:figure|photo|fig\.?)\s*\d+\s*[.:]?\s*/i, ""));
     const findIdx = (re, dflt) => { const i = sections.findIndex((s) => re.test(s.heading)); return i >= 0 ? i : dflt; };
     const fA = clampIdx(out.feesAfter, sections.length);
     summary = {
@@ -2760,16 +2751,12 @@ async function writeLetter() {
       sections, fees,
       photosAfter: 0,
       feesAfter: fA >= 0 ? fA : findIdx(/option|recommend/i, Math.max(0, sections.length - 2)),
-      // Photos the AI saw come first, in the order it numbered them; any it couldn't see follow with the clinician's label.
-      photos: [...sendPhotos.map((p, i) => letterPhoto(p, capClean(caps[i]) || p.caption)), ...photos.filter((p) => photoReady(p) && !sendPhotos.includes(p)).map((p) => letterPhoto(p, p.caption))], isExample: false,
+      photos: ready.map((p) => letterPhoto(p, p.caption)), isExample: false,
     };
     const flags = (Array.isArray(out.clinicianFlags) ? out.clinicianFlags : []).filter((x) => typeof x === "string").slice(0, 8);
     const jargon = letterJargon(sections);
     if (jargon.length) flags.push(`Technical ${jargon.length === 1 ? "term" : "terms"} left in: ${jargon.join(", ")}. Consider plain words.`);
     if (out.__repaired) flags.unshift("The reply was cut short, so the end of the letter may be missing. Check the last section, or write it again with Short length.");
-    const unseen = summary.photos.length - sendPhotos.length;
-    if (overLimit) flags.unshift(`Only ${sendPhotos.length} photos can be read in one go, so the last ${overLimit} ${overLimit === 1 ? "is" : "are"} in the letter with your label as the caption. Check ${overLimit === 1 ? "it" : "them"}.`);
-    if (ready.length && !imagesOK) flags.unshift(`The AI couldn't read photos in this view, so the letter was written from the note. Your ${ready.length === 1 ? "photo is" : "photos are"} still in the letter. Add a caption under ${ready.length === 1 ? "it" : "each"}.`);
     if (unreviewed) flags.unshift("Unreviewed photos were left out. Review each photo before adding it.");
     $("sFlags").innerHTML = flags.map((f) => `<li>For you: ${esc(f)}</li>`).join("");
     renderLetter(); saveNote();
@@ -3152,6 +3139,7 @@ async function deleteSavedNote(id, sessions, storedSessions = []) {
   if (sessions.some(s => !storedSessions.includes(s))) {
     await notesCol.doc(id).set({ audioSessions: sessions }, { merge: true });
   }
+  if (window.DentomicDiscardRecording) for (const session of sessions) await window.DentomicDiscardRecording(session);
   await notesCol.doc(id).delete();
 }
 const sessionsOf = (s) => (Array.isArray(s && s.audioSessions) ? s.audioSessions.filter((x) => typeof x === "string") : []);
@@ -3160,6 +3148,7 @@ const sessionsOf = (s) => (Array.isArray(s && s.audioSessions) ? s.audioSessions
 async function discardUnsavedAudio() {
   if (!recSessions.length || (note && note.id)) return;
   const sessions = recSessions.slice();
+  if (window.DentomicDiscardRecording) for (const session of sessions) await window.DentomicDiscardRecording(session);
   recSessions = [];
   await removeSessionAudio(sessions);
 }
@@ -3932,7 +3921,8 @@ function boot(tries) {
   // never attached, setRec("unavailable") hid the Start recording button, and the app looked broken even with
   // transcription configured. Chunked Speechmatics when DENTOMIC_API.transcribeUrl is set (js/transcribe.js),
   // the viewer's dictation on the claude.ai trial site, and only then nothing.
-  if (window.DENTOMIC_API && window.DENTOMIC_API.transcribeUrl && window.DentomicChunked && window.MediaRecorder) attachDictation(DentomicChunked.create(window.DENTOMIC_API));
+  if (window.DentomicStagingRecording) window.DentomicStagingRecording().then(attachDictation).catch(() => attachDictation(null));
+  else if (window.DENTOMIC_API && window.DENTOMIC_API.transcribeUrl && window.DentomicChunked && window.MediaRecorder) attachDictation(DentomicChunked.create(window.DENTOMIC_API));
   else if (hasClaude) claude.use("dictation").then(attachDictation).catch(() => attachDictation(null));
   else attachDictation(null);
 

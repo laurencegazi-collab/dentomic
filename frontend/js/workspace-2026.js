@@ -196,14 +196,27 @@
       detail.append(input,copy,pdf,pdfStatus);box.append(detail);
     }
   }
+  function documentProgress(obj,valid,recording,hasTranscript){
+    if(recording)return {label:'Preparing consultation source',message:'Recording or transcription is in progress. Correspondence and consent drafting waits for the complete transcript and clinical note.'};
+    if(obj?.status==='busy')return {label:'Preparing drafts',message:obj.message};
+    if(obj?.status==='error')return {label:'Needs review',message:obj.message};
+    const count=obj?.items?.length || 0;
+    if(count)return {label:`${count} draft${count===1?'':'s'} to review`,message:obj.message};
+    return {
+      label: valid ? 'Ready to prepare' : hasTranscript ? 'Waiting for clinical notes' : 'After clinical notes',
+      message: obj?.message || 'Drafts are prepared after transcription and note generation. Review each draft before use.',
+    };
+  }
   function update(force=false){
     syncPreference();const n=current();inspectSource(n);if(window.consentCheckSource)consentCheckSource();const obj=statusFor(n),r=n?.rateResult;const valid=!!n&&!n.isExample&&!n.demo;const rate=el('rateHead');const allowed=valid&&!!sample&&(!window.planAllows||planAllows('letters'));
     if(lastNote!==n){if(pending&&pending.note!==n){pending.controller.abort();pending=null;}lastNote=n;force=true;}
     el('anticipateRun').disabled=workspaceDeleting||!allowed||!!pending||busyRec()||el('transcript').value.trim().length<40;el('dnOpenDocs').disabled=workspaceDeleting||!n||n.isExample;el('dnOpenLens').disabled=rate.disabled||rate.hidden;el('dnCheckNote').disabled=el('checkNote').disabled;
     el('dnLensScore').hidden=!r||!Number.isFinite(r.total);if(r&&Number.isFinite(r.total))displayText('dnLensScore',`${r.total}/100`);
     displayText('dnLensStatus',r?'Feedback available':rate.classList.contains('rating')?'Analysing…':'Consultation review');displayText('dnLensPreview',r?(r.improvements?.[0]?.text||r.summary||'Open your feedback.'):'Communication feedback and a plain-language patient perspective appear after analysis.');
-    const count=obj?.items?.length||0;displayText('dnDocStatus',obj?.status==='busy'?'Preparing…':obj?.status==='error'?'Needs review':count?`${count} draft${count===1?'':'s'} to review`:busyRec()?'Waiting for complete transcript':valid?'Ready to prepare':'After clinical notes');displayText('dnAntStatus',obj?.message||'Drafts are prepared after transcription and note generation. Review each draft before use.');
-    const sig=JSON.stringify([obj?.status,count,obj?.message,profile.referralContacts,profile.referralDefaults]);if(force||sig!==lastSignature){lastSignature=sig;renderDrafts(n);}
+    const progress=documentProgress(obj,valid,busyRec(),!!el('transcript').value.trim());
+    displayText('dnDocStatus',progress.label);
+    displayText('dnAntStatus',progress.message);
+    const sig=JSON.stringify([obj?.status,obj?.items?.length || 0,obj?.message,profile.referralContacts,profile.referralDefaults]);if(force||sig!==lastSignature){lastSignature=sig;renderDrafts(n);}
   }
   // The full transcript is reconciled on each attempt. Evidence may differ in punctuation only;
   // require a contiguous token match, not a loose semantic approximation.
@@ -288,7 +301,7 @@
     if (window.consentAfterDraft) void consentAfterDraft();
   };
   // Test hooks only expose pure validation/prompt functions; no clinical data or credentials.
-  window.dnAnticipateTest={evidenceFound,validated,preparePrompt};
+  window.dnAnticipateTest={evidenceFound,validated,preparePrompt,documentProgress};
   // Keep secondary UI in sync with the original app's render and selection lifecycle.
   const observer=new MutationObserver(()=>{update();});observer.observe(el('sections'),{childList:true,subtree:true});observer.observe(el('rateHead'),{attributes:true});observer.observe(el('checkNote'),{attributes:true});
   document.addEventListener('input',e=>{if(e.target===el('transcript')||el('sections').contains(e.target))update();});setInterval(()=>{if(!document.hidden){update();if(dialog.open&&busyRec()){stopTest();el('sonicTest').disabled=true;}setHeader();}},1000);update(true);

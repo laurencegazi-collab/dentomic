@@ -54,7 +54,7 @@
   window.openSignup = function (opts) {
     if (!A.isSignedIn()) { wl.hidden = false; return; }
     if (opts && opts.preview && origSignup) return origSignup(opts); // the test account's "Try the sign-up steps"
-    if (origSignup) origSignup({ ...(opts || {}), verifiedEmail: tokenEmail() });
+    if (origSignup) return origSignup({ ...(opts || {}), verifiedEmail: tokenEmail() });
   };
 
   // ---------- after sign-in: new clinicians fill in their details once
@@ -62,8 +62,13 @@
   window.maybeWelcome = function () {
     if (welcomed || !A.isSignedIn()) return;
     if (typeof profile !== "undefined" && profile && profile.onboarded) return;
+    const opened = window.openSignup({});
+    if (opened === false) {
+      ov.hidden = false;
+      $a("awsSiStatus").textContent = "This account needs a verified email before you can open the workspace.";
+      return;
+    }
     welcomed = true;
-    window.openSignup({});
   };
   function afterSignIn(fromButton) {
     if (typeof profile !== "undefined" && profile && profile.onboarded) { if (window.homeSync) homeSync(); return; }

@@ -6,29 +6,30 @@ const { AppStack } = require("../lib/app-stack");
 
 const app = new cdk.App();
 const env = { account: process.env.CDK_DEFAULT_ACCOUNT, region: "eu-west-2" };
+// -c stage=production (default) or -c stage=staging. Each stage's settings live in cdk.json under "stages".
+const stageName = app.node.tryGetContext("stage") || "production";
+const stage = (app.node.tryGetContext("stages") || {})[stageName];
+if (!stage) throw new Error(`Unknown stage "${stageName}"`);
+const ctx = (k) => (stage[k] !== undefined ? stage[k] : app.node.tryGetContext(k));
 
-// Step 1: the sending domain for login codes. Deploy first, then add the DKIM records it prints to Squarespace.
-new EmailStack(app, "DentomicEmail", { env, domainName: app.node.tryGetContext("domainName") });
+// Step 1 (production only): the sending domain for login codes.
+if (ctx("sesEnabled") !== false) new EmailStack(app, "DentomicEmail", { env, domainName: ctx("domainName") });
 
-// Step 2: everything else. Deploy once SES shows dentomic.co.uk as "Verified".
 new AppStack(app, "DentomicApp", {
   env,
-  domainName: app.node.tryGetContext("domainName"),
-  fromEmail: app.node.tryGetContext("fromEmail"),
-  authDomainPrefix: app.node.tryGetContext("authDomainPrefix"),
-  appOrigins: app.node.tryGetContext("appOrigins"),
-  allowSignUp: app.node.tryGetContext("allowSignUp") === true || app.node.tryGetContext("allowSignUp") === "true",
+  domainName: ctx("domainName"),
+  fromEmail: ctx("fromEmail"),
+  authDomainPrefix: ctx("authDomainPrefix"),
+  appOrigins: ctx("appOrigins"),
+  allowSignUp: ctx("allowSignUp") === true,
+  sesEnabled: ctx("sesEnabled") !== false,
+  transcriptionProvider: ctx("transcriptionProvider"),
+  sonioxSecretId: ctx("sonioxSecretId"),
+  speechmaticsSecretId: ctx("speechmaticsSecretId"),
+  pilotFeatures: ctx("pilotFeatures"),
   models: {
-    write: app.node.tryGetContext("modelWrite"),
-    check: app.node.tryGetContext("modelCheck"),
-    quick: app.node.tryGetContext("modelQuick"),
-    document: app.node.tryGetContext("modelDocument"),
-    lens: app.node.tryGetContext("modelLens"),
-    coach: app.node.tryGetContext("modelCoach"),
-    best: app.node.tryGetContext("modelBest"),
+    write: ctx("modelWrite"), check: ctx("modelCheck"), quick: ctx("modelQuick"), document: ctx("modelDocument"),
+    lens: ctx("modelLens"), coach: ctx("modelCoach"), best: ctx("modelBest"),
   },
-  speechmatics: {
-    model: app.node.tryGetContext("speechmaticsModel"),
-    language: app.node.tryGetContext("speechmaticsLanguage"),
-  },
+  speechmatics: { model: ctx("speechmaticsModel"), language: ctx("speechmaticsLanguage") },
 });

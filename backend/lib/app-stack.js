@@ -20,7 +20,7 @@ const L = (...p) => path.join(__dirname, "..", "lambda", ...p);
 class AppStack extends cdk.Stack {
   constructor(scope, id, props) {
     super(scope, id, props);
-    const { domainName, fromEmail, authDomainPrefix, appOrigins, models, speechmatics, allowSignUp } = props;
+    const { domainName, fromEmail, authDomainPrefix, appOrigins, models, speechmatics, allowSignUp, sesEnabled = true, transcriptionProvider = "speechmatics", sonioxSecretId, pilotFeatures = "", speechmaticsSecretId = "dentomic/speechmatics" } = props;
 
     // ---------- Sign-in: Cognito user pool (London) ----------
     // Password + a second step: an emailed 6-digit code by default, or an authenticator app if the clinician prefers.
@@ -41,14 +41,15 @@ class AppStack extends cdk.Stack {
       },
       passwordPolicy: { minLength: 12, requireLowercase: true, requireUppercase: true, requireDigits: true, requireSymbols: false, tempPasswordValidity: Duration.days(3) },
       mfa: cognito.Mfa.REQUIRED,
-      mfaSecondFactor: { sms: false, otp: true, email: true },
+      // Emailed codes need SES; staging (no SES domain) uses authenticator apps only.
+      mfaSecondFactor: { sms: false, otp: true, email: !!sesEnabled },
       accountRecovery: cognito.AccountRecovery.NONE,
-      email: cognito.UserPoolEmail.withSES({
+      email: sesEnabled ? cognito.UserPoolEmail.withSES({
         fromEmail,
         fromName: "dentomic",
         sesRegion: "eu-west-2",
         sesVerifiedDomain: domainName,
-      }),
+      }) : cognito.UserPoolEmail.withCognito(),
       userVerification: {
         emailSubject: "Your dentomic verification code",
         emailBody: "Your dentomic verification code is {####}. It expires in 24 hours. If you didn't ask for this, ignore this email.",
@@ -118,7 +119,7 @@ class AppStack extends cdk.Stack {
       removalPolicy: RemovalPolicy.RETAIN,
     });
 
-    const smSecret = secretsmanager.Secret.fromSecretNameV2(this, "SpeechmaticsKey", "dentomic/speechmatics");
+    const smSecret = secretsmanager.Secret.fromSecretNameV2(this, "SpeechmaticsKey", speechmaticsSecretId);
 
     // ---------- Functions ----------
     // CloudWatch retention, set per function and matched to what is live in AWS.
@@ -128,6 +129,7 @@ class AppStack extends cdk.Stack {
       Transcribe: logs.RetentionDays.ONE_MONTH,
       Data: logs.RetentionDays.ONE_YEAR,
       Purge: logs.RetentionDays.ONE_YEAR,
+      Recording: logs.RetentionDays.ONE_MONTH,
     };
     const fn = (name, entry, extra = {}) => new NodejsFunction(this, name, {
       entry,
@@ -167,15 +169,18 @@ class AppStack extends cdk.Stack {
         MODEL_LENS: models.lens,
         MODEL_COACH: models.coach,
         MODEL_BEST: models.best,
+        PILOT_FEATURES: pilotFeatures,
       },
     });
-    // Bedrock: EU inference profiles only (the account-level region lock blocks everything else anyway).
+    // Bedrock. A model id starting "eu." is an EU cross-region inference profile (processing anywhere in the EU);
+    // any other id is a foundation model invoked in London only. The pilot uses London only.
+    const modelIds = [...new Set(Object.values(models))];
     aiFn.addToRolePolicy(new iam.PolicyStatement({
       actions: ["bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream"],
-      resources: [
-        ...[...new Set(Object.values(models))].map(m => `arn:aws:bedrock:eu-west-2:${this.account}:inference-profile/${m}`),
-        ...["eu-west-2", "eu-west-1", "eu-west-3", "eu-central-1", "eu-north-1", "eu-south-1", "eu-south-2"].flatMap(r => [...new Set(Object.values(models))].map(m => `arn:aws:bedrock:${r}::foundation-model/${m.replace(/^eu\./, "")}`)),
-      ],
+      resources: modelIds.flatMap(m => m.startsWith("eu.")
+        ? [`arn:aws:bedrock:eu-west-2:${this.account}:inference-profile/${m}`,
+           ...["eu-west-2", "eu-west-1", "eu-west-3", "eu-central-1", "eu-north-1", "eu-south-1", "eu-south-2"].map(r => `arn:aws:bedrock:${r}::foundation-model/${m.replace(/^eu\./, "")}`)]
+        : [`arn:aws:bedrock:eu-west-2::foundation-model/${m}`]),
     }));
     aiFn.addToRolePolicy(new iam.PolicyStatement({ actions: ["dynamodb:GetItem", "dynamodb:UpdateItem"], resources: [entitlements.tableArn] }));
     const aiUrl = aiFn.addFunctionUrl({
@@ -272,6 +277,22 @@ class AppStack extends cdk.Stack {
     api.addRoutes({ path: "/transcribe/{jobId}", methods: [apigw.HttpMethod.GET, apigw.HttpMethod.DELETE], integration: trInt });
     api.addRoutes({ path: "/audio/{sessionId}", methods: [apigw.HttpMethod.GET, apigw.HttpMethod.DELETE], integration: trInt });
 
+    // Live transcription with Soniox (EU): the browser gets a single-use key and streams directly to Soniox.
+    if (sonioxSecretId) {
+      const recordingFn = fn("Recording", L("recording", "index.mjs"), {
+        environment: {
+          ENTITLEMENTS_TABLE: entitlements.tableName,
+          SONIOX_SECRET_ID: sonioxSecretId,
+          TRANSCRIPTION_PROVIDER: transcriptionProvider,
+          MAX_SESSION_SECONDS: "5400",
+          GRANTS_PER_DAY: "60",
+        },
+      });
+      secretsmanager.Secret.fromSecretNameV2(this, "SonioxKey", sonioxSecretId).grantRead(recordingFn);
+      recordingFn.addToRolePolicy(new iam.PolicyStatement({ actions: ["dynamodb:GetItem", "dynamodb:UpdateItem"], resources: [entitlements.tableArn] }));
+      api.addRoutes({ path: "/recording/{sessionId}/{op}", methods: [apigw.HttpMethod.POST], integration: new HttpLambdaIntegration("RecordingInt", recordingFn) });
+    }
+
     // ---------- Values the web app needs ----------
     new CfnOutput(this, "Region", { value: this.region });
     new CfnOutput(this, "UserPoolId", { value: userPool.userPoolId });
@@ -279,6 +300,7 @@ class AppStack extends cdk.Stack {
     new CfnOutput(this, "AuthDomain", { value: `https://${authDomain.domainName}.auth.${this.region}.amazoncognito.com` });
     new CfnOutput(this, "ApiUrl", { value: api.apiEndpoint });
     new CfnOutput(this, "AiUrl", { value: aiUrl.url });
+    new CfnOutput(this, "Transcription", { value: transcriptionProvider });
   }
 }
 module.exports = { AppStack };

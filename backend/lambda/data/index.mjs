@@ -9,7 +9,7 @@ import {
   deleteSessionAudio, sessionIdsFrom, markSessionDeleted,
   queueSupplierCleanup, smSessionKey,
 } from "../shared/audio.mjs";
-import { classify, DAY, MAX_DAYS } from "../shared/retention.mjs";
+import { classify, DAY, clampRetention } from "../shared/retention.mjs";
 import { founderAdmission } from "../shared/founder-admission.mjs";
 
 const COLLECTIONS = new Set(["user", "templates", "sops"]);
@@ -124,13 +124,15 @@ export function makeHandler({ db, s3, env = process.env, now = () => Math.floor(
           // calling itself settings, and a document naming a recording never qualifies.
           const kind = classify(col, docId, data);
           const t = now();
-          const ttl = MAX_DAYS * DAY;
+          // The note's own retention period (1, 3, 7, 14 or 30 days), clamped on the server.
+          const days = clampRetention(body.retentionDays);
+          const ttl = days * DAY;
 
           // When the clock started. Records written before the server kept `cAt` carry only an
           // expiry, so their original start is recovered from it rather than restarted — which
           // would have quietly given every existing note another seven days.
           const seed = Number.isFinite(Number(existing?.cAt)) ? Number(existing.cAt)
-            : Number.isFinite(Number(existing?.expiresAt)) ? Number(existing.expiresAt) - ttl
+            : Number.isFinite(Number(existing?.expiresAt)) ? Number(existing.expiresAt) - 7 * DAY // legacy records were all on the 7-day rule
             : t;
 
           // The clock starts once. `cAt` is written on first save and left alone afterwards, and
@@ -158,7 +160,7 @@ export function makeHandler({ db, s3, env = process.env, now = () => Math.floor(
             await db.send(new DeleteCommand({ TableName: TABLE, Key: { pk, sk: docId } }));
             return reply(410, { code: "expired" });
           }
-          return reply(200, { id: docId, expiresAt, retention: kind.exempt ? "exempt" : "7d", kind: kind.kind });
+          return reply(200, { id: docId, expiresAt, retention: kind.exempt ? "exempt" : `${days}d`, kind: kind.kind });
         }
 
         case "DELETE /data/{col}/{id}": {

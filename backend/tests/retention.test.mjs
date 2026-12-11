@@ -1,7 +1,7 @@
 // The seven-day rule: who is on the clock, and whether a save can move it.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { classify, expiryFrom, expiryIsSound, MAX_DAYS, DAY } from "../lambda/shared/retention.mjs";
+import { classify, expiryFrom, expiryIsSound, MAX_DAYS, DEFAULT_DAYS, DAY } from "../lambda/shared/retention.mjs";
 import { makeHandler } from "../lambda/data/index.mjs";
 import { makeS3, makeDdb, env, authed } from "./helpers.mjs";
 
@@ -25,9 +25,9 @@ test("exemption comes from where a document lives, not what it calls itself", ()
 
 test("expiry ceiling", () => {
   const t = 1_700_000_000;
-  assert.equal(expiryFrom(t), t + MAX_DAYS * DAY);
+  assert.equal(expiryFrom(t), t + DEFAULT_DAYS * DAY, "a record found without an expiry gets the default, not the ceiling");
   assert.equal(expiryIsSound({ cAt: t, expiresAt: t + MAX_DAYS * DAY }, t), true);
-  assert.equal(expiryIsSound({ cAt: t, expiresAt: t + 30 * DAY }, t), false);
+  assert.equal(expiryIsSound({ cAt: t, expiresAt: t + 31 * DAY }, t), false);
   assert.equal(expiryIsSound({ expiresAt: undefined }, t), true);
 });
 
@@ -38,7 +38,7 @@ test("repeated saves cannot push the expiry out", async () => {
 
   const first = JSON.parse((await handler(put("user", "n1", { fields: {}, createdAt: "2020-01-01T00:00:00Z" }))).body);
   const firstExpiry = first.expiresAt;
-  assert.equal(firstExpiry, clock + MAX_DAYS * DAY);
+  assert.equal(firstExpiry, clock + DEFAULT_DAYS * DAY);
 
   // Three days later the client saves again, claiming it was created just now.
   clock += 3 * DAY;
@@ -69,7 +69,7 @@ test("a note claiming to be settings is still put on the clock", async () => {
   const handler = makeHandler({ db, s3: makeS3(), env: env(), now: () => clock });
   const r = JSON.parse((await handler(put("user", "n9", { type: "settings", fields: {}, audioSessions: ["abcdefghij12"] }))).body);
   assert.equal(r.retention, "7d");
-  assert.equal(r.expiresAt, clock + MAX_DAYS * DAY);
+  assert.equal(r.expiresAt, clock + DEFAULT_DAYS * DAY);
 });
 
 test("real settings carry no expiry at all", async () => {

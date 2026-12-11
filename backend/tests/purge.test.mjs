@@ -192,7 +192,7 @@ test("real settings are left without an expiry", async () => {
 test("an expiry further out than the rule allows is flagged", async () => {
   const sm = installSpeechmatics({ jobs: [] });
   try {
-    const db = makeDdb([{ pk: "u1#user", sk: "n1", cAt: 1_700_000_000, expiresAt: 1_700_000_000 + 30 * 86_400, d: JSON.stringify({ fields: {} }) }]);
+    const db = makeDdb([{ pk: "u1#user", sk: "n1", cAt: 1_700_000_000, expiresAt: 1_700_000_000 + 31 * 86_400, d: JSON.stringify({ fields: {} }) }]);
     const c = await makePurge({ db, s3: makeS3([]), env: env() })();
     assert.equal(c.recordsExpiryUnsound, 1);
   } finally { sm.restore(); }

@@ -20,3 +20,11 @@ test('the patient\'s own quoted words are not flagged', () => {
 test('a clean clinical line is not flagged', () => {
   assert.equal(L.check('?Caries into pulp UR7. Large radiolucency UR7 extending to the pulp. Radiographs due (last taken 2024), taken today.').waffle.length, 0);
 });
+test('R004: an interval becomes the year when the appointment date is set, and only then', () => {
+  const app = readFileSync(new URL('../frontend/js/app.js', import.meta.url), 'utf8');
+  const src = app.slice(app.indexOf('function lastTakenYear'), app.indexOf('function proFixFields'));
+  const run = (date, text) => vm.runInNewContext(src + '\nlastTakenYear(t)', { t: text, $: () => ({ value: date }) });
+  assert.equal(run('2026-12-11', 'Bitewings due (last taken 2 years ago), taken today.'), 'Bitewings due (last taken 2024), taken today.');
+  assert.equal(run('', 'Bitewings due (last taken 2 years ago), taken today.'), 'Bitewings due (last taken 2 years ago), taken today.');
+  assert.equal(run('2026-12-11', 'Last visit 6 months ago.'), 'Last visit 6 months ago.');
+});

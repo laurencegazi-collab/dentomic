@@ -1612,7 +1612,14 @@ function splitHead(line) {
 function noteTextFix(text) { return proWording(text).fixed; }
 function noteTextForCheck(text) { return text.split("\n").map((l) => splitHead(l)[1]).join("\n"); }
 function fixNoteWording() { note.fields = proFixFields(note.fields); if (typeof note.text === "string") note.text = noteTextFix(note.text); }
-function proFixFields(fields) { const out = {}; Object.entries(fields || {}).forEach(([k, v]) => { out[k] = typeof v === "string" && v ? proWording(v).fixed : v; }); return out; }
+// R004: "last taken 2 years ago" becomes "last taken 2024" when the appointment date is set (arithmetic on stated facts only).
+function lastTakenYear(text) {
+  const d = $("aDate") && /^\d{4}-\d{2}-\d{2}$/.test($("aDate").value) ? Number($("aDate").value.slice(0, 4)) : null;
+  if (!d) return text;
+  const words = { one: 1, a: 1, two: 2, three: 3, four: 4, five: 5 };
+  return text.replace(/\b(last (?:taken|done|radiographs?|bitewings?)[^.()]{0,20}?)\b(\d|one|a|two|three|four|five) years? ago\b/gi, (m, pre, n) => `${pre}${d - (words[n.toLowerCase()] || Number(n))}`);
+}
+function proFixFields(fields) { const out = {}; Object.entries(fields || {}).forEach(([k, v]) => { out[k] = typeof v === "string" && v ? lastTakenYear(proWording(v).fixed) : v; }); return out; }
 // ================= Drafting =================
 const TIER_WORD = { R: "required", C: "if done", G: "good practice" };
 // Every built-in note ends with a recall interval following NICE CG19.

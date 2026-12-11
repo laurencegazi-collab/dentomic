@@ -279,6 +279,15 @@ export function makeHandler({ db, s3, env = process.env }) {
     c.smOutstanding = BUCKET ? (await listPrefix(s3, BUCKET, `${CONTROL_PREFIX}smjob/`)).length + (await listPrefix(s3, BUCKET, `${CONTROL_PREFIX}smsession/`)).length : 0;
     c.supplierCleanupComplete = c.smOutstanding === 0 && !dryRun && c.smListComplete === true && c.smJobsFailed === 0 && c.smPendingJobsFailing === 0 && c.smPendingSessionsFailing === 0 && c.smQueueWriteFailures === 0 && c.smMarkerFailures === 0 && c.smPendingJobsAbandoned === 0;
     if (!dryRun && (!c.supplierCleanupComplete || c.tombstonesFailed)) console.error(JSON.stringify({ cleanupAlert: true, supplierCleanupComplete: c.supplierCleanupComplete, tombstonesFailed: c.tombstonesFailed }));
+    if (!dryRun) {
+      // Evidence for the alarms: a scheduled run that fully succeeded says so; any run that did not raises an alert.
+      const supplierOk = c.supplierCleanupComplete === true && c.tombstonesFailed === 0;
+      const nightlyOk = supplierOk && c.recordsKeptAudioFailed === 0 && c.orphansFailed === 0 && c.recordsExpiryUnsound === 0 &&
+        c.recordsMissingExpiry === c.recordsExpirySet && c.recordsEligible === c.recordsDeleted;
+      const ok = supplierOnly ? supplierOk : nightlyOk;
+      if (ok && event?.scheduled === true) console.log(JSON.stringify({ heartbeat: supplierOnly ? "hourly_supplier_success" : "nightly_purge_success" }));
+      else if (!ok) console.error(JSON.stringify({ retentionAlert: "cleanup_failed", mode: supplierOnly ? "hourly" : "nightly" }));
+    }
     console.log(JSON.stringify({ purge: "done", ...c }));
     return c;
   };

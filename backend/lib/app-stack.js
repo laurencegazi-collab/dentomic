@@ -153,6 +153,7 @@ class AppStack extends cdk.Stack {
       billingMode: dynamodb.BillingMode.PAY_PER_REQUEST,
       encryption: dynamodb.TableEncryption.AWS_MANAGED,
       timeToLiveAttribute: "expiresAt",
+      pointInTimeRecoverySpecification: { pointInTimeRecoveryEnabled: true, recoveryPeriodInDays: 7 },
       deletionProtection: true, removalPolicy: RemovalPolicy.RETAIN,
     });
     new CfnOutput(this, "EntitlementsTable", { value: entitlements.tableName });
@@ -233,23 +234,51 @@ class AppStack extends cdk.Stack {
     smSecret.grantRead(purgeFn);
     new events.Rule(this, "NightlyPurge", {
       schedule: events.Schedule.cron({ minute: "15", hour: "2" }),
-      targets: [new targets.LambdaFunction(purgeFn)],
+      targets: [new targets.LambdaFunction(purgeFn, { event: events.RuleTargetInput.fromObject({ scheduled: true, mode: "nightly" }) })],
     });
 
     new events.Rule(this, "HourlySupplierCleanup", {
       schedule: events.Schedule.cron({ minute: "45" }),
-      targets: [new targets.LambdaFunction(purgeFn, { event: events.RuleTargetInput.fromObject({ mode: "supplier" }) })],
+      targets: [new targets.LambdaFunction(purgeFn, { event: events.RuleTargetInput.fromObject({ scheduled: true, mode: "supplier" }) })],
     });
-    const cleanupFailures = new logs.MetricFilter(this, "SupplierCleanupFailures", {
-      logGroup: purgeFn.logGroup,
-      filterPattern: logs.FilterPattern.literal('{ $.cleanupAlert = true }'),
-      metricNamespace: "Dentomic/Retention", metricName: "CleanupFailure", metricValue: "1",
-    });
-    new (require("aws-cdk-lib/aws-cloudwatch").Alarm)(this, "SupplierCleanupAlarm", {
-      metric: cleanupFailures.metric({ period: Duration.hours(1), statistic: "Sum" }),
-      threshold: 1, evaluationPeriods: 1,
-      treatMissingData: require("aws-cdk-lib/aws-cloudwatch").TreatMissingData.NOT_BREACHING,
-    });
+
+    // ---------- Operational alerts (carried over from the live 2 Dec stack) ----------
+    // A scheduled run that succeeds logs a heartbeat; a missing heartbeat or a failed clean-up alerts by email.
+    const cw = require("aws-cdk-lib/aws-cloudwatch");
+    const cwActions = require("aws-cdk-lib/aws-cloudwatch-actions");
+    const sns = require("aws-cdk-lib/aws-sns");
+    const kms = require("aws-cdk-lib/aws-kms");
+    const alertsKey = new kms.Key(this, "OperationalAlertsKey", { description: "Dentomic operational notification encryption", enableKeyRotation: true, removalPolicy: RemovalPolicy.RETAIN });
+    alertsKey.addToResourcePolicy(new iam.PolicyStatement({ principals: [new iam.ServicePrincipal("cloudwatch.amazonaws.com")], actions: ["kms:Decrypt", "kms:GenerateDataKey*"], resources: ["*"] }));
+    const alerts = new sns.Topic(this, "OperationalAlerts", { topicName: props.alertsTopicName || "dentomic-operational-alerts", displayName: "Dentomic Operational Alerts", masterKey: alertsKey });
+    alerts.addToResourcePolicy(new iam.PolicyStatement({
+      principals: [new iam.ServicePrincipal("cloudwatch.amazonaws.com")], actions: ["sns:Publish"], resources: [alerts.topicArn],
+      conditions: { StringEquals: { "aws:SourceAccount": this.account }, ArnLike: { "aws:SourceArn": `arn:aws:cloudwatch:${this.region}:${this.account}:alarm:DentomicApp-*` } },
+    }));
+    new CfnOutput(this, "OperationalAlertsTopicArn", { value: alerts.topicArn });
+    const toAlerts = new cwActions.SnsAction(alerts);
+    const metricOf = (id, pattern, name) => new logs.MetricFilter(this, id, {
+      logGroup: purgeFn.logGroup, filterPattern: logs.FilterPattern.literal(pattern),
+      metricNamespace: "Dentomic/Retention", metricName: name, metricValue: "1",
+    }).metric({ period: Duration.hours(1), statistic: "Sum" });
+    const cleanupFailures = metricOf("SupplierCleanupFailures", '"cleanup_failed" "retentionAlert"', "CleanupFailure");
+    new cw.Alarm(this, "SupplierCleanupAlarm", {
+      metric: cleanupFailures, threshold: 1, evaluationPeriods: 1,
+      comparisonOperator: cw.ComparisonOperator.GREATER_THAN_OR_EQUAL_TO_THRESHOLD,
+      treatMissingData: cw.TreatMissingData.NOT_BREACHING,
+    }).addAlarmAction(toAlerts);
+    new cw.Alarm(this, "HourlySupplierMissingAlarm", {
+      alarmDescription: "No successful HourlySupplier cleanup heartbeat",
+      metric: metricOf("HourlySupplierHeartbeat", '"heartbeat" "hourly_supplier_success"', "HourlySupplierSuccess"),
+      threshold: 1, evaluationPeriods: 2, datapointsToAlarm: 2,
+      comparisonOperator: cw.ComparisonOperator.LESS_THAN_THRESHOLD, treatMissingData: cw.TreatMissingData.BREACHING,
+    }).addAlarmAction(toAlerts);
+    new cw.Alarm(this, "NightlyPurgeMissingAlarm", {
+      alarmDescription: "No successful NightlyPurge cleanup heartbeat",
+      metric: metricOf("NightlyPurgeHeartbeat", '"heartbeat" "nightly_purge_success"', "NightlyPurgeSuccess"),
+      threshold: 1, evaluationPeriods: 26, datapointsToAlarm: 26,
+      comparisonOperator: cw.ComparisonOperator.LESS_THAN_THRESHOLD, treatMissingData: cw.TreatMissingData.BREACHING,
+    }).addAlarmAction(toAlerts);
     // ---------- API (data and transcription) ----------
     const authorizer = new HttpJwtAuthorizer("CognitoJwt", `https://cognito-idp.${this.region}.amazonaws.com/${userPool.userPoolId}`, {
       jwtAudience: [client.userPoolClientId],

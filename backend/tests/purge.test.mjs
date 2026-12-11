@@ -229,3 +229,34 @@ test("a live record's audio is never swept as an orphan", async () => {
     assert.ok(s3.store.has(`u1/${S1}/0000.webm`));
   } finally { sm.restore(); }
 });
+
+// Heartbeats feed the "missing run" alarms carried over from the live 2 Dec stack.
+const captureLogs = async (fn) => {
+  const out = [], err = [], l = console.log, e = console.error;
+  console.log = (s) => out.push(String(s)); console.error = (s) => err.push(String(s));
+  try { await fn(); } finally { console.log = l; console.error = e; }
+  return { out: out.join("\n"), err: err.join("\n") };
+};
+
+test("a clean scheduled run logs its heartbeat; an unscheduled run does not", async () => {
+  const sm = installSpeechmatics({ jobs: [] });
+  try {
+    const h = makePurge({ db: makeDdb([]), s3: makeS3([]), env: env() });
+    const nightly = await captureLogs(() => h({ scheduled: true, mode: "nightly" }));
+    assert.match(nightly.out, /"heartbeat":"nightly_purge_success"/);
+    const hourly = await captureLogs(() => h({ scheduled: true, mode: "supplier" }));
+    assert.match(hourly.out, /"heartbeat":"hourly_supplier_success"/);
+    const manual = await captureLogs(() => h({}));
+    assert.doesNotMatch(manual.out, /heartbeat/);
+  } finally { sm.restore(); }
+});
+
+test("a run that cannot prove the clean-up raises the retention alert and no heartbeat", async () => {
+  const sm = installSpeechmatics({ listStatus: 503 });
+  try {
+    const logs = await captureLogs(() => makePurge({ db: makeDdb([]), s3: makeS3([]), env: env() })({ scheduled: true, mode: "supplier" }));
+    assert.doesNotMatch(logs.out, /heartbeat/);
+    assert.match(logs.err, /"retentionAlert":"cleanup_failed"/);
+    assert.match(logs.err, /"mode":"hourly"/);
+  } finally { sm.restore(); }
+});

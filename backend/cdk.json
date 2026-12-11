@@ -24,7 +24,8 @@
         "modelCoach": "anthropic.claude-sonnet-4-6",
         "modelBest": "anthropic.claude-sonnet-4-6",
         "appOrigins": [
-          "https://app.dentomic.co.uk"
+          "https://app.dentomic.co.uk",
+          "https://www.dentomic.co.uk"
         ],
         "authDomainPrefix": "dentomic-auth",
         "sesEnabled": true,

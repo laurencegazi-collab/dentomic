@@ -32,3 +32,5 @@ arn:aws:events:eu-west-2:797205944334:rule/dentomic-guardduty-high
 2026-12-11T15:40:55Z Amplify duqmtbktdiyx7: security headers + CSP set; frontend deploy of commit 6ce4aa4 (pilot scope, Soniox EU live, 1-30d retention, CSP-safe)
 2026-12-11T15:46:11Z Amplify duqmtbktdiyx7 frontend deploy commit 29ad3ea: recorder now Soniox EU live (chunked S3 upload path withheld)
 2026-12-11T15:53:01Z Amplify duqmtbktdiyx7 frontend deploy commit 5bc8883: self-hosted fonts, CSP without Google Fonts, in-app wording; legal pages unchanged (published 21 Nov versions)
+2026-12-11T16:07:38Z ClaudeOperatorProduction: NoReadingLogContents deny added by founder (4-block-log-reading.sh)
+2026-12-11T16:08:10Z Amplify duqmtbktdiyx7: published 11 Dec legal pages at founder's request before lawyer/DPO sign-off, commit 78692f9

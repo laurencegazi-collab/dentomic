@@ -262,6 +262,20 @@ class AppStack extends cdk.Stack {
       metricNamespace: "Dentomic/Retention", metricName: name, metricValue: "1",
     }).metric({ period: Duration.hours(1), statistic: "Sum" });
     const cleanupFailures = metricOf("SupplierCleanupFailures", '"cleanup_failed" "retentionAlert"', "CleanupFailure");
+    // Capacity alarms (11 Dec): the account allows 10 Lambda runs at once and London Sonnet 5 requests a minute.
+    // An email when either limit turns requests away, so a clinician's failed draft is never silent.
+    new cw.Alarm(this, "LambdaThrottleAlarm", {
+      alarmDescription: "dentomic: AWS Lambda turned requests away (account concurrency limit). Raise the Lambda concurrency quota.",
+      metric: new cw.Metric({ namespace: "AWS/Lambda", metricName: "Throttles", statistic: "Sum", period: Duration.minutes(5) }),
+      threshold: 0, comparisonOperator: cw.ComparisonOperator.GREATER_THAN_THRESHOLD, evaluationPeriods: 1, treatMissingData: cw.TreatMissingData.NOT_BREACHING,
+    }).addAlarmAction(toAlerts);
+    for (const modelId of [...new Set(modelIds)]) {
+      new cw.Alarm(this, `BedrockThrottle${modelId.replace(/[^A-Za-z0-9]/g, "")}`, {
+        alarmDescription: `dentomic: Bedrock throttled ${modelId} more than 5 times in 5 minutes (London request limit). Drafts are retried, but clinicians may wait.`,
+        metric: new cw.Metric({ namespace: "AWS/Bedrock", metricName: "InvocationThrottles", dimensionsMap: { ModelId: modelId }, statistic: "Sum", period: Duration.minutes(5) }),
+        threshold: 5, comparisonOperator: cw.ComparisonOperator.GREATER_THAN_THRESHOLD, evaluationPeriods: 1, treatMissingData: cw.TreatMissingData.NOT_BREACHING,
+      }).addAlarmAction(toAlerts);
+    }
     new cw.Alarm(this, "SupplierCleanupAlarm", {
       metric: cleanupFailures, threshold: 1, evaluationPeriods: 1,
       comparisonOperator: cw.ComparisonOperator.GREATER_THAN_OR_EQUAL_TO_THRESHOLD,

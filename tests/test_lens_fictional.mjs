@@ -58,8 +58,8 @@ test('clinician correction recalculates once without changing original evidence 
   const corrected = correct(baseline, {planning:0.5, medical:0, unknown:1});
   assert.equal(corrected.scores.planning, 7.5);
   assert.equal(corrected.scores.medical, baseline.scores.medical);
-  assert.equal(corrected.total, 93);
-  assert.equal(baseline.total, 100);
+  assert.equal(corrected.total, 90);
+  assert.equal(baseline.total, 98);
   assert.equal(baseline.scores.planning, 15);
   assert.deepEqual(correct(baseline, corrected.marks), corrected);
   const withheld = assess(fixtures.find(f => f.id === 'LN24'));

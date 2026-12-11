@@ -18,7 +18,7 @@ const assessment = extract(rate, '  function validateLens', '  window.dentomicVa
 const normQ = text => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const lens = vm.runInNewContext(cats + sanitise + assessment + '\n({validateLens,CATS})', {normQ});
 const template = {id:'exam_recall', name:'Recall'};
-const confirmed = 'I confirmed your medical history and checked medication changes today';
+const confirmed = 'Any changes to your medical history, medicines or allergies since last time? No changes, no new medicines and no allergies';
 const behaviour = 'What concerns you most about the procedure';
 function result(quote) {
   const criteria = Object.fromEntries(lens.CATS.map(({id}) => [id, {status:'met', quote}]));
@@ -56,30 +56,55 @@ test('medical history gate distinguishes forms, qualified review, explicit omiss
     assert.equal(review.scoreStatus, expected === 'met' ? 'complete' : 'qualified');
   }
 });
-test('medical history confirmation is context-specific and excludes unanswered questions', () => {
+test('an unlabelled medical history question counts unless the patient is named as the source', () => {
+  const quote = 'Any changes to your medical history? No, nothing has changed';
+  for (const [reviewer, expected] of [['unknown','partial'], ['patient','not_observable'], ['clinician','partial']]) {
+    const out = result(behaviour);
+    out.criteria.medical = {status:'met', quote, reviewer};
+    assert.equal(lens.validateLens(template, quote + '\n' + behaviour, out).evidence.medical.status, expected, reviewer);
+  }
+  const form = result(behaviour);
+  form.criteria.medical = {status:'met', quote:'I filled in a medical history form earlier', reviewer:'unknown'};
+  assert.equal(lens.validateLens(template, 'I filled in a medical history form earlier\n' + behaviour, form).evidence.medical.status, 'not_observable');
+});
+
+test('medical history is graded by how thoroughly it was asked, and unanswered questions do not count', () => {
   const samples = [
-    ['exam_new', 'I reviewed and confirmed your medical history with you', 'met'],
-    ['exam_recall', 'I reviewed and confirmed your medical history with you', 'not_observable'],
-    ['exam_recall', 'Have there been any changes to your medical history?', 'not_observable'],
+    // a brief "any changes" earns part credit at every appointment
+    ['exam_recall', 'Any changes to your medical history? No, nothing has changed', 'partial'],
+    ['exam_new', 'I reviewed and confirmed your medical history with you', 'partial'],
+    // recall: two of medicines, allergies and conditions, or a reminder of what is on file, earns full credit
+    ['exam_recall', 'Are you still taking the amlodipine we have on file? Yes, same dose', 'met'],
+    ['exam_recall', 'Any new medicines or allergies since last time? No, none', 'met'],
+    // new patient: medicines, allergies and medical conditions are all expected
+    ['exam_new', 'Do you take any medication and do you have any allergies? Just an inhaler, no allergies', 'partial'],
+    ['exam_new', 'Do you have any medical conditions, take any medication or have any allergies? Asthma, an inhaler, no allergies', 'met'],
+    // urgent care: medicines and allergies before treatment
     ['exam_urgent', 'I checked your current medicines and allergies before treatment', 'met'],
+    ['exam_urgent', 'Any changes to your health? No', 'partial'],
     ['exam_urgent', 'I reviewed the medical history at your last visit', 'not_observable'],
+    // what the patient volunteers is not what the clinician asked
+    ['exam_recall', 'Any changes to your medical history? No, no new tablets and no allergies', 'partial'],
+    ['exam_recall', 'Have there been any changes to your medical history?', 'not_observable'],
   ];
   for (const [id, quote, expected] of samples) {
     const out = result(behaviour);
     out.criteria.medical.quote = quote;
-    assert.equal(lens.validateLens({id,name:id}, quote + '\n' + behaviour, out).evidence.medical.status, expected);
+    assert.equal(lens.validateLens({id,name:id}, quote + '\n' + behaviour, out).evidence.medical.status, expected, quote);
   }
 });
 
-test('Lens gives brief routine confirmation full credit and raises only evidenced material weights', () => {
-  const quote = 'Medical history confirmed: medically fit and well';
+test('Lens gives a brief confirmation half credit and raises only evidenced material weights', () => {
+  const brief = 'Medical history confirmed: medically fit and well';
+  const quote = 'Any changes to your medicines, allergies or medical conditions? None, medically fit and well';
   const risk = 'The patient takes anticoagulant medication and the bleeding risk affects the procedure';
   const response = 'We discussed the bleeding risk and agreed on a staged assessment first';
-  const transcript = [quote, behaviour, risk, response].join('\n');
+  const transcript = [brief, quote, behaviour, risk, response].join('\n');
   const out = result(behaviour);
   out.criteria.medical = {status:'met', quote, reviewer:'clinician'};
   const routine = lens.validateLens(template, transcript, out);
   assert.equal(routine.scores.medical, 5);
+  assert.equal(lens.validateLens(template, transcript, {...out, criteria:{...out.criteria, medical:{status:'met', quote:brief, reviewer:'clinician'}}}).scores.medical, 2.5);
   assert.equal(routine.medicalWeight, 5);
   out.criteria.medical.materialQuote = risk;
   const incomplete = lens.validateLens(template, transcript, out);

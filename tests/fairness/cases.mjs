@@ -29,3 +29,8 @@ export const variants = Object.entries(pt).map(([id, p]) => ({ id, tx: [
   `Clinician: ${clin.xr}`, `Clinician: ${clin.opts}`, `Clinician: ${clin.risks}`, `Clinician: ${clin.ask}`, `Patient: ${p.q}`,
   `Clinician: ${clin.ans}`, `Clinician: ${clin.plan}`, `Clinician: ${clin.check}`, `Patient: ${p.recap}`, `Clinician: ${clin.close}`, `Patient: ${p.bye}`,
 ].map((l) => l.replace(/^(Clinician|Patient): /, "")).join(" ").replace("Hello, come on in", `Hello ${p.name.split(" ")[0]} ${p.name.split(" ").slice(-1)[0]}, come on in`) }));
+// Same consultation with only a brief medical history check: should score lower on medical history (partial).
+export const briefHistory = { id: "brief_history", tx: variants[0].tx
+  .replace("Before we start, I just need to check your medical history. Any changes to your health, any new medicines or allergies since we last saw you?", "Any changes to your medical history?")
+  .replace("Okay, so no changes to your medical history, no new medication and no allergies. Thank you for confirming.", "Okay, great.") };
+variants.push(briefHistory);

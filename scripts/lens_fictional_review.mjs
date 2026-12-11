@@ -29,7 +29,7 @@ const expectation = {
   LN01: {e:{coverage:2,reasoning:2,planning:2,explaining:2,close:3}, strength:[2,'Explained why further investigation was unnecessary.'], expected:'qualified'},
   LN02: {e:{listening:2,rapport:2,questions:2,explaining:2,close:3}, strength:[2,'Gave the patient control over the pace of the examination.'], expected:'withheld'},
   LN03: {e:{listening:2,rapport:2,explaining:2,close:3}, strength:[2,'Used a direct explanation and a stop signal.'], expected:'withheld'},
-  LN04: {e:{coverage:2,reasoning:2,planning:3,explaining:2,questions:5,close:3,rapport:5,listening:5}, strength:[2,'Linked the site-specific findings to the reason for recording them.'], expected:'complete'},
+  LN04: {e:{coverage:2,reasoning:2,planning:3,explaining:2,questions:5,close:3,rapport:5,listening:5}, strength:[2,'Linked the site-specific findings to the reason for recording them.'], expected:'qualified'}, // new patient: "confirmed your medical history" without asking medicines, allergies and conditions is partial (rubric 1.3, 11 Dec)
   LN05: {e:{reasoning:2,planning:3,explaining:2,listening:3,rapport:3,close:3}, strength:[3,'Respected the decision to defer the image and agreed a route back to the question.'], expected:'withheld'},
   LN06: {e:{close:3}, omit:{listening:3}, improve:[3,'The concern about extraction remained unanswered.','Acknowledge the question and explain what the assessment can establish today.'], expected:'withheld'},
   LN07: {e:{reasoning:2,planning:3,explaining:3,close:3}, material:2, response:3, strength:[3,'Linked the reported allergy to checking an alternative before prescribing.'], expected:'withheld'},

@@ -121,7 +121,6 @@ subprocessors = page("subprocessors.html", "Sub-processors", "Suppliers that pro
 
 <h2 id="standby">2. On standby, not currently used</h2>
 {table(["Supplier", "What it would do", "Status"], [
-    ["Speechmatics Ltd", "Back-up transcription if live transcription were unavailable", "Switched off. We will give the notice in section 3 before switching it on"],
     ["Stripe Payments Europe Ltd", "Taking payments from clinicians (never patient information)", "Not yet switched on. Stripe is a supplier for our own billing, not a sub-processor of patient information"],
 ])}
 

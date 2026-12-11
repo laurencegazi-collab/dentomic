@@ -102,6 +102,10 @@ test("the never-invent boundary covers the high-risk categories", () => {
   for (const w of ["Never invent", "allergies", "teeth", "consent", "referrals", "medicines", "not recorded", "diagnosis"]) {
     assert.ok(NEVER_INVENT.includes(w), `boundary mentions ${w}`);
   }
+  assert.match(NEVER_INVENT, /wobble the tooth out/);
+  assert.match(NEVER_INVENT, /appointment is booked/);
+  assert.match(NEVER_INVENT, /rather than writing nil/);
+  assert.match(NEVER_INVENT, /no rush/);
 });
 
 test("retention follows the clinician's choice with a 30-day ceiling and a 7-day default", () => {
@@ -121,6 +125,12 @@ test("a note saved with a 30-day choice expires at 30 days; an invalid choice fa
   // A later save with a longer choice cannot push the clock past the ceiling.
   const c = JSON.parse((await save("n30", { data: { transcript: "y" }, retentionDays: 30 })).body);
   assert.ok(c.expiresAt <= now + 30 * 86400);
+  // A note first saved for 7 days keeps its 7-day deletion date even if re-saved with 30 (found in staging E2E, 11 Dec).
+  const d = JSON.parse((await save("nbad", { data: { transcript: "z" }, retentionDays: 30 })).body);
+  assert.equal(d.expiresAt, now + 7 * 86400);
+  // A shorter choice brings it forward.
+  const e = JSON.parse((await save("n30", { data: { transcript: "w" }, retentionDays: 1 })).body);
+  assert.equal(e.expiresAt, now + 1 * 86400);
 });
 
 test("clinician isolation: B cannot list, overwrite or delete A's notes", async () => {

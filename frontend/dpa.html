@@ -135,11 +135,6 @@
     <div class="lg-foot-base"><span>© 2026 Dentomic Ltd. Registered in England and Wales, company number 17578887. Registered office: 71-75 Shelton Street, Covent Garden, London WC2H 9JQ. dentomic is a trading name of Dentomic Ltd.</span><span>Registered with the Information Commissioner's Office, reference ZC302109.</span></div>
   </div>
 </footer>
-<script>
-(function(){var l=[].slice.call(document.querySelectorAll('.lg-toc a'));if(!('IntersectionObserver' in window)||!l.length)return;
-var m={};l.forEach(function(a){m[a.getAttribute('href').slice(1)]=a});
-var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){l.forEach(function(a){a.classList.remove('on')});var a=m[e.target.id];if(a)a.classList.add('on')}})},{rootMargin:'0px 0px -75% 0px'});
-document.querySelectorAll('.lg-doc h2[id]').forEach(function(h){o.observe(h)});})();
-</script>
+<script src="js/legal-toc.js" defer></script>
 </body>
 </html>

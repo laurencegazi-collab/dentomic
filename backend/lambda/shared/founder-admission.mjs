@@ -1,7 +1,8 @@
 // Used by the founder-only deployment candidate before any record or provider call.
 const subject = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const runId = /^[a-z0-9][a-z0-9-]{5,63}$/;
-const londonModel = "arn:aws:bedrock:eu-west-2::foundation-model/nvidia.nemotron-super-3-120b";
+// London-only Claude Sonnet 4.6 (decision 11 Dec 2026), by model ID or foundation-model ARN.
+const londonModels = new Set(["anthropic.claude-sonnet-4-6", "arn:aws:bedrock:eu-west-2::foundation-model/anthropic.claude-sonnet-4-6"]);
 
 export function founderAdmission(claims, env, now = Date.now()) {
   const ids = (env.FOUNDER_ALLOWED_SUBS || "").split(",");
@@ -15,7 +16,7 @@ export function founderAdmission(claims, env, now = Date.now()) {
 }
 
 export function founderModelAllowed(model, region) {
-  return region === "eu-west-2" && model === londonModel;
+  return region === "eu-west-2" && londonModels.has(model);
 }
 
 export function founderGenerationCounter(table, admission) {

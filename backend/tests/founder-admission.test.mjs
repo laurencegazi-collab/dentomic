@@ -22,7 +22,9 @@ test("founder allowance rejects missing, invalid, foreign and expired admissions
 });
 
 test("founder inference only accepts direct London Nemotron and shares one cap across subjects", () => {
-  const model = "arn:aws:bedrock:eu-west-2::foundation-model/nvidia.nemotron-super-3-120b";
+  const model = "anthropic.claude-sonnet-4-6";
+  assert.ok(founderModelAllowed("arn:aws:bedrock:eu-west-2::foundation-model/anthropic.claude-sonnet-4-6", "eu-west-2"));
+  assert.equal(founderModelAllowed("eu.anthropic.claude-sonnet-4-6", "eu-west-2"), false);
   assert.ok(founderModelAllowed(model, "eu-west-2"));
   assert.equal(founderModelAllowed(model, "eu-west-1"), false);
   assert.equal(founderModelAllowed("eu.another-model", "eu-west-2"), false);

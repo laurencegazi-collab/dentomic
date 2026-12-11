@@ -144,8 +144,11 @@ export function makeHandler({ db, s3, env = process.env, now = () => Math.floor(
                 ExpressionAttributeValues: { ":d": d, ":u": new Date().toISOString(), ":seed": seed },
               }
             : {
-                UpdateExpression: "SET d = :d, updatedAt = :u, cAt = if_not_exists(cAt, :seed), expiresAt = if_not_exists(cAt, :seed) + :ttl",
-                ExpressionAttributeValues: { ":d": d, ":u": new Date().toISOString(), ":seed": seed, ":ttl": ttl },
+                // With a choice of periods, a later save could ask for a longer one. The deletion
+                // date may only stay put or come sooner: never later than the date already set.
+                UpdateExpression: "SET d = :d, updatedAt = :u, cAt = if_not_exists(cAt, :seed), expiresAt = :exp",
+                ExpressionAttributeValues: { ":d": d, ":u": new Date().toISOString(), ":seed": seed,
+                  ":exp": Number.isFinite(Number(existing?.expiresAt)) ? Math.min(Number(existing.expiresAt), seed + ttl) : seed + ttl },
               };
 
           const r = await db.send(new UpdateCommand({

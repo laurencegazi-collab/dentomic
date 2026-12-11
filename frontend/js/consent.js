@@ -26,7 +26,7 @@
   function cleanMine(list) {
     return (Array.isArray(list) ? list : []).filter((m) => m && typeof m.id === "string" && typeof m.title === "string").slice(0, 60).map((m) => ({
       id: m.id.slice(0, 24), baseId: typeof m.baseId === "string" ? m.baseId.slice(0, 24) : "", title: m.title.slice(0, 100), keywords: String(m.keywords || "").slice(0, 300), la: !!m.la,
-      what: String(m.what || "").slice(0, 2000), ...Object.fromEntries(["benefits", "common", "rare", "alternatives"].map((k) => [k, (Array.isArray(m[k]) ? m[k] : []).map((x) => String(x).slice(0, 600)).filter(Boolean).slice(0, 25)])),
+      what: String(m.what || "").slice(0, 2000), ...Object.fromEntries(["benefits", "common", "rare", "veryRare", "expect", "alternatives"].map((k) => [k, (Array.isArray(m[k]) ? m[k] : []).map((x) => String(x).slice(0, 600)).filter(Boolean).slice(0, 25)])),
     }));
   }
   try { mine = cleanMine(JSON.parse(localStorage.getItem("dn_myconsent") || "[]")); } catch (e) { mine = []; }
@@ -157,18 +157,20 @@
   // The points this patient's form shows, and those left out with the reason.
   function pointsOf(it) {
     const f = formById(it.formId); if (!f) return null;
-    const teeth = teethOf(it), facts = factsOf(it), LA = f.la ? CONSENT_LA : { common: [], rare: [] };
+    const teeth = teethOf(it), facts = factsOf(it), LA = f.la ? CONSENT_LA : { common: [], rare: [], veryRare: [] };
     const raw = {
       benefits: (f.benefits || []).map((x, i) => ["b" + i, x]),
       common: [...(f.common || []).map((x, i) => ["c" + i, x]), ...LA.common.map((x, i) => ["lc" + i, x])],
-      rare: [...(f.rare || []).map((x, i) => ["r" + i, x]), ...LA.rare.map((x, i) => ["lr" + i, x])],
+      rare: [...(f.rare || []).map((x, i) => ["r" + i, x]), ...(LA.rare || []).map((x, i) => ["lr" + i, x])],
+      veryRare: [...(f.veryRare || []).map((x, i) => ["v" + i, x]), ...(LA.veryRare || []).map((x, i) => ["lv" + i, x])],
+      expect: (f.expect || []).map((x, i) => ["e" + i, x]),
       alternatives: (f.alternatives || []).map((x, i) => ["a" + i, x]),
     };
     // Every widely accepted standard risk and benefit for this treatment stays on the form (founder rule, 11 Dec 2026).
     // Only the tooth or area can leave a point out (a lower-nerve risk for an upper tooth, say). The AI cannot drop a
     // standard point or write its own: it only lifts what the clinician actually said into "Discussed with you".
     const back = new Set(it.back), ai = new Map();
-    const out = { benefits: [], common: [], rare: [], alternatives: [] }, left = [];
+    const out = { benefits: [], common: [], rare: [], veryRare: [], expect: [], alternatives: [] }, left = [];
     Object.entries(raw).forEach(([sec, list]) => list.forEach(([id, s]) => {
       const { tags, text, key } = TH.readTags(s);
       const why = TH.check(tags, teeth, facts);
@@ -182,15 +184,15 @@
     const sp = it.sp.filter((p) => p.on && p.t), alt = it.alt.filter((p) => p.on && p.t);
     return { f, teeth, out, left, title: titleOf(it, f), what: it.what || f.what, sp, alt, disc: sp.length + alt.length > 0 };
   }
-  const SEC_NAMES = { benefits: "Benefit", common: "Common risk", rare: "Less common or rare risk", alternatives: "Alternative" };
+  const SEC_NAMES = { benefits: "Benefit", common: "Common risk", rare: "Rare risk", veryRare: "Very rare risk", expect: "Good to know", alternatives: "Alternative" };
   // The form keeps what was discussed apart from what the patient is told about in writing only, and the
   // declarations claim no more than that: discussed points were explained; everything else was read.
   const DISC_H = "Discussed with you at your appointment";
   const otherHead = (P) => (P.disc ? "Other benefits and risks to be aware of" : "Benefits and risks to be aware of");
   const otherIntro = (P) => (P.disc
-    ? "These apply to this treatment in general. Not all of them may have been discussed at your appointment, so please ask about anything you are unsure of before you sign."
-    : "These apply to this treatment in general. Please ask about anything you are unsure of before you sign.");
-  const OTHER_SUBS = [["benefits", "Benefits"], ["common", "Common risks and side effects"], ["rare", "Less common and rare risks"], ["alternatives", "Other options, including no treatment"]];
+    ? "These apply to this treatment in general. Not all of them may have been discussed at your appointment, so please ask about anything you are unsure of before you sign. How often each risk happens is a guide from published figures; your own risk may be higher or lower."
+    : "These apply to this treatment in general. Please ask about anything you are unsure of before you sign. How often each risk happens is a guide from published figures; your own risk may be higher or lower.");
+  const OTHER_SUBS = [["benefits", "Benefits"], ["common", "Common risks and side effects (more than 1 in 100 people)"], ["rare", "Rare risks (between 1 in 100 and 1 in 10,000 people)"], ["veryRare", "Very rare risks (fewer than 1 in 10,000 people)"], ["expect", "Good to know"], ["alternatives", "Other options, including no treatment"]];
   const CLIN = "I have explained the proposed treatment and the points discussed with the patient, given them the chance to ask about anything on this form, and answered their questions.";
   const DECL = (P) => [
     "The proposed treatment has been explained to me.",
@@ -656,7 +658,7 @@ Rules:
   function renderLib() {
     const fs = forms().sort((a, b) => a.title.localeCompare(b.title));
     $("cfLibCount").textContent = `${fs.length} forms${mine.length ? ` · ${mine.length} yours` : ""}`;
-    $("cfLib").innerHTML = fs.map((f) => `<div class="mytpl"><div><div class="st">${esc(f.title)} ${f.custom ? `<span class="pill ok" style="font-size:11px">Your version</span>` : ""}</div><div class="sm">${esc((f.benefits || []).length + (f.common || []).length + (f.rare || []).length)} points · ${esc(f.la ? "includes local anaesthetic risks" : "no local anaesthetic")}</div></div>
+    $("cfLib").innerHTML = fs.map((f) => `<div class="mytpl"><div><div class="st">${esc(f.title)} ${f.custom ? `<span class="pill ok" style="font-size:11px">Your version</span>` : ""}</div><div class="sm">${esc((f.benefits || []).length + (f.common || []).length + (f.rare || []).length + (f.veryRare || []).length + (f.expect || []).length)} points · ${esc(f.la ? "includes local anaesthetic risks" : "no local anaesthetic")}</div></div>
       <div class="tools"><button type="button" class="btn small" data-lib="add" data-id="${esc(f.id)}">Add to appointment</button><button type="button" class="btn small" data-lib="edit" data-id="${esc(f.id)}">Edit</button></div></div>`).join("");
   }
   $("cfLib").addEventListener("click", (e) => {
@@ -667,9 +669,9 @@ Rules:
   function openEditor(id) {
     const f = id ? formById(id) : null;
     editing = f ? { id: f.id, ownId: f.ownId || null, baseId: f.std ? f.std.id : (f.baseId || ""), std: !!f.std } : { id: null, ownId: null, baseId: "", std: false };
-    const src = f || { title: "", keywords: "", la: true, what: "", benefits: [], common: [], rare: [], alternatives: [] };
+    const src = f || { title: "", keywords: "", la: true, what: "", benefits: [], common: [], rare: [], veryRare: [], expect: [], alternatives: [] };
     $("cfeTitle").value = src.title; $("cfeKeywords").value = src.keywords || ""; $("cfeLa").checked = !!src.la; $("cfeWhat").value = src.what;
-    ["benefits", "common", "rare", "alternatives"].forEach((k) => { $("cfe_" + k).value = (src[k] || []).join("\n"); });
+    ["benefits", "common", "rare", "veryRare", "expect", "alternatives"].forEach((k) => { $("cfe_" + k).value = (src[k] || []).join("\n"); });
     $("cfEditorTitle").textContent = f ? `Edit: ${f.title}` : "New consent form";
     $("cfeDelete").hidden = !(f && f.ownId); $("cfeDelete").textContent = f && f.std ? "Go back to the standard form" : "Delete form";
     $("cfeKwHint").textContent = f && f.std ? "Treatment plan items are matched to this form automatically. Add extra words here if your plans use other names." : "Words or phrases, separated by commas, that link a treatment plan item to this form, e.g. \"apicectomy, root-end surgery\".";
@@ -685,7 +687,7 @@ Rules:
     const title = $("cfeTitle").value.trim();
     if (!title) { setStatus("cfeStatus", "Give the form a title.", true); return; }
     const rec = { id: editing.ownId || ("m" + uidOf()), baseId: editing.std ? editing.id : "", title, keywords: $("cfeKeywords").value.trim(), la: $("cfeLa").checked, what: $("cfeWhat").value.trim(),
-      benefits: lines($("cfe_benefits").value), common: lines($("cfe_common").value), rare: lines($("cfe_rare").value), alternatives: lines($("cfe_alternatives").value) };
+      benefits: lines($("cfe_benefits").value), common: lines($("cfe_common").value), rare: lines($("cfe_rare").value), veryRare: lines($("cfe_veryRare").value), expect: lines($("cfe_expect").value), alternatives: lines($("cfe_alternatives").value) };
     mine = cleanMine([...mine.filter((m) => m.id !== rec.id), rec]);
     persist(); editing = null; $("cfEditor").hidden = true; renderAll();
     setStatus("cfStatus", `Saved "${title}" as your version. It is used for every appointment from now on.`);

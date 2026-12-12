@@ -1,0 +1,72 @@
+/* ============================================================================
+   Surface grain and pressed rules, matched to www.dentomic.co.uk (12 Dec 2026)
+
+   The same 128 px tile as the marketing site (img/grain.png: neutral grey noise,
+   about 2% opacity) is laid over each surface's own colour, so every colour
+   stays exactly as it was and only gains the paper texture. The app bar takes
+   the site's navy gradient. The letter and consent sheets stay plain white,
+   because that is how they print and download.
+   ========================================================================= */
+:root {
+  --grain: url("/img/grain.png");
+  --paper-rule: rgba(101, 78, 65, .21);
+  --light-edge: rgba(255, 255, 255, .48);
+}
+
+/* Page and paper surfaces */
+body,
+.sidebar, .tabs, .seg, .profilehint, .accessbanner, .checkline,
+.lp2, .lp2 .lp2-sec, .lp2 .lp2-close, .lp2-close,
+.pane, .pane[aria-label="Outputs"], .sessions,
+.card, details.box, .bankrow, .srow, .sopr, .citem, .lreview, .mytpl, .scope, .accard, .pf-card, .perfcard {
+  background-image: var(--grain);
+}
+
+/* Panels painted with gradients keep them, with the grain on top */
+.dn-tool { background-image: var(--grain), linear-gradient(150deg, #fff, #fdfaf7); }
+#critique .ch { background-image: var(--grain), linear-gradient(180deg, #ffffff 0%, #fdfaf7 100%); }
+
+/* The app bar: the site's navy band */
+.topbar { background-image: var(--grain), linear-gradient(120deg, #102c42, #092032 72%); }
+
+/* Primary buttons and the record button: grain with the site's pressed highlight */
+.btn.primary, #recStart,
+.btn.primary:hover:not(:disabled), #recStart:hover:not(:disabled) {
+  background-image: var(--grain);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .16), 0 8px 20px -14px rgba(9, 32, 50, .55);
+}
+
+/* Fine pressed rules on cards and panels, as on the site */
+.card, details.box, .accard, .pf-card, .perfcard { box-shadow: inset 0 1px var(--light-edge); } /* replaces their flat "none" */
+
+/* Text fields: the same paper texture as the site's sign-up field */
+input[type="text"], input[type="email"], input[type="search"], input[type="tel"], input[type="url"], input[type="number"],
+input:not([type]), textarea, .notedoc {
+  background-image: var(--grain);
+}
+.notedoc.noteempty { background-image: var(--grain); }
+
+/* Sheets that print stay plain white */
+.letter, .cform, .letter *, .cform * { background-image: none; }
+
+/* Dark theme: the grain reads as faint texture on the dark surfaces too */
+html[data-theme="dark"] .topbar { background-image: var(--grain), linear-gradient(120deg, #0d2538, #071a29 72%); }
+html[data-theme="dark"] .card, html[data-theme="dark"] .accard, html[data-theme="dark"] .pf-card, html[data-theme="dark"] .perfcard { box-shadow: none; }
+
+@media print {
+  *, *::before, *::after { background-image: none !important; }
+}
+
+/* Signed-out landing: grain over the navy band and the hero's paper (the photograph's scrim sits above) */
+.hp-top { background-image: var(--grain), linear-gradient(var(--hp-band) 0 var(--hp-nav-h), var(--hp-body) var(--hp-nav-h) 100%); }
+
+/* Landing, legal pages and menus (found by scanning every solid surface on each page) */
+.hp-strip, .lg-summary, .lg-doc, th, .lg-table thead th, .lg-kv th, .ss-menu, #ssSearch, select,
+dialog, [role="dialog"], [role="menu"], [role="listbox"] {
+  background-image: var(--grain);
+}
+.btn.hp-cta, .btn.hp-cta:hover:not(:disabled), body .btn.primary.lp-big.lp-big, body .btn.primary.lp-big.lp-big:hover:not(:disabled), .lg-top .lg-back, .lg-top .lg-back:hover {
+  background-image: var(--grain);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .16);
+}
+.lp2-foot, .lg-foot, footer.hp-foot { background-image: var(--grain), linear-gradient(120deg, #102c42, #092032 72%); }
